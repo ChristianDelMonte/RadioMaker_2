@@ -331,6 +331,25 @@
                                       Content="Normalization"
                                       ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
 
+                        <Button x:Name="Vst3LiveMenuButton" Content="VST3" Padding="8,3"
+                                FontSize="10" FontWeight="Bold" VerticalAlignment="Center"
+                                IsVisible="{Binding Vst3Air.HasLiveEffects}"
+                                IsEnabled="{Binding !Vst3Air.IsEditing}"
+                                ToolTip.Tip="{DynamicResource Loc.Vst3Air.LiveTooltip}">
+                            <Button.Flyout>
+                                <Flyout Placement="Bottom">
+                                    <ItemsControl ItemsSource="{Binding Vst3Air.LiveEffects}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:Vst3LiveEffect">
+                                                <Button Content="{Binding Name}" Click="OnVst3LiveEffectClick"
+                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+
                         <!-- Indicador AL AIRE -->
                         <Border Background="{Binding AlAireBackground}"
                                 BorderBrush="{Binding AlAireBorderBrush}"

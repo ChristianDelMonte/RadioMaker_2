@@ -17,6 +17,12 @@ Los complementos incluidos en el paquete amplían sus funciones:
 
 ## 2. Primeros pasos
 
+En el primer inicio puede elegir español o inglés. Si cierra el selector sin
+elegir, RadioMaker usa español cuando detecta el sistema en español e inglés
+para los demás idiomas. La presentación inicial reproduce el audio del idioma
+elegido y se muestra una vez por perfil de usuario. Después puede cambiar el
+idioma desde **Configuración**.
+
 ### 2.1 Revisar la salida de audio
 
 1. Abra **Configuración** desde el engranaje de la ventana principal.
@@ -34,7 +40,7 @@ Las tandas y los Encadenadores no tienen un selector de bus propio. Heredan el r
 
 La ventana se organiza en estas áreas:
 
-- **Barra superior:** menús Archivo, Edición, Playlists, Configuración, Complementos y Ayuda; indicador de emisión y cambio de tema.
+- **Barra superior:** menús Archivo, Edición, Playlists, Configuración, Complementos y Ayuda, indicador de emisión y cambio de tema. El botón **VST3** aparece cuando hay una cadena cargada en Aire.
 - **Panel informativo superior:** contenido en reproducción, siguiente contenido, tiempo, hora, control de volumen, locuciones, Ducking y acceso a emergencia.
 - **Columna izquierda:** Eventos y pestañas de trabajo, como Programados, Tandas, Playlists, Encadenadores y Notas.
 - **Columna central:** botoneras Cart y pestañas de trabajo. En la parte inferior están Spectrum, Ecualizador y Log.
@@ -183,12 +189,38 @@ Abra **Configuración** para ajustar:
 - **Buses de salida:** dispositivos y buses disponibles.
 - **Ruteo por módulo:** bus para Cart, Playlist, Programados y File Manager.
 - **VU Meter:** apariencia y comportamiento del medidor.
-- **Plugins de formato:** extensiones de audio disponibles según el paquete.
+- **Plugins de formato:** pestaña **BASS** para los formatos disponibles y pestaña **VST3 de aire** para los efectos de la salida de Aire.
 - **Apariencia:** opciones visuales.
 - **Datos climáticos:** ajustes asociados a las locuciones del clima.
 - **Comportamiento:** políticas de coexistencia entre módulos cuando dos fuentes quieren usar recursos de reproducción al mismo tiempo.
 
 Los cambios de configuración se aplican en vivo cuando corresponda. La configuración de buses se guarda desde su sección.
+
+### Efectos VST3 en Aire
+
+RadioMaker acepta plugins **VST3** con entrada y salida estéreo, compilados para
+el sistema y la arquitectura de RadioMaker. Si un fabricante distribuye el mismo
+efecto en VST2 y VST3, elija la versión VST3.
+
+1. Abra **Configuración → Plugins de formato → VST3 de aire**. El panel muestra la carpeta de plugins dentro de los datos de usuario de RadioMaker (`RadioMaker/Plugins/VST3`).
+2. Copie allí el archivo o la carpeta completa `.vst3`. RadioMaker verifica los plugins al arrancar. Si ya está abierto, pulse **Volver a escanear**.
+3. Elija un plugin y pulse **Agregar a la cadena**. Puede agregar hasta ocho efectos y ordenarlos con **Subir** y **Bajar**. La señal pasa por ellos de arriba hacia abajo.
+4. Pulse **Guardar y aplicar**. RadioMaker restaura esa cadena en los siguientes arranques. Para preparar un efecto que todavía no está en Aire, selecciónelo, abra **Parámetros…** y pulse **Guardar parámetros** antes de aplicar la cadena.
+5. Durante la reproducción, abra el menú **VST3** junto al indicador de Aire y elija un efecto. RadioMaker abre el editor del plugin si es compatible. También ofrece sus propios controles para los parámetros que publica el efecto. Los ajustes se escuchan mientras edita y se guardan al cerrar el editor.
+
+Elija el **Bus de AIRE** en **Configuración → Ruteo por módulo**. La cadena
+recibe toda la mezcla estéreo que RadioMaker envía al dispositivo físico de ese
+bus. Incluye otros buses que usen la misma salida. Seleccione el
+dispositivo por nombre en esos buses para compartir el procesamiento. La salida
+**Sistema predeterminado** puede tener su propia mezcla.
+
+Para comparar con el audio original, marque **Bypass de cadena** y pulse
+**Guardar y aplicar**. Para retirar la cadena del dispositivo, quite todos los
+efectos y vuelva a guardar. Con la cadena conectada, el audio tiene alrededor de
+100 ms de retardo, además de la latencia de los plugins. Si un bloque procesado
+no llega a tiempo o falla el proceso auxiliar, RadioMaker sigue enviando el audio
+original. En Linux con Wayland directo, puede editar los parámetros desde los
+controles de RadioMaker.
 
 ### Tags de audio y registro
 
@@ -298,6 +330,16 @@ Los formatos nativos de RadioMaker guardan configuración y rutas de medios. Par
 2. Revise que exista un perfil seleccionado y que sus audios y tablas estén configurados.
 3. Compruebe ubicación y datos climáticos para los anuncios de clima.
 4. Pruebe un anuncio manual desde RMVoice.
+
+### Un VST3 no aparece o no se escucha
+
+Si el panel indica que falta el puente VST3, los controles quedan deshabilitados.
+Para habilitarlos, restaure el puente de su plataforma junto al ejecutable de
+RadioMaker y reinicie la aplicación. La reproducción normal sigue disponible.
+
+1. Compruebe que el plugin sea VST3 estéreo para su plataforma y que el archivo o la carpeta `.vst3` esté completo. Pulse **Volver a escanear** y consulte el recuento de rechazados.
+2. Verifique que el efecto esté en la cadena aplicada y que **Bypass de cadena** esté desactivado. Pruebe con audio que salga por el dispositivo de Aire.
+3. Si el panel indica que el proceso VST3 se detuvo, pulse **Guardar y aplicar** para reintentar y consulte el **Log** para ver el error.
 
 ### Un proyecto no encuentra sus audios
 

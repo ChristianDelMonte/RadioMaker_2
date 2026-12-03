@@ -92,7 +92,7 @@ public static class LocalizationService
         return int.TryParse(numberText, NumberStyles.None, CultureInfo.InvariantCulture, out argument);
     }
 
-    private static void Apply(string language, bool persist)
+    internal static void Apply(string language, bool persist)
     {
         if (language is not ("en" or "es")) language = "es";
         if (language == CurrentLanguage && _activeDictionary is not null) return;

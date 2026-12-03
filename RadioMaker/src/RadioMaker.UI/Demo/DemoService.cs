@@ -20,6 +20,7 @@ public sealed class DemoService : IDisposable
 {
     private const string DemoFolderRelative = "Assets/demo";
     private const string ManifestFileName = "manifest.json";
+    private const string EnglishManifestFileName = "manifest.en.json";
 
     private readonly IAudioEngine _engine;
     private readonly List<DemoAudioEntry> _audios = new();
@@ -43,13 +44,14 @@ public sealed class DemoService : IDisposable
     public IAudioChannel? GetCurrentChannel() => _currentChannel;
 
     /// -------------Carga el manifest y resuelve las rutas. Devuelve false si no hay nada que reproducir.</summary>
-    public bool TryLoad()
+    public bool TryLoad(string language)
     {
         try
         {
             var baseDir = AppContext.BaseDirectory;
             var demoDir = Path.Combine(baseDir, "Assets", "demo");
-            var manifestPath = Path.Combine(demoDir, ManifestFileName);
+            var manifestFile = language == "en" ? EnglishManifestFileName : ManifestFileName;
+            var manifestPath = Path.Combine(demoDir, manifestFile);
 
             if (!File.Exists(manifestPath))
             {

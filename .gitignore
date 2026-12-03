@@ -70,3 +70,4 @@ profiles.json
 settings.json
 *.rmt
 *.txt
+!RadioMaker/native/vst3/CMakeLists.txt

@@ -604,6 +604,20 @@
   <data name="Loc.Views.FileBrowser.AddFavorite" xml:space="preserve"><value>Add to Favorites...</value></data>
   <data name="Loc.Views.FileBrowser.RemoveFavorite" xml:space="preserve"><value>Remove from Favorites</value></data>
   <data name="Loc.Views.FileBrowser.EditTags" xml:space="preserve"><value>Edit tags...</value></data>
+  <data name="Loc.Vst3Air.BridgeUnavailable" xml:space="preserve"><value>The VST3 bridge is not installed for this system.</value></data>
+  <data name="Loc.Vst3Air.BridgeMissingNotice" xml:space="preserve"><value>The VST3 bridge for this platform is missing. To enable effects, restore the file next to the RadioMaker executable and restart the application.</value></data>
+  <data name="Loc.Vst3Air.ProbeStartFailed" xml:space="preserve"><value>Could not start the VST3 plugin check.</value></data>
+  <data name="Loc.Vst3Air.ProbeRejected" xml:space="preserve"><value>The VST3 plugin could not load or process stereo audio during the check.</value></data>
+  <data name="Loc.Vst3Air.ProbeCrashed" xml:space="preserve"><value>The VST3 plugin check ended unexpectedly.</value></data>
+  <data name="Loc.Vst3Air.ProbeTimedOut" xml:space="preserve"><value>The VST3 plugin check exceeded 10 seconds.</value></data>
+  <data name="Loc.Vst3Air.MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="Loc.Vst3Air.MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="Loc.Vst3Air.Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Loc.Vst3Air.BypassChain" xml:space="preserve"><value>Chain bypass</value></data>
+  <data name="Loc.Vst3Air.NoParameters" xml:space="preserve"><value>This effect exposes no editable parameters.</value></data>
+  <data name="Loc.Vst3Air.UpdateBridge" xml:space="preserve"><value>Update the VST3 bridge to adjust parameters.</value></data>
+  <data name="Loc.Vst3Air.OpenEditor" xml:space="preserve"><value>Open plugin editor</value></data>
+  <data name="Loc.Vst3Air.EditorUnavailable" xml:space="preserve"><value>A compatible editor could not be opened for this effect.</value></data>
   <data name="Loc.Views.FileBrowser.EditRmw" xml:space="preserve"><value>Edit in RMWave...</value></data>
   <data name="Loc.Views.FileBrowser.RmwProject" xml:space="preserve"><value>RadioMaker project (drag it to a tab)</value></data>
   <data name="Loc.Views.FileBrowser.NoCover" xml:space="preserve"><value>No
@@ -1467,4 +1481,30 @@ cover</value></data>
   <data name="Loc.Tips.DisableScheduledList" xml:space="preserve"><value>Disable a Scheduled list while preparing it to prevent it from triggering.</value></data>
   <data name="Loc.Tips.EmergencyBeep" xml:space="preserve"><value>Set an emergency beep every N tracks to make the alert easy to notice.</value></data>
   <data name="Loc.Tips.PlaylistInterrupt" xml:space="preserve"><value>When a Scheduled item interrupts a Playlist, skip to the next track instead of continuing.</value></data>
+  <data name="Loc.Vst3Air.Title" xml:space="preserve"><value>On-air VST3</value></data>
+  <data name="Loc.Vst3Air.Description" xml:space="preserve"><value>Copy .vst3 plugins to this folder. The chain runs in order on everything RadioMaker sends to the physical on-air device.</value></data>
+  <data name="Loc.Vst3Air.Add" xml:space="preserve"><value>Add to chain</value></data>
+  <data name="Loc.Vst3Air.Scan" xml:space="preserve"><value>Scan again</value></data>
+  <data name="Loc.Vst3Air.Apply" xml:space="preserve"><value>Save and apply</value></data>
+  <data name="Loc.Vst3Air.Scanning" xml:space="preserve"><value>Checking VST3 plugins…</value></data>
+  <data name="Loc.Vst3Air.CatalogReady" xml:space="preserve"><value>Available: {0} · Rejected: {1}</value></data>
+  <data name="Loc.Vst3Air.CatalogFailed" xml:space="preserve"><value>Could not scan the VST3 folder.</value></data>
+  <data name="Loc.Vst3Air.Inactive" xml:space="preserve"><value>No VST3 effects on air.</value></data>
+  <data name="Loc.Vst3Air.Loading" xml:space="preserve"><value>Preparing the on-air VST3 chain…</value></data>
+  <data name="Loc.Vst3Air.Active" xml:space="preserve"><value>VST3 chain applied to the on-air device.</value></data>
+  <data name="Loc.Vst3Air.Bypassed" xml:space="preserve"><value>Bypass is on. Original audio is playing.</value></data>
+  <data name="Loc.Vst3Air.WorkerFailed" xml:space="preserve"><value>The VST3 process stopped. Original audio is playing. Use Save and apply to retry.</value></data>
+  <data name="Loc.Vst3Air.Fallback" xml:space="preserve"><value>Processing missed its deadline. Original audio is playing.</value></data>
+  <data name="Loc.Vst3Air.Unavailable" xml:space="preserve"><value>Could not enable the VST3 chain. Original audio is playing.</value></data>
+  <data name="Loc.Vst3Air.NoDevice" xml:space="preserve"><value>The on-air device is unavailable.</value></data>
+  <data name="Loc.Vst3Air.SaveFailed" xml:space="preserve"><value>Could not save the VST3 chain.</value></data>
+  <data name="Loc.Vst3Air.Parameters" xml:space="preserve"><value>Parameters…</value></data>
+  <data name="Loc.Vst3Air.SaveParameters" xml:space="preserve"><value>Save parameters</value></data>
+  <data name="Loc.Vst3Air.Editing" xml:space="preserve"><value>Parameter editor is open.</value></data>
+  <data name="Loc.Vst3Air.ParametersPending" xml:space="preserve"><value>Parameters are ready. Use Save and apply to take them on air.</value></data>
+  <data name="Loc.Vst3Air.EditFailed" xml:space="preserve"><value>Could not open the VST3 editor. Check that the VST3 bridge is up to date.</value></data>
+  <data name="Loc.Vst3Air.EditSaveFailed" xml:space="preserve"><value>Could not save this plugin’s parameters.</value></data>
+  <data name="Loc.Vst3Air.LiveTooltip" xml:space="preserve"><value>Open the VST3 effects processing the on-air signal</value></data>
+  <data name="Loc.Vst3Air.EditingLive" xml:space="preserve"><value>Editing the on-air effect live.</value></data>
+  <data name="Loc.Vst3Air.CloseEditor" xml:space="preserve"><value>Close</value></data>
 </root>

@@ -80,6 +80,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
     /// pueda modificar el AirBusId).
     /// -------------
     public ModuleRoutingService Routing => _routing;
+    public Vst3AirViewModel Vst3Air { get; }
 
     public ModuleBusSelectorViewModel BusSelectorCart { get; }
     public ModuleBusSelectorViewModel BusSelectorPlaylist { get; }
@@ -888,6 +889,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
 
         // 9) Routing de buses por modulo.
         _routing = new ModuleRoutingService(_engine);
+        Vst3Air = new Vst3AirViewModel(_routing);
 
         BusSelectorCart = new ModuleBusSelectorViewModel(_routing, AudioModuleKind.Cart);
         BusSelectorPlaylist = new ModuleBusSelectorViewModel(_routing, AudioModuleKind.Playlist);
@@ -1178,7 +1180,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
             }
 
             var demoService = new RadioMaker.UI.Demo.DemoService(_engine);
-            if (!demoService.TryLoad())
+            if (!demoService.TryLoad(LocalizationService.CurrentLanguage))
             {
                 demoService.Dispose();
                 return;
@@ -4446,6 +4448,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
     public void Dispose()
     {
         LocalizationService.LanguageChanged -= OnLanguageChanged;
+        Vst3Air.Dispose();
+        try { FileBrowser.Dispose(); } catch { }
         try { Scheduler.Dispose(); } catch { }
         try { _autoDjTimer.Stop(); } catch { }
         try { _autoDjPlayer.StateChanged -= OnAutoDjPlayerStateChanged; } catch { }

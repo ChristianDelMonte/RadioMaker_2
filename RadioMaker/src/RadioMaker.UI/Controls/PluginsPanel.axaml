@@ -1,10 +1,13 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:RadioMaker.UI.ViewModels"
+             xmlns:controls="clr-namespace:RadioMaker.UI.Controls"
              x:Class="RadioMaker.UI.Controls.PluginsPanel"
              x:DataType="vm:PluginsWindowViewModel">
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <TabControl>
+        <TabItem Header="BASS">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="0,8,0,0">
 
         <!-- Encabezado (subtitulo) -->
         <TextBlock Grid.Row="0"
@@ -125,4 +128,9 @@
             </Grid>
         </Border>
     </Grid>
+        </TabItem>
+        <TabItem Header="{DynamicResource Loc.Vst3Air.Title}">
+            <controls:Vst3AirPanel DataContext="{Binding Vst3Air}" />
+        </TabItem>
+    </TabControl>
 </UserControl>

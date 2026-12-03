@@ -512,24 +512,26 @@ public sealed partial class FileSystemBrowserViewModel : ViewModelBase
                 AppLogger.Info("FILE MANAGER PLAY", $"Vista previa reemplazada por: {Path.GetFileName(filePath)}.");
             StopCurrentChannel();
 
-            var channel = bus.LoadFile(filePath);
-            channel.Ended += OnChannelEnded;
-            _currentChannel = channel;
-
-            channel.Play();
-
-            AppLogger.Info("FILE MANAGER PLAY",
-                $"Bus={bus.DisplayName} | Reproduciendo: {Path.GetFileName(filePath)}.");
-
-            IsPlaying = true;
-            NowPlayingText = Path.GetFileName(filePath);
-            StatusMessage = string.Format(LocalizationService.GetString("Loc.FileBrowser.Status.Playing"), NowPlayingText);
+            StartPreviewChannel(bus.LoadFile(filePath), bus, filePath);
         }
         catch (Exception ex)
         {
+            StopPlayback();
             StatusMessage = string.Format(LocalizationService.GetString("Loc.FileBrowser.Status.PlayError"), ex.Message);
             AppLogger.Error("FILE MANAGER PLAY", $"Error al reproducir '{filePath}'", ex);
         }
+    }
+
+    private void StartPreviewChannel(IAudioChannel channel, IAudioBus bus, string filePath)
+    {
+        channel.Ended += OnChannelEnded;
+        _currentChannel = channel;
+        channel.Play();
+
+        AppLogger.Info("FILE MANAGER PLAY", $"Bus={bus.DisplayName} | Reproduciendo: {Path.GetFileName(filePath)}.");
+        IsPlaying = true;
+        NowPlayingText = Path.GetFileName(filePath);
+        StatusMessage = string.Format(LocalizationService.GetString("Loc.FileBrowser.Status.Playing"), NowPlayingText);
     }
 
     [RelayCommand]
@@ -547,21 +549,26 @@ public sealed partial class FileSystemBrowserViewModel : ViewModelBase
     {
         var ch = _currentChannel;
         _currentChannel = null;
-        if (ch is null) return;
 
         try
         {
-            ch.Ended -= OnChannelEnded;
-            ch.Stop();
-            ch.Dispose();
+            if (ch is not null)
+            {
+                ch.Ended -= OnChannelEnded;
+                ch.Stop();
+            }
         }
         catch { }
+
+        try { ch?.Dispose(); } catch { }
     }
 
     private void OnChannelEnded(object? sender, ChannelEndedEventArgs e)
     {
         Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {
+            if (!ReferenceEquals(sender, _currentChannel)) return;
+
             AppLogger.Info("FILE MANAGER PLAY",
                 e.WasStoppedByUser
                     ? $"Vista previa detenida: {NowPlayingText}."

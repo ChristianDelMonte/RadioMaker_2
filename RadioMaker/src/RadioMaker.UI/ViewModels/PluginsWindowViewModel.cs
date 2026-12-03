@@ -13,13 +13,15 @@ public sealed class PluginsWindowViewModel : ViewModelBase
 {
     public ObservableCollection<PluginInfoViewModel> Plugins { get; } = new();
     public ObservableCollection<FormatGroupViewModel> FormatGroups { get; } = new();
+    public Vst3AirViewModel? Vst3Air { get; }
 
     public string SummaryText { get; }
     public bool HasAnyPlugin { get; }
     public bool HasNoPlugins => !HasAnyPlugin;
 
-    public PluginsWindowViewModel(IAudioEngine engine)
+    public PluginsWindowViewModel(IAudioEngine engine, Vst3AirViewModel vst3Air)
     {
+        Vst3Air = vst3Air;
         foreach (var plugin in engine.LoadedPlugins)
             Plugins.Add(new PluginInfoViewModel(plugin));
 

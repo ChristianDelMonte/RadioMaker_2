@@ -604,6 +604,20 @@
   <data name="Loc.Views.FileBrowser.AddFavorite" xml:space="preserve"><value>Agregar a Favoritos...</value></data>
   <data name="Loc.Views.FileBrowser.RemoveFavorite" xml:space="preserve"><value>Quitar de Favoritos</value></data>
   <data name="Loc.Views.FileBrowser.EditTags" xml:space="preserve"><value>Editar tags...</value></data>
+  <data name="Loc.Vst3Air.BridgeUnavailable" xml:space="preserve"><value>El puente VST3 no está instalado para este sistema.</value></data>
+  <data name="Loc.Vst3Air.BridgeMissingNotice" xml:space="preserve"><value>No se encontró el puente VST3 de esta plataforma. Para habilitar los efectos, restaurá el archivo junto al ejecutable de RadioMaker y reiniciá la aplicación.</value></data>
+  <data name="Loc.Vst3Air.ProbeStartFailed" xml:space="preserve"><value>No se pudo iniciar la comprobación del plugin VST3.</value></data>
+  <data name="Loc.Vst3Air.ProbeRejected" xml:space="preserve"><value>El plugin VST3 no pudo cargar o procesar audio estéreo durante la comprobación.</value></data>
+  <data name="Loc.Vst3Air.ProbeCrashed" xml:space="preserve"><value>La comprobación del plugin VST3 terminó de forma inesperada.</value></data>
+  <data name="Loc.Vst3Air.ProbeTimedOut" xml:space="preserve"><value>La comprobación del plugin VST3 superó los 10 segundos.</value></data>
+  <data name="Loc.Vst3Air.MoveUp" xml:space="preserve"><value>Subir</value></data>
+  <data name="Loc.Vst3Air.MoveDown" xml:space="preserve"><value>Bajar</value></data>
+  <data name="Loc.Vst3Air.Remove" xml:space="preserve"><value>Quitar</value></data>
+  <data name="Loc.Vst3Air.BypassChain" xml:space="preserve"><value>Bypass de cadena</value></data>
+  <data name="Loc.Vst3Air.NoParameters" xml:space="preserve"><value>Este efecto no publica parámetros editables.</value></data>
+  <data name="Loc.Vst3Air.UpdateBridge" xml:space="preserve"><value>Actualizá el puente VST3 para ajustar parámetros.</value></data>
+  <data name="Loc.Vst3Air.OpenEditor" xml:space="preserve"><value>Abrir editor del plugin</value></data>
+  <data name="Loc.Vst3Air.EditorUnavailable" xml:space="preserve"><value>No se pudo abrir un editor compatible para este efecto.</value></data>
   <data name="Loc.Views.FileBrowser.EditRmw" xml:space="preserve"><value>Editar en RMWave...</value></data>
   <data name="Loc.Views.FileBrowser.RmwProject" xml:space="preserve"><value>Proyecto de RadioMaker (arrastralo a una pestaña)</value></data>
   <data name="Loc.Views.FileBrowser.NoCover" xml:space="preserve"><value>Sin
@@ -1467,4 +1481,30 @@ caratula</value></data>
   <data name="Loc.Tips.DisableScheduledList" xml:space="preserve"><value>Desactiva una lista de Programados mientras la preparas para evitar que se dispare.</value></data>
   <data name="Loc.Tips.EmergencyBeep" xml:space="preserve"><value>Configura un beep de emergencia cada N pistas para detectar la alerta.</value></data>
   <data name="Loc.Tips.PlaylistInterrupt" xml:space="preserve"><value>Si un programado interrumpe una Playlist, puedes saltar a la siguiente pista en vez de continuar.</value></data>
+  <data name="Loc.Vst3Air.Title" xml:space="preserve"><value>VST3 de aire</value></data>
+  <data name="Loc.Vst3Air.Description" xml:space="preserve"><value>Copiá los plugins .vst3 a esta carpeta. La cadena se aplica en orden a todo lo que RadioMaker envía al dispositivo físico de Aire.</value></data>
+  <data name="Loc.Vst3Air.Add" xml:space="preserve"><value>Agregar a la cadena</value></data>
+  <data name="Loc.Vst3Air.Scan" xml:space="preserve"><value>Volver a escanear</value></data>
+  <data name="Loc.Vst3Air.Apply" xml:space="preserve"><value>Guardar y aplicar</value></data>
+  <data name="Loc.Vst3Air.Scanning" xml:space="preserve"><value>Verificando plugins VST3…</value></data>
+  <data name="Loc.Vst3Air.CatalogReady" xml:space="preserve"><value>Disponibles: {0} · Rechazados: {1}</value></data>
+  <data name="Loc.Vst3Air.CatalogFailed" xml:space="preserve"><value>No se pudo escanear la carpeta VST3.</value></data>
+  <data name="Loc.Vst3Air.Inactive" xml:space="preserve"><value>Sin efectos VST3 en aire.</value></data>
+  <data name="Loc.Vst3Air.Loading" xml:space="preserve"><value>Preparando la cadena VST3 de aire…</value></data>
+  <data name="Loc.Vst3Air.Active" xml:space="preserve"><value>Cadena VST3 aplicada al dispositivo de Aire.</value></data>
+  <data name="Loc.Vst3Air.Bypassed" xml:space="preserve"><value>Bypass activo. Sale el audio original.</value></data>
+  <data name="Loc.Vst3Air.WorkerFailed" xml:space="preserve"><value>El proceso VST3 se detuvo. Sale el audio original. Usá Guardar y aplicar para reintentar.</value></data>
+  <data name="Loc.Vst3Air.Fallback" xml:space="preserve"><value>El procesamiento no llegó a tiempo. Sale el audio original.</value></data>
+  <data name="Loc.Vst3Air.Unavailable" xml:space="preserve"><value>No se pudo activar la cadena VST3. Sale el audio original.</value></data>
+  <data name="Loc.Vst3Air.NoDevice" xml:space="preserve"><value>El dispositivo de Aire no está disponible.</value></data>
+  <data name="Loc.Vst3Air.SaveFailed" xml:space="preserve"><value>No se pudo guardar la cadena VST3.</value></data>
+  <data name="Loc.Vst3Air.Parameters" xml:space="preserve"><value>Parámetros…</value></data>
+  <data name="Loc.Vst3Air.SaveParameters" xml:space="preserve"><value>Guardar parámetros</value></data>
+  <data name="Loc.Vst3Air.Editing" xml:space="preserve"><value>Editor de parámetros abierto.</value></data>
+  <data name="Loc.Vst3Air.ParametersPending" xml:space="preserve"><value>Parámetros listos. Usá Guardar y aplicar para llevarlos al aire.</value></data>
+  <data name="Loc.Vst3Air.EditFailed" xml:space="preserve"><value>No se pudo abrir el editor del VST3. Verificá que el puente VST3 esté actualizado.</value></data>
+  <data name="Loc.Vst3Air.EditSaveFailed" xml:space="preserve"><value>No se pudieron guardar los parámetros de este plugin.</value></data>
+  <data name="Loc.Vst3Air.LiveTooltip" xml:space="preserve"><value>Abrir los efectos VST3 que están procesando Aire</value></data>
+  <data name="Loc.Vst3Air.EditingLive" xml:space="preserve"><value>Editando el efecto de Aire en tiempo real.</value></data>
+  <data name="Loc.Vst3Air.CloseEditor" xml:space="preserve"><value>Cerrar</value></data>
 </root>

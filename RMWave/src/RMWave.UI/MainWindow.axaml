@@ -7,7 +7,7 @@
         Title="{DynamicResource Loc.RMWave.Main.Title}"
         Width="1250"
         Height="680"
-        FontSize="10">
+        FontSize="12">
 
     <controls:CustomChromeWindow.Styles>
         <!-- Chrome custom: hover de minimizar/maximizar -->

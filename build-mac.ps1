@@ -1,7 +1,7 @@
 # ============================================================
 # build-mac.ps1
 # Compila RadioMaker + RMVoice + RMWave para macOS (self-contained)
-# desde una máquina Windows y empaqueta como .tar.gz.
+# desde macOS o Windows y empaqueta como .tar.gz.
 #
 # IMPORTANTE:
 #   - Elegí el RID según el Mac de prueba:
@@ -19,11 +19,18 @@
 #   3. Ejecutá:  .\build-mac.ps1
 # ============================================================
 
+param(
+    [string]$Vst3BridgeDirectory,
+    [ValidateSet('osx-arm64', 'osx-x64')]
+    [string]$RuntimeIdentifier
+)
+
 $ErrorActionPreference = "Stop"
 
 # --- Configuración ---
-# Cambiar a "osx-x64" si el Mac de prueba es Intel.
-$rid = "osx-arm64"
+$rid = if ($RuntimeIdentifier) { $RuntimeIdentifier }
+    elseif ($IsMacOS -and [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq 'X64') { 'osx-x64' }
+    else { 'osx-arm64' }
 
 $root          = $PSScriptRoot
 $rmDeep        = Join-Path $root "RadioMaker"
@@ -65,6 +72,13 @@ if (-not (Test-Path $bassDir) -or -not (Test-Path (Join-Path $bassDir "libbass.d
     if ($continue -ne "s") { exit 1 }
 }
 
+. (Join-Path $rmDeep 'native/vst3/publish-bridge.ps1')
+$vst3Bridge = Resolve-RadioMakerVst3Bridge -RuntimeIdentifier $rid -Directory $Vst3BridgeDirectory -Optional
+$vst3PublishDirectory = if ($vst3Bridge) {
+    Write-Host "Puente VST3: $($vst3Bridge.Directory)"
+    $vst3Bridge.Directory
+} else { '' }
+
 # --- Limpieza de publicaciones previas para este RID ---
 if (Test-Path $radioMakerOut) { Remove-Item -Recurse -Force $radioMakerOut }
 if (Test-Path $rmVoiceTemp)   { Remove-Item -Recurse -Force $rmVoiceTemp }
@@ -76,7 +90,8 @@ function Publish-Project {
     param(
         [string]$Csproj,
         [string]$OutputDir,
-        [string]$Label
+        [string]$Label,
+        [string[]]$AdditionalProperties = @()
     )
 
     # Limpiar obj/ y bin/ del proyecto para forzar regeneración de project.assets.json
@@ -101,14 +116,15 @@ function Publish-Project {
         -c $config -r $rid --self-contained true `
         -p:PublishSingleFile=false `
         --no-restore `
-        -o $OutputDir
+        -o $OutputDir @AdditionalProperties
 
     if ($LASTEXITCODE -ne 0) { throw "Fallo el publish de $Label" }
 }
 
 # --- 1. Publicar RadioMaker ---
 Write-Host "`n[1/7] Publicando RadioMaker ($rid, self-contained)..." -ForegroundColor Cyan
-Publish-Project -Csproj $csprojRadioMaker -OutputDir $radioMakerOut -Label "RadioMaker"
+Publish-Project -Csproj $csprojRadioMaker -OutputDir $radioMakerOut -Label "RadioMaker" -AdditionalProperties @("-p:Vst3BridgeDirectory=$vst3PublishDirectory")
+if ($vst3Bridge) { Assert-RadioMakerVst3Published -Bridge $vst3Bridge -OutputDirectory $radioMakerOut }
 
 # --- 2. Publicar RMVoice ---
 Write-Host "`n[2/7] Publicando RMVoice ($rid, self-contained)..." -ForegroundColor Cyan
@@ -193,6 +209,9 @@ $firstRunLines = @(
     '    exit 1'
     'fi'
     'codesign --force --sign - RadioMaker'
+    'if [ -f "libRadioMakerVst3.dylib" ]; then'
+    '    codesign --force --sign - libRadioMakerVst3.dylib'
+    'fi'
     '[ -f "Addons/RMVoice/RMVoice" ] && codesign --force --sign - Addons/RMVoice/RMVoice || true'
     '[ -f "Addons/RMWave/RMWave" ]   && codesign --force --sign - Addons/RMWave/RMWave   || true'
     'find runtimes -name "*.dylib" -exec codesign --force --sign - {} \; 2>/dev/null || true'
@@ -260,19 +279,19 @@ Write-Host "`n[7/7] Empaquetando como .tar.gz..." -ForegroundColor Cyan
 $tarPath = Join-Path $publishRoot "$outputFolder.tar.gz"
 $tarSuccess = $false
 
-# En Windows el tar.exe es bsdtar y soporta --mode. Igual que en el script de
-# Linux: forzamos 0755 para que los ejecutables tengan bit +x al extraer.
-try {
-    & tar.exe --mode=0755 -czf $tarPath -C $publishRoot $outputFolder 2>$null
-    if ($LASTEXITCODE -eq 0 -and (Test-Path $tarPath)) {
-        $tarSuccess = $true
-        Write-Host "  tar.gz creado con --mode=0755" -ForegroundColor Green
-    }
-} catch { }
+$tarCommand = (Get-Command tar -CommandType Application | Select-Object -First 1).Source
+if ($IsMacOS) {
+    & chmod +x (Join-Path $radioMakerOut 'RadioMaker') (Join-Path $addonsRmVoice 'RMVoice') (Join-Path $addonsRmWave 'RMWave') $firstRunPath $runShPath
+    if ($LASTEXITCODE -ne 0) { throw 'No se pudieron preparar los permisos del paquete macOS.' }
+} else {
+    try {
+        & $tarCommand --mode=0755 -czf $tarPath -C $publishRoot $outputFolder 2>$null
+        $tarSuccess = $LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $tarPath -PathType Leaf)
+    } catch { }
+}
 
 if (-not $tarSuccess) {
-    Write-Host "  --mode no soportado, usando fallback..." -ForegroundColor Yellow
-    & tar.exe -czf $tarPath -C $publishRoot $outputFolder
+    & $tarCommand -czf $tarPath -C $publishRoot $outputFolder
     if ($LASTEXITCODE -eq 0) { $tarSuccess = $true }
 }
 

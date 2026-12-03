@@ -236,6 +236,32 @@ internal sealed class BassBus : IAudioBus
 
     // ------------------------------------------------------------------ Files
 
+    internal int GetDeviceMix()
+    {
+        lock (_gate)
+        {
+            if (!_initialized || _disposed || _resolvedDeviceIndex <= 0)
+                return 0;
+
+            return WithDeviceContext(() => Bass.CurrentDevice == _resolvedDeviceIndex
+                ? Bass.CreateStream(0, 0, BassFlags.Default, StreamProcedureType.Device)
+                : 0);
+        }
+    }
+
+    internal int CreateDeviceKeepAlive(int frequency, StreamProcedure silence)
+    {
+        lock (_gate)
+        {
+            if (!_initialized || _disposed || _resolvedDeviceIndex <= 0)
+                return 0;
+
+            return WithDeviceContext(() => Bass.CurrentDevice == _resolvedDeviceIndex
+                ? Bass.CreateStream(frequency, 2, BassFlags.Float, silence, IntPtr.Zero)
+                : 0);
+        }
+    }
+
     public IAudioChannel LoadFile(string filePath)
     {
         if (string.IsNullOrWhiteSpace(filePath))
@@ -278,7 +304,7 @@ internal sealed class BassBus : IAudioBus
                 Bass.StreamFree(handle);
 
                 handle = WithDeviceContext(() =>
-                    Bass.CreateStream(filePath, 0L, 0L, BassFlags.Default | BassFlags.Prescan));
+                    Bass.CreateStream(filePath, 0L, 0L, BassFlags.Prescan));
 
                 if (handle == 0)
                 {

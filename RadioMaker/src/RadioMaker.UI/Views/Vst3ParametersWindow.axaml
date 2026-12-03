@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="RadioMaker.UI.Views.Vst3ParametersWindow"
+        Width="540" Height="470" MinWidth="400" MinHeight="280"
+        WindowStartupLocation="CenterScreen">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16" RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <TextBlock x:Name="PluginName" FontWeight="SemiBold" FontSize="16"
+                       TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            <Button x:Name="NativeEditorButton" Grid.Column="1" IsVisible="False"
+                    Content="{DynamicResource Loc.Vst3Air.OpenEditor}" Click="OnOpenEditorClick" />
+        </Grid>
+        <ScrollViewer Grid.Row="1">
+            <StackPanel x:Name="ParameterRows" Spacing="12" />
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Spacing="8">
+            <TextBlock x:Name="EditorStatus" TextWrapping="Wrap" IsVisible="False" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button x:Name="CancelButton" Content="{DynamicResource Loc.Main.Confirm.Cancel}" Click="OnCancelClick" IsCancel="True" />
+                <Button x:Name="SaveButton" Content="{DynamicResource Loc.Vst3Air.SaveParameters}" Click="OnSaveClick" IsDefault="True" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

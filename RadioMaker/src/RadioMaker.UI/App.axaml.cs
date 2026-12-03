@@ -171,6 +171,7 @@ public partial class App : Application
             }
 
             // ── Paso 5: interfaz ──────────────────────────────────────
+            viewModel.Vst3Air.Start();
             splash.ReportProgress(0.92, LocalizationService.GetString("Loc.Splash.PreparingInterface"));
             await Task.Delay(250);
 
@@ -183,6 +184,7 @@ public partial class App : Application
             {
                 try { viewModel.SaveWorkspace(); }
                 catch (Exception ex) { AppLogger.Error("APP SHUTDOWN", "No se pudo guardar el workspace al cerrar", ex); }
+                viewModel.Vst3Air.Dispose();
                 try { engine.Dispose(); }
                 catch (Exception ex) { AppLogger.Error("APP SHUTDOWN", "Error al liberar el motor de audio", ex); }
                 try { AppLogger.Service.Dispose(); } catch { }

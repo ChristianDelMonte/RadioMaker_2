@@ -123,6 +123,13 @@ persistente.
   - Ganancia calculada para evitar clipping.
 - **Cache persistente de análisis** (`.rmt` por archivo) para que el análisis
   de trim + normalización sea instantáneo en la segunda reproducción.
+- **VST3 en Aire**. RadioMaker detecta plugins en una carpeta común al arrancar
+  y restaura la cadena seleccionada, de hasta ocho efectos estéreo. La cadena
+  procesa la mezcla del dispositivo de Aire y vuelve al audio original si falla
+  el procesamiento.
+- **Edición VST3 en vivo** desde el botón **VST3** junto al indicador **Aire**.
+  Los ajustes se escuchan durante la reproducción y se guardan al cerrar el
+  editor. [Configurar y usar VST3](RadioMaker/docs/manual-usuario.md#efectos-vst3-en-aire)
 
 #### 🎚️ Visualización
 
@@ -324,7 +331,9 @@ RadioMaker y aplicaciones UI propias que se empaquetan como complementos.
 RadioMaker_2/                              ← raíz del repositorio
 ├── RadioMaker/                            ← aplicación principal
 │   ├── docs/
-│   │   └── manual-usuario.md              ← manual para usuarios y Wiki
+│   │   ├── manual-usuario.md              ← manual en español y Wiki
+│   │   └── user-manual.en.md              ← manual en inglés
+│   ├── native/vst3/                       ← puente VST3 y ayuda de compilación
 │   ├── src/
 │   │   ├── RadioMaker.Core/
 │   │   │   ├── Abstractions/               ← interfaces de audio
@@ -478,6 +487,25 @@ dotnet build RadioMaker/src/RadioMaker.UI/RadioMaker.UI.csproj -c Release -r osx
 
 ### Compilación distribuible (self-contained, con addons)
 
+Para incluir VST3, compile e instale el puente para el RID de destino. Si
+falta el binario o `VST3-SDK-LICENSE.txt`, los scripts muestran un aviso y
+generan el paquete de RadioMaker con sus complementos, sin VST3.
+
+| Destino | Puente VST3 |
+|---|---|
+| Windows x64 (`win-x64`) | `RadioMakerVst3.dll` |
+| Linux x64 (`linux-x64`) | `libRadioMakerVst3.so` |
+| macOS Intel o Apple Silicon (`osx-x64` / `osx-arm64`) | `libRadioMakerVst3.dylib` de la arquitectura elegida |
+
+Los scripts buscan el puente en `RadioMaker/native/vst3/obj/bridge-<rid>/installed`.
+Windows también reconoce `RadioMaker/native/vst3/obj/windows-ninja/installed`.
+Use `-Vst3BridgeDirectory "ruta-al-puente"` si lo instaló en otra carpeta.
+Para compilar y empaquetar en un solo paso desde el sistema de destino, use
+`pwsh -File ./RadioMaker/native/vst3/build-bridge.ps1 -Vst3SdkRoot "ruta-al-sdk" -Publish`.
+Para agregar el puente a una compilación directa con `dotnet build`, pase
+`-p:Vst3BridgeDirectory="ruta-al-puente"`.
+[Guía de compilación del puente](RadioMaker/native/vst3/README.md#compilar-el-puente)
+
 Ejecute los scripts de PowerShell desde la raíz del repositorio (`RadioMaker_2`):
 
 ```
@@ -496,11 +524,14 @@ Cada script:
 1. Compila `RadioMaker.UI`, `RMVoice.UI` y `RMWave.UI` para el RID
 correspondiente (self-contained).
 2. Copia los addons a `Addons/RMVoice/` y `Addons/RMWave/`.
-3. Verifica que los binarios y las librerías nativas estén presentes.
+3. Si el puente VST3 y su aviso de licencia están disponibles, los copia junto al ejecutable y verifica ambos archivos.
 4. Incluye el `README-{PLATAFORMA}.md` correspondiente.
 5. Genera el `.zip` / `.tar.gz` final.
 
 **Salida**: `publish/RadioMaker-{plataforma}.[zip|tar.gz]`
+
+Se verificaron la edición VST3 en vivo con MP3 y la publicación del puente en
+Windows x64. Las pruebas de ejecución en macOS y Linux siguen pendientes.
 
 ---
 
@@ -515,6 +546,11 @@ correspondiente (self-contained).
 perdieron al pasar por el pendrive).
 4. **macOS**: ejecutar **una vez** `bash first-run.sh` (hace `chmod +x` +
 `codesign --force --sign -` + limpia cuarentena) y luego `./run.sh`.
+
+En el primer inicio, elija español o inglés. Si cierra el selector, RadioMaker
+usa español cuando detecta el sistema en español e inglés para los demás
+idiomas. La presentación inicial reproduce el audio del idioma elegido y se
+muestra una vez por perfil de usuario.
 
 ### Ver READMEs específicos por plataforma
 
@@ -660,7 +696,6 @@ lo es**. La licencia de BASS prevalece sobre el wrapper.
 - □ **Validación del motor de audio multiplataforma**: probar BASS y sus addons en Windows, macOS y Linux, cubrir formatos/dispositivos y documentar los requisitos de licencia aplicables al usuario final. Evaluar otro backend solo si aporta una ventaja técnica concreta o mejora compatibilidad, no como requisito de gratuidad.
 - □ **Proveedores externos configurables**: permitir elegir/configurar servicios de clima y otros datos; mostrar sus requisitos y degradar con seguridad si el servicio no está disponible.
 - □ **Emisión de streaming**: codificar y enviar la salida a Icecast/SHOUTcast con reconexión, metadatos “now playing” y varios perfiles de calidad; RadioMaker no dependerá de vender un servicio de hosting propio.
-- □ **AutoDJ con relojes y rotaciones**: generar y mantener una grilla de emisión continua a partir de plantillas por hora, categorías y reglas de selección.
 - □ **Biblioteca musical y reglas anti-repetición**: catálogo central con metadatos, intro/outro/cues, búsqueda avanzada y separación por artista, título, género y período.
 - □ **Voice tracking**: grabar, preescuchar y ubicar enlaces de locutor entre la salida de una pista y la entrada de la siguiente.
 - □ **Auditoría de emisión y aircheck**: historial real de lo emitido con hora/duración y grabación continua o segmentada del bus de aire, con retención configurable.
@@ -668,15 +703,9 @@ lo es**. La licencia de BASS prevalece sobre el wrapper.
 - □ **Entradas y retransmisión**: streams y entrada de línea como fuentes programables, incluyendo toma prioritaria y retorno automático a la programación.
 - □ **Locución dinámica**: evaluar TTS local/offline y proveedores en nube como opciones; documentar licencias/costos de cada motor o voz y mantener disponible el flujo actual de RMVoice.
 - □ **Comandos y eventos automatizables**: acciones programadas (volumen, iniciar/detener, cargar/generar listas, llamadas HTTP) y cola de eventos manuales.
-- □ **Marcas / sweepers**: insertar identificadores o separadores sobre intros/outros mediante cues, con control de prioridad y mezcla.
-- □ **Programación comercial**: bloques de anuncios, campañas, reportes de emisión y, para una etapa avanzada, reemplazo local de publicidad en retransmisiones.
 - □ **Sincronización y recuperación**: importar automáticamente medios desde carpetas vigiladas, copias de seguridad/restauración y recuperación ante fallos.
 - □ **Multiestación y multiusuario**: servicios distribuidos, permisos por operador y sincronización en red (etapa avanzada, orientada a grupos de emisoras).
-- □ **Integración de estudio**: MIDI/fader start primero; protocolos de consola y GPIO según demanda y disponibilidad multiplataforma.
-- □ **UI multi-idioma** (actualmente en español).
 - □ **Soporte de múltiples monitores** para la preescucha.
-- □ **Plugin system** para módulos externos.
-- □ **Flujo de noticias y producción multimedia**: rundown/editor colaborativo y datos asociados al programa (etapa avanzada; no bloquea el foco inicial de automatización de audio).
 
 #### Priorización sugerida
 

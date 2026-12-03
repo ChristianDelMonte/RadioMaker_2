@@ -9,6 +9,22 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        if (args.Length > 0 && args[0] == Services.Vst3EditorSession.WorkerArgument)
+        {
+            Environment.ExitCode = Services.Vst3EditorSession.RunWorker(args);
+            return;
+        }
+        if (args.Length > 0 && args[0] == Services.Vst3PreviewProbe.WorkerArgument)
+        {
+            Environment.ExitCode = Services.Vst3PreviewProbe.RunWorker(args);
+            return;
+        }
+        if (args.Length > 0 && args[0] == Services.Vst3PreviewProbe.AirWorkerArgument)
+        {
+            Environment.ExitCode = Services.Vst3PreviewProbe.RunAirWorker(args);
+            return;
+        }
+
         // Configurar la licencia de QuestPDF UNA SOLA VEZ al arranque.
         // Antes se seteaba en LogExporter.ExportPdf en cada llamada, lo
         // que podía race-condicionar si dos exportaciones coincidían en

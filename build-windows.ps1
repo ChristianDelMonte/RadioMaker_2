@@ -16,6 +16,8 @@
 #     Descargalas de: https://www.un4seen.com
 # ============================================================
 
+param([string]$Vst3BridgeDirectory)
+
 $ErrorActionPreference = "Stop"
 
 # --- Configuración ---
@@ -59,6 +61,13 @@ if (-not (Test-Path $bassDir) -or -not (Test-Path (Join-Path $bassDir "bass.dll"
     if ($continue -ne "s") { exit 1 }
 }
 
+. (Join-Path $rmDeep 'native/vst3/publish-bridge.ps1')
+$vst3Bridge = Resolve-RadioMakerVst3Bridge -RuntimeIdentifier $rid -Directory $Vst3BridgeDirectory -Optional
+$vst3PublishDirectory = if ($vst3Bridge) {
+    Write-Host "Puente VST3: $($vst3Bridge.Directory)"
+    $vst3Bridge.Directory
+} else { '' }
+
 # --- Limpieza de publicaciones previas ---
 if (Test-Path $radioMakerOut) { Remove-Item -Recurse -Force $radioMakerOut }
 if (Test-Path $rmVoiceTemp)   { Remove-Item -Recurse -Force $rmVoiceTemp }
@@ -70,7 +79,8 @@ function Publish-Project {
     param(
         [string]$Csproj,
         [string]$OutputDir,
-        [string]$Label
+        [string]$Label,
+        [string[]]$AdditionalProperties = @()
     )
 
     # Limpiar obj/ y bin/ del proyecto para forzar regeneración de project.assets.json
@@ -95,14 +105,15 @@ function Publish-Project {
         -c $config -r $rid --self-contained true `
         -p:PublishSingleFile=false `
         --no-restore `
-        -o $OutputDir
+        -o $OutputDir @AdditionalProperties
 
     if ($LASTEXITCODE -ne 0) { throw "Fallo el publish de $Label" }
 }
 
 # --- 1. Publicar RadioMaker ---
 Write-Host "`n[1/7] Publicando RadioMaker ($rid, self-contained)..." -ForegroundColor Cyan
-Publish-Project -Csproj $csprojRadioMaker -OutputDir $radioMakerOut -Label "RadioMaker"
+Publish-Project -Csproj $csprojRadioMaker -OutputDir $radioMakerOut -Label "RadioMaker" -AdditionalProperties @("-p:Vst3BridgeDirectory=$vst3PublishDirectory")
+if ($vst3Bridge) { Assert-RadioMakerVst3Published -Bridge $vst3Bridge -OutputDirectory $radioMakerOut }
 
 # --- 2. Publicar RMVoice ---
 Write-Host "`n[2/7] Publicando RMVoice ($rid, self-contained)..." -ForegroundColor Cyan

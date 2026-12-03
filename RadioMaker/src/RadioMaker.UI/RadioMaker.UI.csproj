@@ -183,4 +183,11 @@
           CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(Vst3BridgeDirectory)' != ''">
+    <None Include="$(Vst3BridgeDirectory)/*RadioMakerVst3.dll;$(Vst3BridgeDirectory)/*RadioMakerVst3.so;$(Vst3BridgeDirectory)/*RadioMakerVst3.dylib;$(Vst3BridgeDirectory)/VST3-SDK-LICENSE*.txt"
+          Link="%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

@@ -740,6 +740,14 @@ public partial class MainWindow : Window
     // VU Meter, Plugins de formato, Apariencia).
     // ═════════════════════════════════════════════════════════════════════
 
+    private async void OnVst3LiveEffectClick(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { DataContext: Vst3LiveEffect effect } ||
+            DataContext is not MainWindowViewModel vm) return;
+        Vst3LiveMenuButton.Flyout?.Hide();
+        await vm.Vst3Air.OpenLiveEditorAsync(effect);
+    }
+
     private async void OnConfigureAudioClick(object? sender, RoutedEventArgs e)
     {
         await OpenUnifiedSettingsAsync("fade");
@@ -1125,7 +1133,7 @@ public partial class MainWindow : Window
         // Construir todos los sub-VMs que componen la ventana unificada.
         var busesVm = new AudioBusesWindowViewModel(engine);
         var vuMeterVm = new VuMeterSettingsWindowViewModel(vm.VuSettings);
-        var pluginsVm = new PluginsWindowViewModel(engine);
+        var pluginsVm = new PluginsWindowViewModel(engine, vm.Vst3Air);
 
         var settingsVm = new AudioSettingsWindowViewModel(
             vm.Fade,

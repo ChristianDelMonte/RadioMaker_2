@@ -1,7 +1,7 @@
 # ============================================================
 # build-linux.ps1  (v2 - fuerza restore con RID)
 # Compila RadioMaker + RMVoice + RMWave para Linux (self-contained)
-# desde una máquina Windows y empaqueta como .tar.gz.
+# desde Linux o Windows y empaqueta como .tar.gz.
 #
 # Uso:
 #   1. Copiá este archivo al directorio que contiene RadioMaker, RMVoice y RMWave
@@ -15,6 +15,8 @@
 #      RadioMaker\src\RadioMaker.UI\runtimes\linux-x64\native\
 #     Descargalas de: https://www.un4seen.com
 # ============================================================
+
+param([string]$Vst3BridgeDirectory)
 
 $ErrorActionPreference = "Stop"
 
@@ -57,12 +59,17 @@ if (-not (Test-Path $bassDir) -or -not (Test-Path (Join-Path $bassDir "libbass.s
     if ($continue -ne "s") { exit 1 }
 }
 
-# --- Limpieza previa ---
-if (Test-Path $publishRoot) {
-    Write-Host "`nLimpiando publicaciones previas..."
-    Remove-Item -Recurse -Force $publishRoot
-}
+. (Join-Path $rmDeep 'native/vst3/publish-bridge.ps1')
+$vst3Bridge = Resolve-RadioMakerVst3Bridge -RuntimeIdentifier $rid -Directory $Vst3BridgeDirectory -Optional
+$vst3PublishDirectory = if ($vst3Bridge) {
+    Write-Host "Puente VST3: $($vst3Bridge.Directory)"
+    $vst3Bridge.Directory
+} else { '' }
 
+# --- Limpieza de esta publicación ---
+if (Test-Path -LiteralPath $radioMakerOut) { Remove-Item -Recurse -Force -LiteralPath $radioMakerOut }
+if (Test-Path -LiteralPath $rmVoiceTemp) { Remove-Item -Recurse -Force -LiteralPath $rmVoiceTemp }
+if (Test-Path -LiteralPath $rmWaveTemp) { Remove-Item -Recurse -Force -LiteralPath $rmWaveTemp }
 New-Item -ItemType Directory -Force -Path $publishRoot | Out-Null
 
 # --- Helper: restore + publish con RID ---
@@ -70,7 +77,8 @@ function Publish-Project {
     param(
         [string]$Csproj,
         [string]$OutputDir,
-        [string]$Label
+        [string]$Label,
+        [string[]]$AdditionalProperties = @()
     )
 
     # Limpiar obj/ y bin/ del proyecto para forzar regeneración de project.assets.json
@@ -95,14 +103,15 @@ function Publish-Project {
         -c $config -r $rid --self-contained true `
         -p:PublishSingleFile=false `
         --no-restore `
-        -o $OutputDir
+        -o $OutputDir @AdditionalProperties
 
     if ($LASTEXITCODE -ne 0) { throw "Fallo el publish de $Label" }
 }
 
 # --- 1. Publicar RadioMaker ---
 Write-Host "`n[1/7] Publicando RadioMaker ($rid, self-contained)..." -ForegroundColor Cyan
-Publish-Project -Csproj $csprojRadioMaker -OutputDir $radioMakerOut -Label "RadioMaker"
+Publish-Project -Csproj $csprojRadioMaker -OutputDir $radioMakerOut -Label "RadioMaker" -AdditionalProperties @("-p:Vst3BridgeDirectory=$vst3PublishDirectory")
+if ($vst3Bridge) { Assert-RadioMakerVst3Published -Bridge $vst3Bridge -OutputDirectory $radioMakerOut }
 
 # --- 2. Publicar RMVoice ---
 Write-Host "`n[2/7] Publicando RMVoice ($rid, self-contained)..." -ForegroundColor Cyan
@@ -211,27 +220,29 @@ Write-Host "`n[7/7] Empaquetando como .tar.gz..." -ForegroundColor Cyan
 $tarPath = Join-Path $publishRoot "RadioMaker-linux.tar.gz"
 $tarSuccess = $false
 
-try {
-    & tar.exe --mode=0755 -czf $tarPath -C $publishRoot "RadioMaker-linux" 2>$null
-    if ($LASTEXITCODE -eq 0 -and (Test-Path $tarPath)) {
-        $tarSuccess = $true
-        Write-Host "  tar.gz creado con --mode=0755 (permisos preservados)" -ForegroundColor Green
-    }
-} catch { }
+$tarCommand = (Get-Command tar -CommandType Application | Select-Object -First 1).Source
+if ($IsLinux) {
+    & chmod +x (Join-Path $radioMakerOut 'RadioMaker') (Join-Path $addonsRmVoice 'RMVoice') (Join-Path $addonsRmWave 'RMWave') $runShPath
+    if ($LASTEXITCODE -ne 0) { throw 'No se pudieron preparar los permisos del paquete Linux.' }
+} else {
+    try {
+        & $tarCommand --mode=0755 -czf $tarPath -C $publishRoot "RadioMaker-linux" 2>$null
+        $tarSuccess = $LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $tarPath -PathType Leaf)
+    } catch { }
+}
 
 if (-not $tarSuccess) {
-    Write-Host "  --mode no soportado por este tar.exe, usando fallback..." -ForegroundColor Yellow
-    & tar.exe -czf $tarPath -C $publishRoot "RadioMaker-linux"
+    & $tarCommand -czf $tarPath -C $publishRoot "RadioMaker-linux"
     if ($LASTEXITCODE -ne 0) {
         Write-Host "  ERROR: no se pudo crear el tar.gz" -ForegroundColor Red
     } else {
         $tarSuccess = $true
-        Write-Host "  tar.gz creado (sin --mode, requiere run.sh o chmod en Linux)" -ForegroundColor Yellow
+        Write-Host "  tar.gz creado" -ForegroundColor Green
     }
 }
 
 if ($tarSuccess) {
-    $tarListing = & tar.exe -tvzf $tarPath 2>$null
+    $tarListing = & $tarCommand -tvzf $tarPath 2>$null
     $exeLine = $tarListing | Where-Object { $_ -match "RadioMaker-linux/RadioMaker$" } | Select-Object -First 1
     if ($exeLine -match "^-rwx") {
         Write-Host "  Verificacion: RadioMaker tiene +x en el tar" -ForegroundColor Green

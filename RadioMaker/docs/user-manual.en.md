@@ -17,6 +17,12 @@ The add-ons included in the package extend its features:
 
 ## 2. Getting started
 
+At first launch, you can choose English or Spanish. If you close the language
+picker, RadioMaker uses Spanish on systems it detects as Spanish and English
+for other languages. The welcome presentation plays in the selected language
+and appears once per user profile. You can change the language later in
+**Settings**.
+
 ### 2.1 Check the audio output
 
 1. Open **Settings** from the gear icon in the main window.
@@ -34,7 +40,7 @@ Sequences and Chainers do not have their own bus selector. They inherit routing 
 
 The window is organized into these areas:
 
-- **Top bar:** File, Edit, Playlists, Settings, Add-ons, and Help menus; on-air indicator and theme selector.
+- **Top bar:** File, Edit, Playlists, Settings, Add-ons, and Help menus, plus the on-air indicator and theme selector. The **VST3** button appears when an on-air chain is loaded.
 - **Top information panel:** current and next content, time, clock, volume control, voice announcements, Ducking, and Emergency access.
 - **Left column:** Events and work tabs such as Scheduled, Sequences, Playlists, Chainers, and Notes.
 - **Center column:** Cart boards and work tabs. Spectrum, Equalizer, and Log are at the bottom.
@@ -183,12 +189,37 @@ Open **Settings** to adjust:
 - **Output Buses:** available devices and buses.
 - **Module Routing:** buses for Cart, Playlist, Scheduled, and File Manager.
 - **VU Meter:** meter appearance and behavior.
-- **Format Plugins:** audio extensions available in the package.
+- **Format plugins:** the **BASS** tab lists available audio formats, and the **On-air VST3** tab manages effects for the on-air output.
 - **Appearance:** visual options.
 - **Weather Data:** settings associated with weather announcements.
 - **Behavior:** coexistence policies for situations where two sources compete for playback resources.
 
 Settings take effect immediately where applicable. Bus configuration is saved from its section.
+
+### On-air VST3 effects
+
+RadioMaker accepts **VST3** effects with stereo input and output, built for
+RadioMaker's operating system and architecture. If a vendor distributes the same
+effect in VST2 and VST3, choose the VST3 version.
+
+1. Open **Settings → Format plugins → On-air VST3**. The panel shows the plugin folder within RadioMaker's user data directory (`RadioMaker/Plugins/VST3`).
+2. Copy the complete `.vst3` file or bundle there. RadioMaker checks plugins at startup. If it's already open, click **Scan again**.
+3. Select a plugin and click **Add to chain**. Add up to eight effects and arrange them with **Move up** and **Move down**. The signal runs through them from top to bottom.
+4. Click **Save and apply**. RadioMaker restores this chain at future launches. To prepare an effect that is still off air, select it, open **Parameters…**, and click **Save parameters** before applying the chain.
+5. During playback, open the **VST3** menu next to the on-air indicator and choose an effect. RadioMaker opens the plugin's editor when compatible. It also provides controls for the parameters the effect exposes. Adjustments take effect while you edit and are saved when you close the editor.
+
+Select the **ON-AIR bus** under **Settings → Module routing**. The chain receives
+the full stereo mix that RadioMaker sends to that bus's physical device,
+including other buses that use the same output. Select the
+device by name on those buses to share processing. The **System default**
+output can have its own mix.
+
+To compare with the original audio, enable **Chain bypass** and click
+**Save and apply**. To remove the chain from the device, remove all effects and
+save again. An attached chain adds about 100 ms of delay, plus any plugin
+latency. If a processed block misses its deadline or the worker process fails,
+RadioMaker keeps sending the original audio. On Linux with native Wayland, you
+can edit parameters using RadioMaker's controls.
 
 ### Audio tags and logging
 
@@ -298,6 +329,16 @@ RadioMaker native formats store configuration and media paths. To move projects 
 2. Make sure a profile is selected and its audio and tables are configured.
 3. Check the location and weather data for weather announcements.
 4. Test an announcement manually in RMVoice.
+
+### A VST3 effect is missing or has no audible effect
+
+If the panel reports a missing VST3 bridge, its controls are disabled. To
+enable them, restore your platform's bridge next to the RadioMaker executable
+and restart the application. Normal playback remains available.
+
+1. Check that the effect is a stereo VST3 for your platform and that the complete `.vst3` file or bundle is present. Click **Scan again** and check the rejected count.
+2. Make sure the effect is in the applied chain and **Chain bypass** is off. Test with audio routed to the on-air device.
+3. If the panel reports that the VST3 process stopped, click **Save and apply** to retry and check the **Log** for the error.
 
 ### A project cannot find its audio files
 
