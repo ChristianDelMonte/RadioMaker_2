@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/RMCast.Core/RMCast.Core.csproj" />
+  <Project Path="src/RMCast.UI/RMCast.UI.csproj" />
+</Solution>

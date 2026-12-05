@@ -14,7 +14,9 @@ using Avalonia.Platform.Storage;
 using RadioMaker.Core.Abstractions;
 using RadioMaker.Core.Scheduling;
 using RadioMaker.UI.Localization;
+using RadioMaker.UI.Services;
 using RadioMaker.UI.ViewModels;
+using RMCast.Transport;
 
 namespace RadioMaker.UI.Views;
 
@@ -42,6 +44,13 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        RefreshCastIndicator();
+        LocalizationService.LanguageChanged += OnCastLanguageChanged;
+        Closed += (_, _) =>
+        {
+            LocalizationService.LanguageChanged -= OnCastLanguageChanged;
+            StopCastHost();
+        };
 
         // En Linux, el metodo de extension no funciona de forma fiable.
         // Se usa la barra nativa del sistema. La barra personalizada se oculta.
@@ -639,23 +648,119 @@ public partial class MainWindow : Window
     // la misma carpeta, o en "complementos" (case-insensitive en Win).
     // ═════════════════════════════════════════════════════════════════════
 
+    private CastAudioHost? _castAudioHost;
+    private Process? _castProcess;
+    private CastLinkStatus _castStatus;
+    private static readonly IBrush CastIdleBrush = Brush.Parse("#94A3B8");
+    private static readonly IBrush CastStreamingBrush = Brush.Parse("#16A34A");
+    private static readonly IBrush CastFaultBrush = Brush.Parse("#EF4444");
+
+    private void OnCastLanguageChanged(object? sender, EventArgs args) => RefreshCastIndicator();
+
+    private void RefreshCastIndicator()
+    {
+        string protocol = _castStatus.Protocol switch
+        {
+            CastLinkProtocol.Icecast => "Icecast",
+            CastLinkProtocol.Shoutcast => "SHOUTcast",
+            _ => "RMCast"
+        };
+        string tooltipKey = _castStatus.State switch
+        {
+            CastLinkState.Connecting => "Loc.Toolbar.Cast.Connecting",
+            CastLinkState.Streaming => "Loc.Toolbar.Cast.Streaming",
+            CastLinkState.Retrying => "Loc.Toolbar.Cast.Retrying",
+            CastLinkState.Error => "Loc.Toolbar.Cast.Error",
+            CastLinkState.Stopping => "Loc.Toolbar.Cast.Stopping",
+            _ => "Loc.Toolbar.Cast.Disconnected"
+        };
+        CastIndicatorText.Text = protocol;
+        CastIndicatorLed.Fill = _castStatus.State switch
+        {
+            CastLinkState.Streaming => CastStreamingBrush,
+            CastLinkState.Retrying or CastLinkState.Error => CastFaultBrush,
+            _ => CastIdleBrush
+        };
+        string description = $"{protocol} · {LocalizationService.GetString(tooltipKey)}";
+        ToolTip.SetTip(CastIndicator, description);
+        Avalonia.Automation.AutomationProperties.SetName(CastIndicator, description);
+    }
+
     private void OnMenuLaunchRMWave(object? sender, RoutedEventArgs e)
-        => LaunchComplement("RMWave", "RM Wave");
+        => LaunchComplement("RMWave", "RM Wave")?.Dispose();
 
     private void OnMenuLaunchRMVoice(object? sender, RoutedEventArgs e)
-        => LaunchComplement("RMVoice", "RM Voice");
+        => LaunchComplement("RMVoice", "RM Voice")?.Dispose();
 
     private void OnMenuLaunchRMCast(object? sender, RoutedEventArgs e)
-        => LaunchComplement("RMCast", "RM Cast");
+    {
+        if (DataContext is not MainWindowViewModel vm) return;
+        if (_castProcess is { HasExited: false })
+        {
+            vm.SetLocalizedStatus("Loc.Main.Status.AddonRunning", "RMCast");
+            return;
+        }
+
+        StopCastHost();
+        CastAudioHost? host = null;
+        host = new CastAudioHost(() =>
+        {
+            string air = vm.Routing.AirBusId;
+            string title = vm.IsNowPlayingActive &&
+                string.Equals(vm.NowPlayingChannel?.BusId, air, StringComparison.OrdinalIgnoreCase)
+                ? string.Join(" — ", new[] { vm.NowPlayingArtist, vm.NowPlayingTitle }
+                    .Where(s => !string.IsNullOrWhiteSpace(s)))
+                : string.Empty;
+            return (vm.AudioEngine.GetBus(air), title);
+        }, status => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (!ReferenceEquals(_castAudioHost, host)) return;
+            _castStatus = status;
+            RefreshCastIndicator();
+        }));
+        _castProcess = LaunchComplement("RMCast", "RMCast", "--air-pipe", host.PipeName,
+            "--parent", Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            "--language", LocalizationService.CurrentLanguage);
+
+        if (_castProcess is null) host.Dispose();
+        else
+        {
+            _castAudioHost = host;
+            var process = _castProcess;
+            process.Exited += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+            {
+                if (!ReferenceEquals(_castProcess, process)) return;
+                var status = _castStatus;
+                bool failed = process.ExitCode != 0;
+                StopCastHost();
+                if (failed)
+                {
+                    _castStatus = status with { State = CastLinkState.Error };
+                    RefreshCastIndicator();
+                }
+            });
+            process.EnableRaisingEvents = true;
+        }
+    }
+
+    internal void StopCastHost()
+    {
+        _castAudioHost?.Dispose();
+        _castAudioHost = null;
+        _castProcess?.Dispose();
+        _castProcess = null;
+        _castStatus = default;
+        RefreshCastIndicator();
+    }
 
     /// -------------
     /// Busca y lanza un complemento externo. Busca el ejecutable en varias
     /// ubicaciones posibles (con subcarpeta "Complementos" en español o
     /// ingles, o en el mismo directorio que RadioMaker.exe).
     /// -------------
-    private void LaunchComplement(string baseName, string displayName)
+    private Process? LaunchComplement(string baseName, string displayName, params string[] arguments)
     {
-        if (DataContext is not MainWindowViewModel vm) return;
+        if (DataContext is not MainWindowViewModel vm) return null;
 
         string exeName = OperatingSystem.IsWindows() ? baseName + ".exe" : baseName;
         var baseDir = AppContext.BaseDirectory;
@@ -687,8 +792,9 @@ public partial class MainWindow : Window
                     WorkingDirectory = Path.GetDirectoryName(path) ?? baseDir
                 };
                 psi.ArgumentList.Add("--from-radiomaker");
+                foreach (var argument in arguments) psi.ArgumentList.Add(argument);
 
-                Process.Start(psi);
+                var process = Process.Start(psi);
 
                 vm.SetLocalizedStatus("Loc.Main.Status.AddonStarting", displayName);
 
@@ -701,7 +807,7 @@ public partial class MainWindow : Window
                 }
                 catch { }
 
-                return;
+                return process;
             }
             catch (Exception ex)
             {
@@ -716,11 +822,12 @@ public partial class MainWindow : Window
                 catch { }
 
                 vm.SetLocalizedStatus("Loc.Main.Status.AddonStartError", displayName, ex.Message);
-                return;
+                return null;
             }
         }
 
         vm.SetLocalizedStatus("Loc.Main.Status.AddonNotFound", displayName, exeName);
+        return null;
     }
 
     // ═════════════════════════════════════════════════════════════════════

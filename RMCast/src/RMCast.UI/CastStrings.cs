@@ -1,0 +1,67 @@
+namespace RMCast.UI;
+
+internal static class CastStrings
+{
+    private static readonly Dictionary<string, (string Spanish, string English)> Text = new()
+    {
+        ["Language"] = ("Idioma", "Language"),
+        ["SwitchToLight"] = ("Cambiar a tema claro", "Switch to light theme"),
+        ["SwitchToDark"] = ("Cambiar a tema oscuro", "Switch to dark theme"),
+        ["MinimizeWindow"] = ("Minimizar", "Minimize"),
+        ["MaximizeWindow"] = ("Maximizar", "Maximize"),
+        ["RestoreWindow"] = ("Restaurar tamaño", "Restore size"),
+        ["CloseWindow"] = ("Cerrar", "Close"),
+        ["Source"] = ("Fuente de audio", "Audio source"),
+        ["Air"] = ("Aire de RadioMaker · mezcla del dispositivo", "RadioMaker Air · device mix"),
+        ["DefaultInput"] = ("Entrada predeterminada del sistema", "System default input"),
+        ["Refresh"] = ("Actualizar", "Refresh"),
+        ["Server"] = ("Servidor de transmisión", "Streaming server"),
+        ["Protocol"] = ("Protocolo", "Protocol"),
+        ["Host"] = ("Servidor", "Host"),
+        ["Port"] = ("Puerto", "Port"),
+        ["Mount"] = ("Punto de montaje", "Mount point"),
+        ["StreamId"] = ("ID de transmisión", "Stream ID"),
+        ["User"] = ("Usuario", "Username"),
+        ["Optional"] = ("Opcional", "Optional"),
+        ["Password"] = ("Contraseña", "Password"),
+        ["StreamName"] = ("Nombre de la radio", "Station name"),
+        ["Bitrate"] = ("MP3 · tasa de bits", "MP3 · bitrate"),
+        ["StreamLevel"] = ("Nivel de transmisión", "Stream level"),
+        ["LeftChannelInitial"] = ("I", "L"),
+        ["RightChannelInitial"] = ("D", "R"),
+        ["Connect"] = ("Conectar", "Connect"),
+        ["Disconnect"] = ("Desconectar", "Disconnect"),
+        ["Idle"] = ("Sin conexión", "Disconnected"),
+        ["Connecting"] = ("Conectando…", "Connecting…"),
+        ["Streaming"] = ("Transmitiendo", "Streaming"),
+        ["WaitingForAudio"] = ("Servidor conectado. Iniciando envío de audio…", "Server connected. Starting audio output…"),
+        ["NoCastData"] = ("El envío de datos de audio al servidor se detuvo.", "Audio data stopped reaching the server."),
+        ["NoAirSignal"] = ("Sin señal en la salida de Aire. Revisá el ruteo del audio que está sonando.",
+            "No signal on the Air output. Check the routing of the audio that is playing."),
+        ["NoInputSignal"] = ("Sin señal en la entrada seleccionada.", "No signal on the selected input."),
+        ["Stopping"] = ("Desconectando…", "Disconnecting…"),
+        ["Retrying"] = ("Reconectando…", "Reconnecting…"),
+        ["AirUnavailable"] = ("La mezcla de Aire no está disponible.", "The Air mix is unavailable."),
+        ["ParentExited"] = ("RadioMaker se cerró. Volvé a abrir el complemento desde RadioMaker.",
+            "RadioMaker closed. Reopen the add-on from RadioMaker."),
+        ["NativeUnavailable"] = ("Faltan bibliotecas de audio o no se pudieron cargar.",
+            "The audio libraries are missing or could not be loaded."),
+        ["InputUnavailable"] = ("La entrada de audio no está disponible.", "The audio input is unavailable."),
+        ["EncoderUnavailable"] = ("No se pudo iniciar el codificador MP3.", "Could not start the MP3 encoder."),
+        ["ServerUnavailable"] = ("El servidor no está disponible o cerró la conexión.",
+            "The server is unavailable or closed the connection."),
+        ["Denied"] = ("El servidor rechazó las credenciales de origen.", "The server rejected the source credentials."),
+        ["InvalidServer"] = ("Ingresá un servidor válido y un puerto entre 1 y 65535.",
+            "Enter a valid host and a port between 1 and 65535."),
+        ["InvalidMount"] = ("Ingresá un punto de montaje que comience con /.", "Enter a mount point starting with /."),
+        ["InvalidStreamId"] = ("Ingresá un ID de transmisión mayor que cero.", "Enter a stream ID greater than zero."),
+        ["InvalidDetails"] = ("Revisá el usuario y nombre de la radio.", "Check the username and station name."),
+        ["InvalidBitrate"] = ("Seleccioná una tasa de bits válida.", "Select a valid bitrate."),
+        ["InvalidPassword"] = ("Ingresá una contraseña de origen válida.", "Enter a valid source password."),
+        ["Unexpected"] = ("Ocurrió un error al transmitir.", "An error occurred while streaming."),
+        ["SettingsNotSaved"] = ("No se pudieron guardar las preferencias.", "Could not save preferences.")
+    };
+
+    public static string Get(string key, bool spanish) =>
+        Text.TryGetValue(key, out var text) ? (spanish ? text.Spanish : text.English) : key;
+}

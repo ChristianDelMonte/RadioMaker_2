@@ -1,10 +1,10 @@
 # ============================================================
 # build-windows.ps1
-# Compila RadioMaker + RMVoice + RMWave para Windows (self-contained)
+# Compila RadioMaker + RMVoice + RMWave + RMCast para Windows (self-contained)
 # y empaqueta como .zip.
 #
 # Uso:
-#   1. Copiá este archivo al directorio que contiene RadioMaker, RMVoice y RMWave
+#   1. Copiá este archivo al directorio que contiene RadioMaker, RMVoice, RMWave y RMCast
 #   2. Abrí PowerShell en ese directorio
 #   3. Ejecutá:  .\build-windows.ps1
 #
@@ -46,10 +46,12 @@ Write-Host "Runtime Identifier: $rid"
 $csprojRadioMaker = Join-Path $rmDeep "src\RadioMaker.UI\RadioMaker.UI.csproj"
 $csprojRmVoice    = Join-Path $rmVoice "src\RMVoice.UI\RMVoice.UI.csproj"
 $csprojRmWave     = Join-Path $rmWave "src\RMWave.UI\RMWave.UI.csproj"
+$csprojRmCast     = Join-Path $root "RMCast/src/RMCast.UI/RMCast.UI.csproj"
 
 if (-not (Test-Path $csprojRadioMaker)) { throw "No se encuentra: $csprojRadioMaker" }
 if (-not (Test-Path $csprojRmVoice))    { throw "No se encuentra: $csprojRmVoice" }
 if (-not (Test-Path $csprojRmWave))     { throw "No se encuentra: $csprojRmWave" }
+if (-not (Test-Path $csprojRmCast))     { throw "No se encuentra: $csprojRmCast" }
 
 # Verificar BASS Windows
 $bassDir = Join-Path $rmDeep "src\RadioMaker.UI\runtimes\$rid\native"
@@ -62,6 +64,8 @@ if (-not (Test-Path $bassDir) -or -not (Test-Path (Join-Path $bassDir "bass.dll"
 }
 
 . (Join-Path $rmDeep 'native/vst3/publish-bridge.ps1')
+. (Join-Path $root 'distribution/verify-rmcast.ps1')
+$rmCastRequiredFiles = Get-RMCastPackageFiles -RuntimeIdentifier $rid
 $vst3Bridge = Resolve-RadioMakerVst3Bridge -RuntimeIdentifier $rid -Directory $Vst3BridgeDirectory -Optional
 $vst3PublishDirectory = if ($vst3Bridge) {
     Write-Host "Puente VST3: $($vst3Bridge.Directory)"
@@ -111,20 +115,26 @@ function Publish-Project {
 }
 
 # --- 1. Publicar RadioMaker ---
-Write-Host "`n[1/7] Publicando RadioMaker ($rid, self-contained)..." -ForegroundColor Cyan
+Write-Host "`n[1/8] Publicando RadioMaker ($rid, self-contained)..." -ForegroundColor Cyan
 Publish-Project -Csproj $csprojRadioMaker -OutputDir $radioMakerOut -Label "RadioMaker" -AdditionalProperties @("-p:Vst3BridgeDirectory=$vst3PublishDirectory")
 if ($vst3Bridge) { Assert-RadioMakerVst3Published -Bridge $vst3Bridge -OutputDirectory $radioMakerOut }
 
 # --- 2. Publicar RMVoice ---
-Write-Host "`n[2/7] Publicando RMVoice ($rid, self-contained)..." -ForegroundColor Cyan
+Write-Host "`n[2/8] Publicando RMVoice ($rid, self-contained)..." -ForegroundColor Cyan
 Publish-Project -Csproj $csprojRmVoice -OutputDir $rmVoiceTemp -Label "RMVoice"
 
 # --- 3. Publicar RMWave ---
-Write-Host "`n[3/7] Publicando RMWave ($rid, self-contained)..." -ForegroundColor Cyan
+Write-Host "`n[3/8] Publicando RMWave ($rid, self-contained)..." -ForegroundColor Cyan
 Publish-Project -Csproj $csprojRmWave -OutputDir $rmWaveTemp -Label "RMWave"
 
-# --- 4. Reemplazar los Addons ---
-Write-Host "`n[4/7] Reemplazando Addons con builds nativas..." -ForegroundColor Yellow
+# --- 4. Publicar RMCast ---
+Write-Host "`n[4/8] Publicando RMCast ($rid, self-contained)..." -ForegroundColor Cyan
+$addonsRmCast = Join-Path $radioMakerOut "Addons/RMCast"
+Publish-Project -Csproj $csprojRmCast -OutputDir $addonsRmCast -Label "RMCast"
+Assert-RMCastPublish -OutputDirectory $radioMakerOut -RequiredFiles $rmCastRequiredFiles
+
+# --- 5. Reemplazar los Addons ---
+Write-Host "`n[5/8] Reemplazando Addons con builds nativas..." -ForegroundColor Yellow
 
 $addonsRmVoice = Join-Path $radioMakerOut "Addons\RMVoice"
 $addonsRmWave  = Join-Path $radioMakerOut "Addons\RMWave"
@@ -138,13 +148,14 @@ Copy-Item -Recurse -Force $rmWaveTemp  $addonsRmWave
 Remove-Item -Recurse -Force $rmVoiceTemp
 Remove-Item -Recurse -Force $rmWaveTemp
 
-# --- 5. Verificación de binarios ---
-Write-Host "`n[5/7] Verificando binarios..." -ForegroundColor Cyan
+# --- 6. Verificación de binarios ---
+Write-Host "`n[6/8] Verificando binarios..." -ForegroundColor Cyan
 
 $exes = @(
     @{ Name = "RadioMaker.exe"; Path = (Join-Path $radioMakerOut "RadioMaker.exe") },
     @{ Name = "RMVoice.exe";    Path = (Join-Path $addonsRmVoice "RMVoice.exe") },
-    @{ Name = "RMWave.exe";     Path = (Join-Path $addonsRmWave "RMWave.exe") }
+    @{ Name = "RMWave.exe";     Path = (Join-Path $addonsRmWave "RMWave.exe") },
+    @{ Name = "RMCast.exe";     Path = (Join-Path $addonsRmCast "RMCast.exe") }
 )
 
 $allOk = $true
@@ -166,8 +177,8 @@ if (Test-Path $bassPath) {
     $allOk = $false
 }
 
-# --- 6. Copiar README ---
-Write-Host "`n[6/7] Copiando README..." -ForegroundColor Cyan
+# --- 7. Copiar README ---
+Write-Host "`n[7/8] Copiando README..." -ForegroundColor Cyan
 
 $readmeCandidates = @(
     (Join-Path $root "distribution\README-WINDOWS.md"),
@@ -195,14 +206,15 @@ New-Item -ItemType Directory -Path $manualOut -Force | Out-Null
 Copy-Item (Join-Path $root "RadioMaker\docs\manual-usuario.md") (Join-Path $manualOut "manual-usuario.md") -Force
 Copy-Item (Join-Path $root "RadioMaker\docs\user-manual.en.md") (Join-Path $manualOut "user-manual.en.md") -Force
 
-# --- 7. Empaquetar como .zip ---
-Write-Host "`n[7/7] Empaquetando como .zip..." -ForegroundColor Cyan
+# --- 8. Empaquetar como .zip ---
+Write-Host "`n[8/8] Empaquetando como .zip..." -ForegroundColor Cyan
 
 $zipPath = Join-Path $publishRoot "$outputFolder.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
 try {
     Compress-Archive -Path (Join-Path $publishRoot $outputFolder) -DestinationPath $zipPath -CompressionLevel Optimal
+    Assert-RMCastArchive -ArchivePath $zipPath -OutputFolder $outputFolder -RequiredFiles $rmCastRequiredFiles
     $zipSize = [math]::Round((Get-Item $zipPath).Length / 1MB, 1)
     Write-Host ("  zip creado: {0} MB" -f $zipSize) -ForegroundColor Green
 } catch {

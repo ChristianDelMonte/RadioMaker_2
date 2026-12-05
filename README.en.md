@@ -9,7 +9,7 @@
 
 [Español](README.md) · **English**
 
-Cross-platform radio automation suite consisting of **RadioMaker** as the main application, **RMVoice** for voice announcements, and **RMWave** for multitrack editing. All three projects are distributed together in one package. Written in **C# / .NET 8** with **Avalonia UI** for Windows, Linux, and macOS.
+Cross-platform radio automation suite consisting of **RadioMaker** as the main application, **RMVoice** for voice announcements, **RMWave** for multitrack editing, and **RMCast** for streaming. All four projects are distributed together in one package. Written in **C# / .NET 8** with **Avalonia UI** for Windows, Linux, and macOS.
 
 ![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blue)
@@ -24,6 +24,7 @@ Cross-platform radio automation suite consisting of **RadioMaker** as the main a
   - [RadioMaker (main engine)](#radiomaker-main-engine)
   - [RMVoice (voice announcement add-on)](#rmvoice-voice-announcement-add-on)
   - [RMWave (multitrack editing add-on)](#rmwave-multitrack-editing-add-on)
+  - [RMCast (streaming add-on)](#rmcast-streaming-add-on)
 - [User manual](RadioMaker/docs/user-manual.en.md)
 - [Project architecture](#-project-architecture-and-repository-layout)
 - [System requirements](#-system-requirements)
@@ -282,9 +283,15 @@ Multitrack audio editor for creating (`.rmw`) projects that RadioMaker later pla
 
 ---
 
+### RMCast (streaming add-on)
+
+- Streams MP3 to an Icecast or SHOUTcast 2 server and reconnects automatically.
+- Open **Add-ons > RMCast** to stream the Air device mix after effects. The standalone application uses a system audio input.
+- Available in English and Spanish with light and dark themes. [Set up and use RMCast](RadioMaker/docs/user-manual.en.md#16-rmcast-streaming).
+
 ## 🏗️ Project architecture and repository layout
 
-All three projects live in **one repository**. RadioMaker is the main application; RMVoice and RMWave have Core engines referenced by RadioMaker and their own UI applications, which are packaged as add-ons.
+All four projects live in **one repository**. RadioMaker references the RMVoice and RMWave Core engines. RMCast receives the Air mix through a local connection between processes.
 
 ```text
 RadioMaker_2/                              ← repository root
@@ -330,6 +337,11 @@ RadioMaker_2/                              ← repository root
 │   │   ├── RMWave.Core/                    ← timeline, mixing, and recording
 │   │   └── RMWave.UI/                      ← editor and visual controls
 │   └── RMWave.slnx
+├── RMCast/                                 ← streaming add-on
+│   ├── src/
+│   │   ├── RMCast.Core/                    ← input, encoding, and streaming
+│   │   └── RMCast.UI/                      ← standalone application
+│   └── RMCast.slnx
 ├── distribution/                           ← platform guides
 ├── imagenes/                               ← README images and branding
 ├── build-windows.ps1                       ← Windows packaging
@@ -365,6 +377,8 @@ The feature is split between the engine's model and persistence, the registry th
 | `RMVoice.UI` | `RMVoice` | Executable | `RMVoice.exe` (Windows) / `RMVoice` (Linux/macOS) |
 | `RMWave.Core` | `RMWave.Core` | Library | `RMWave.Core.dll` |
 | `RMWave.UI` | `RMWave` | Executable | `RMWave.exe` (Windows) / `RMWave` (Linux/macOS) |
+| `RMCast.Core` | `RMCast.Core` | Library | `RMCast.Core.dll` |
+| `RMCast.UI` | `RMCast` | Executable | `RMCast.exe` (Windows) / `RMCast` (Linux/macOS) |
 
 ### Integration between projects
 
@@ -372,6 +386,7 @@ The feature is split between the engine's model and persistence, the registry th
 - The RMVoice engine is used by `LocutionService` to play voice announcements.
 - The RMWave engine is used by `RmwChannel` to play `.rmw` files like regular audio.
 - The Core engines are included as RadioMaker dependencies. The UI applications (`RMVoice.exe`, `RMWave.exe`) are published under `Addons/RMVoice/` and `Addons/RMWave/` in the distributable package.
+- RMCast is published under `Addons/RMCast/` with BASS, BASSenc, and BASSenc MP3.
 - The package keeps all three components together and adds native BASS libraries for the target platform.
 
 ---
@@ -409,13 +424,14 @@ git clone https://github.com/ChristianDelMonte/RadioMaker_2.git
 cd RadioMaker_2
 ```
 
-The repository contains the three projects as sibling folders:
+The repository contains the four projects as sibling folders:
 
 ```text
 RadioMaker_2/
 ├── RadioMaker/
 ├── RMVoice/
-└── RMWave/
+├── RMWave/
+└── RMCast/
 ```
 
 Project references and packaging scripts rely on this layout; keep the three directories in these relative locations.
@@ -468,8 +484,8 @@ Run the PowerShell scripts from the repository root (`RadioMaker_2`):
 
 Each script:
 
-1. Builds `RadioMaker.UI`, `RMVoice.UI`, and `RMWave.UI` for the corresponding RID (self-contained).
-2. Copies the add-ons to `Addons/RMVoice/` and `Addons/RMWave/`.
+1. Builds `RadioMaker.UI`, `RMVoice.UI`, `RMWave.UI`, and `RMCast.UI` for the corresponding RID (self-contained).
+2. Packages the add-ons under `Addons/RMVoice/`, `Addons/RMWave/`, and `Addons/RMCast/`.
 3. If the VST3 bridge and its license notice are available, copies them alongside the executable and verifies both files.
 4. Includes the corresponding `README-{PLATFORM}.md`.
 5. Creates the final `.zip` / `.tar.gz`.
@@ -577,7 +593,7 @@ For step-by-step instructions for all modules, see the [user manual](RadioMaker/
 
 ### ⚠️ Important licensing notes
 
-RadioMaker, RMVoice, and RMWave are free to download and use. Third-party dependencies retain their own terms: if an end user chooses a commercial use that requires a license or subscription, they must obtain it themselves. This policy does not make third-party dependencies MIT-licensed or replace their terms; RadioMaker must clearly communicate these requirements.
+RadioMaker, RMVoice, RMWave, and RMCast are free to download and use. Third-party dependencies retain their own terms: if an end user chooses a commercial use that requires a license or subscription, they must obtain it themselves. This policy does not make third-party dependencies MIT-licensed or replace their terms; RadioMaker must clearly communicate these requirements.
 
 #### BASS (Un4seen Developments)
 
@@ -615,7 +631,7 @@ RadioMaker, RMVoice, and RMWave are free to download and use. Third-party depend
 - □ **License transparency**: maintain an inventory of dependencies, codecs, services, and terms by platform; explain what RadioMaker includes for free and which licenses/subscriptions users need for their use case.
 - □ **Cross-platform audio engine validation**: test BASS and its add-ons on Windows, macOS, and Linux; cover formats/devices and document end-user licensing requirements. Evaluate another backend only if it provides a concrete technical benefit or improves compatibility, not as a requirement for free use.
 - □ **Configurable external providers**: allow users to choose/configure weather and other data services; show their requirements and degrade safely when unavailable.
-- □ **Streaming output**: encode and send output to Icecast/SHOUTcast with reconnection, “now playing” metadata, and multiple quality profiles; RadioMaker will not depend on selling its own hosting service.
+- □ **RMCast streaming profiles** for saving several server and quality configurations.
 - □ **Music library and anti-repeat rules**: central catalog with metadata, intro/outro/cues, advanced search, and separation by artist, title, genre, and time period.
 - □ **Broadcast audit and aircheck**: actual as-played history with time/duration and continuous or segmented recording of the on-air bus, with configurable retention.
 - □ **Remote access and control API**: check status, “on air,” and “next,” and enable authenticated remote controls.
@@ -664,7 +680,7 @@ These features are proposals for evaluation; they are not necessarily implemente
 
 > **RadioMaker — Forever FREE Radio Automation Software**
 
-The three projects (RadioMaker, RMVoice, RMWave) are distributed under the **MIT** license for their own code.
+The four projects (RadioMaker, RMVoice, RMWave, and RMCast) are distributed under the **MIT** license for their own code.
 
 **Third-party libraries retain their own licenses** (see Libraries and licenses). In particular:
 
@@ -685,7 +701,7 @@ Contributions are welcome. For large changes, open an issue first to discuss wha
 ### How to build and test
 
 1. Fork the `RadioMaker_2` repository.
-2. Clone your fork; RadioMaker, RMVoice, and RMWave are already organized as folders in the repository.
+2. Clone your fork. RadioMaker, RMVoice, RMWave, and RMCast are already organized as folders in the repository.
 3. Install the .NET 8 SDK and the native BASS libraries for your platform.
 4. Run `dotnet build RadioMaker/RadioMaker.sln` (or open the solution in VS / Rider).
 5. Run `build-{platform}.ps1` to create a distributable package.

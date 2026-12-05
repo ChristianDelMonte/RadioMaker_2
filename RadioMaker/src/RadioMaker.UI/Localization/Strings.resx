@@ -43,10 +43,16 @@
   <data name="Loc.Menu.Addons" xml:space="preserve"><value>_Complementos</value></data>
   <data name="Loc.Menu.Addons.Wave" xml:space="preserve"><value>RM Wave...</value></data>
   <data name="Loc.Menu.Addons.Voice" xml:space="preserve"><value>RM Voice...</value></data>
-  <data name="Loc.Menu.Addons.Cast" xml:space="preserve"><value>RM Cast...</value></data>
+  <data name="Loc.Menu.Addons.Cast" xml:space="preserve"><value>RMCast...</value></data>
   <data name="Loc.Menu.Help" xml:space="preserve"><value>_Ayuda</value></data>
   <data name="Loc.Menu.Help.About" xml:space="preserve"><value>Acerca de...</value></data>
   <data name="Loc.Toolbar.OnAir.Tooltip" xml:space="preserve"><value>Estado de la salida al aire</value></data>
+  <data name="Loc.Toolbar.Cast.Disconnected" xml:space="preserve"><value>Desconectado</value></data>
+  <data name="Loc.Toolbar.Cast.Connecting" xml:space="preserve"><value>Conectando…</value></data>
+  <data name="Loc.Toolbar.Cast.Streaming" xml:space="preserve"><value>Transmitiendo</value></data>
+  <data name="Loc.Toolbar.Cast.Retrying" xml:space="preserve"><value>Transmisión interrumpida. RMCast está intentando reconectar.</value></data>
+  <data name="Loc.Toolbar.Cast.Error" xml:space="preserve"><value>Error de transmisión. Revisá el estado en RMCast.</value></data>
+  <data name="Loc.Toolbar.Cast.Stopping" xml:space="preserve"><value>Desconectando…</value></data>
   <data name="Loc.Toolbar.Processing.ToggleTooltip" xml:space="preserve"><value>Activar o desactivar. Los parámetros se ajustan en Configuración.</value></data>
   <data name="Loc.Toolbar.Theme.Tooltip" xml:space="preserve"><value>Cambiar entre tema claro y oscuro</value></data>
   <data name="Loc.Toolbar.Settings.Tooltip" xml:space="preserve"><value>Configuración</value></data>
@@ -1222,6 +1228,7 @@ caratula</value></data>
   <data name="Loc.Main.Status.ScheduledItemUpdated" xml:space="preserve"><value>Item programado actualizado: {0}</value></data>
   <data name="Loc.Main.Status.LogReloaded" xml:space="preserve"><value>Log recargado.</value></data>
   <data name="Loc.Main.Status.AddonStarting" xml:space="preserve"><value>Iniciando {0}...</value></data>
+  <data name="Loc.Main.Status.AddonRunning" xml:space="preserve"><value>{0} ya está abierto.</value></data>
   <data name="Loc.Main.Status.CannotCreatePlaylistTab" xml:space="preserve"><value>No se pudo abrir una pestaña de playlist.</value></data>
   <data name="Loc.Main.Status.AddonStartError" xml:space="preserve"><value>Error al iniciar {0}: {1}</value></data>
   <data name="Loc.FileBrowser.Status.FavoriteAdded" xml:space="preserve"><value>Agregado a favoritos: {0}</value></data>

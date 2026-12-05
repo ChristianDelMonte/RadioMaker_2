@@ -10,6 +10,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RMVoice.Core", "..\RMVoice\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RMWave.Core", "..\RMWave\src\RMWave.Core\RMWave.Core.csproj", "{F30A7CDD-4790-F368-299D-237B793530A1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RMCast.Core", "..\RMCast\src\RMCast.Core\RMCast.Core.csproj", "{DC6DDC52-E5D9-4E51-8595-28BB23DE2B54}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RMCast.UI", "..\RMCast\src\RMCast.UI\RMCast.UI.csproj", "{1F2F5F3B-992E-49F9-9BEC-962574E503F0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -32,6 +36,14 @@ Global
 		{F30A7CDD-4790-F368-299D-237B793530A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F30A7CDD-4790-F368-299D-237B793530A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F30A7CDD-4790-F368-299D-237B793530A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC6DDC52-E5D9-4E51-8595-28BB23DE2B54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC6DDC52-E5D9-4E51-8595-28BB23DE2B54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC6DDC52-E5D9-4E51-8595-28BB23DE2B54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC6DDC52-E5D9-4E51-8595-28BB23DE2B54}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1F2F5F3B-992E-49F9-9BEC-962574E503F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F2F5F3B-992E-49F9-9BEC-962574E503F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F2F5F3B-992E-49F9-9BEC-962574E503F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1F2F5F3B-992E-49F9-9BEC-962574E503F0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

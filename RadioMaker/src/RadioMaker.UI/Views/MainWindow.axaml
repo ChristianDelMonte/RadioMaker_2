@@ -298,7 +298,7 @@
                         <MenuItem Header="{DynamicResource Loc.Menu.Addons}">
                             <MenuItem Header="{DynamicResource Loc.Menu.Addons.Wave}" Click="OnMenuLaunchRMWave" />
                             <MenuItem Header="{DynamicResource Loc.Menu.Addons.Voice}" Click="OnMenuLaunchRMVoice" />
-                            <MenuItem Header="{DynamicResource Loc.Menu.Addons.Cast}" Click="OnMenuLaunchRMCast" IsEnabled="False" />
+                            <MenuItem Header="{DynamicResource Loc.Menu.Addons.Cast}" Click="OnMenuLaunchRMCast" />
                         </MenuItem>
 
                         <MenuItem Header="{DynamicResource Loc.Menu.Help}">
@@ -371,6 +371,16 @@
                                            LetterSpacing="0.5"
                                            Foreground="{Binding AlAireTextColor}"
                                            VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="CastIndicator" BorderBrush="{DynamicResource BorderPrimary}"
+                                BorderThickness="1" CornerRadius="4" Padding="8,3"
+                                VerticalAlignment="Center" Margin="0,0,6,0">
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <Ellipse x:Name="CastIndicatorLed" Width="8" Height="8" VerticalAlignment="Center" />
+                                <TextBlock x:Name="CastIndicatorText" Text="RMCast" FontSize="10" FontWeight="Bold"
+                                           Foreground="{DynamicResource FgPrimary}" VerticalAlignment="Center" />
                             </StackPanel>
                         </Border>
 

@@ -98,9 +98,29 @@
     <PackageReference Include="ManagedBass.Wv" Version="4.0.2" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <RMCastProject>$(MSBuildThisFileDirectory)../../../RMCast/src/RMCast.UI/RMCast.UI.csproj</RMCastProject>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\RadioMaker.Core\RadioMaker.Core.csproj" />
+    <ProjectReference Include="$(RMCastProject)" ReferenceOutputAssembly="false" Private="false"
+                      Condition="'$(RuntimeIdentifier)' == '' AND Exists('$(RMCastProject)')" />
   </ItemGroup>
+
+  <Target Name="CopyRMCastAddon" AfterTargets="Build"
+          Condition="'$(RuntimeIdentifier)' == '' AND Exists('$(RMCastProject)')">
+    <MSBuild Projects="$(RMCastProject)" Targets="GetTargetPath" Properties="Configuration=$(Configuration)">
+      <Output TaskParameter="TargetOutputs" PropertyName="RMCastTargetFile" />
+    </MSBuild>
+    <PropertyGroup Condition="Exists('$(RMCastTargetFile)')">
+      <RMCastOutputDirectory>$([System.IO.Path]::GetDirectoryName('$(RMCastTargetFile)'))</RMCastOutputDirectory>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(RMCastOutputDirectory)' != ''">
+      <RMCastOutput Include="$(RMCastOutputDirectory)/**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(RMCastOutput)" DestinationFolder="$(OutDir)Addons/RMCast/%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
 
   <!--
     Target 1: compila explicitamente el proyecto de RMVoice (UI/EXE) antes

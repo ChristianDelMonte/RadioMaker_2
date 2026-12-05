@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../RadioMaker/src/RadioMaker.Core/Engine/AirPipeProtocol.cs" Link="AirPipeProtocol.cs" />
+    <Compile Include="../../../RadioMaker/src/RadioMaker.Core/Engine/CastLinkStatus.cs" Link="CastLinkStatus.cs" />
+    <PackageReference Include="ManagedBass" Version="4.0.2" />
+    <PackageReference Include="ManagedBass.Enc" Version="4.0.2" />
+  </ItemGroup>
+</Project>

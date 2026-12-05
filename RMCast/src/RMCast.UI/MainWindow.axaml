@@ -1,0 +1,184 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:RadioMaker.UI.Controls"
+        x:Class="RMCast.UI.MainWindow"
+        Title="RadioMaker Cast Addon" Width="620" Height="655" MinWidth="370" MinHeight="380"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="None"
+        ExtendClientAreaToDecorationsHint="True">
+  <Window.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="CastTitleBackground" Color="#18202C" />
+          <SolidColorBrush x:Key="CastTitleForeground" Color="#E2E8F0" />
+          <SolidColorBrush x:Key="CastTitleBorder" Color="#334155" />
+          <SolidColorBrush x:Key="CastThemeIcon" Color="#FBBF24" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="CastTitleBackground" Color="#EBF1F8" />
+          <SolidColorBrush x:Key="CastTitleForeground" Color="#1E293B" />
+          <SolidColorBrush x:Key="CastTitleBorder" Color="#CBD5E1" />
+          <SolidColorBrush x:Key="CastThemeIcon" Color="#475569" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="Button.title-action">
+      <Setter Property="Width" Value="38" />
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="{DynamicResource CastTitleForeground}" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.title-close:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#DC2626" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.cast-disconnect">
+      <Setter Property="Background" Value="#B91C1C" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.cast-disconnect:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#DC2626" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="TextBlock.field">
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="ComboBox.field">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Border.section">
+      <Setter Property="BorderBrush" Value="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14" />
+    </Style>
+  </Window.Styles>
+  <Panel>
+    <Grid RowDefinitions="Auto,*">
+      <Border Background="{DynamicResource CastTitleBackground}" BorderBrush="{DynamicResource CastTitleBorder}"
+              BorderThickness="0,0,0,1" Padding="6,4">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto" MinHeight="32">
+          <Border x:Name="TitleDragArea" Background="Transparent" WindowDecorationProperties.ElementRole="TitleBar">
+            <TextBlock Text="RadioMaker Cast Addon" Margin="8,0" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"
+                       Foreground="{DynamicResource CastTitleForeground}" />
+          </Border>
+          <ComboBox x:Name="Language" Grid.Column="1" SelectedIndex="0" VerticalAlignment="Center">
+            <ComboBoxItem Content="Español" />
+            <ComboBoxItem Content="English" />
+          </ComboBox>
+          <Button x:Name="ThemeButton" Grid.Column="2" Classes="title-action" Margin="4,0,8,0"
+                  WindowDecorationProperties.ElementRole="User">
+            <Panel Width="16" Height="16">
+              <Path x:Name="SunIcon" Data="M 8 1 L 8 3 M 8 13 L 8 15 M 1 8 L 3 8 M 13 8 L 15 8 M 3 3 L 4.4 4.4 M 11.6 11.6 L 13 13 M 3 13 L 4.4 11.6 M 11.6 4.4 L 13 3 M 5 8 A 3 3 0 1 1 11 8 A 3 3 0 1 1 5 8 Z"
+                    Stroke="{DynamicResource CastThemeIcon}" StrokeThickness="1.3" />
+              <Path x:Name="MoonIcon" Data="M 14 9 A 6 6 0 1 1 6 2 A 5 5 0 0 0 14 9 Z"
+                    Stroke="{DynamicResource CastThemeIcon}" StrokeThickness="1.3" IsVisible="False" />
+            </Panel>
+          </Button>
+          <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button x:Name="MinimizeButton" Classes="title-action" WindowDecorationProperties.ElementRole="MinimizeButton">
+              <Rectangle Width="10" Height="1.5" Fill="{DynamicResource CastTitleForeground}" />
+            </Button>
+            <Button x:Name="MaximizeButton" Classes="title-action" WindowDecorationProperties.ElementRole="MaximizeButton">
+              <Panel Width="12" Height="12">
+                <Path x:Name="MaximizeIcon" Data="M 2 2 L 12 2 L 12 12 L 2 12 Z"
+                      Width="12" Height="12" Stretch="Uniform"
+                      Stroke="{DynamicResource CastTitleForeground}" StrokeThickness="1.3" />
+                <Path x:Name="RestoreIcon" Data="M 4 2 L 12 2 L 12 10 M 2 4 L 2 12 L 10 12"
+                      Width="12" Height="12" Stretch="Uniform"
+                      Stroke="{DynamicResource CastTitleForeground}" StrokeThickness="1.3" IsVisible="False" />
+              </Panel>
+            </Button>
+            <Button x:Name="CloseButton" Classes="title-action title-close" WindowDecorationProperties.ElementRole="CloseButton">
+              <Path Width="12" Height="12" Stretch="Uniform" Data="M 3 3 L 11 11 M 11 3 L 3 11"
+                    Stroke="{DynamicResource CastTitleForeground}" StrokeThickness="1.5" />
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="1" Margin="20" RowDefinitions="*,Auto,Auto" RowSpacing="12">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="12" Margin="0,0,8,0">
+            <Border Classes="section">
+              <StackPanel Spacing="8">
+                <TextBlock x:Name="SourceLabel" FontWeight="SemiBold" />
+                <TextBlock x:Name="AirSourceLabel" TextWrapping="Wrap" IsVisible="False" />
+                <Grid x:Name="StandaloneSource" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <ComboBox x:Name="Device" Classes="field" />
+                  <Button x:Name="Refresh" Grid.Column="1" VerticalAlignment="Stretch" />
+                </Grid>
+              </StackPanel>
+            </Border>
+            <Border Classes="section">
+              <StackPanel Spacing="10">
+                <TextBlock x:Name="ServerLabel" FontWeight="SemiBold" />
+                <Grid x:Name="ServerForm" ColumnDefinitions="136,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                      RowSpacing="7" ColumnSpacing="8">
+                  <TextBlock x:Name="ProtocolLabel" Classes="field" />
+                  <ComboBox x:Name="Protocol" Classes="field" Grid.Column="1" SelectedIndex="0">
+                    <ComboBoxItem Content="Icecast" />
+                    <ComboBoxItem Content="SHOUTcast 2" />
+                  </ComboBox>
+                  <TextBlock x:Name="HostLabel" Classes="field" Grid.Row="1" />
+                  <TextBox x:Name="Host" Grid.Row="1" Grid.Column="1" MaxLength="255" />
+                  <TextBlock x:Name="PortLabel" Classes="field" Grid.Row="2" />
+                  <TextBox x:Name="Port" Grid.Row="2" Grid.Column="1" MaxLength="5" />
+                  <TextBlock x:Name="TargetLabel" Classes="field" Grid.Row="3" />
+                  <TextBox x:Name="Mount" Grid.Row="3" Grid.Column="1" MaxLength="256" />
+                  <TextBox x:Name="StreamId" Grid.Row="3" Grid.Column="1" MaxLength="10" IsVisible="False" />
+                  <TextBlock x:Name="UserLabel" Classes="field" Grid.Row="4" />
+                  <TextBox x:Name="User" Grid.Row="4" Grid.Column="1" MaxLength="100" />
+                  <TextBlock x:Name="PasswordLabel" Classes="field" Grid.Row="5" />
+                  <TextBox x:Name="Password" Grid.Row="5" Grid.Column="1" PasswordChar="●" MaxLength="256" />
+                  <TextBlock x:Name="StreamNameLabel" Classes="field" Grid.Row="6" />
+                  <TextBox x:Name="StreamName" Grid.Row="6" Grid.Column="1" MaxLength="100" />
+                  <TextBlock x:Name="BitrateLabel" Classes="field" Grid.Row="7" />
+                  <ComboBox x:Name="Bitrate" Classes="field" Grid.Row="7" Grid.Column="1" />
+                </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+        <Border Grid.Row="1" Classes="section" Padding="12,8">
+          <StackPanel Spacing="5">
+            <TextBlock x:Name="MeterLabel" FontWeight="SemiBold" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+              <StackPanel VerticalAlignment="Top" Spacing="1">
+                <TextBlock x:Name="LeftChannelLabel" FontSize="10" Height="12" />
+                <TextBlock x:Name="RightChannelLabel" FontSize="10" Height="12" />
+              </StackPanel>
+              <controls:VuMeter x:Name="AudioVu" Grid.Column="1" Orientation="Horizontal" Height="60"
+                                SegmentCount="60" ShowPeakHold="False" />
+            </Grid>
+            <TextBlock x:Name="SignalStatus" FontSize="12" TextWrapping="Wrap" IsVisible="False" />
+          </StackPanel>
+        </Border>
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+          <StackPanel VerticalAlignment="Center" Spacing="3">
+            <TextBlock x:Name="Status" TextWrapping="Wrap" />
+            <TextBlock x:Name="SettingsStatus" TextWrapping="Wrap" FontSize="12" IsVisible="False" />
+          </StackPanel>
+          <Button x:Name="Connect" Grid.Column="1" VerticalAlignment="Center" MinWidth="108"
+                  HorizontalContentAlignment="Center" />
+        </Grid>
+      </Grid>
+    </Grid>
+    <Grid x:Name="ResizeGrips" RowDefinitions="5,*,5" ColumnDefinitions="5,*,5">
+      <Border Background="Transparent" WindowDecorationProperties.ElementRole="ResizeNW" />
+      <Border Grid.Column="1" Background="Transparent" WindowDecorationProperties.ElementRole="ResizeN" />
+      <Border Grid.Column="2" Background="Transparent" WindowDecorationProperties.ElementRole="ResizeNE" />
+      <Border Grid.Row="1" Background="Transparent" WindowDecorationProperties.ElementRole="ResizeW" />
+      <Border Grid.Row="1" Grid.Column="2" Background="Transparent" WindowDecorationProperties.ElementRole="ResizeE" />
+      <Border Grid.Row="2" Background="Transparent" WindowDecorationProperties.ElementRole="ResizeSW" />
+      <Border Grid.Row="2" Grid.Column="1" Background="Transparent" WindowDecorationProperties.ElementRole="ResizeS" />
+      <Border Grid.Row="2" Grid.Column="2" Background="Transparent" WindowDecorationProperties.ElementRole="ResizeSE" />
+    </Grid>
+  </Panel>
+</Window>

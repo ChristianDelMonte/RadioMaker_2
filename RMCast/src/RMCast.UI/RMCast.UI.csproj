@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>RMCast</AssemblyName>
+    <RootNamespace>RMCast.UI</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <RuntimeIdentifiers>win-x64;linux-x64;osx-x64;osx-arm64</RuntimeIdentifiers>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.5" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.5" />
+    <ProjectReference Include="../RMCast.Core/RMCast.Core.csproj" />
+    <Compile Include="../../../RadioMaker/src/RadioMaker.UI/Controls/VuMeter.cs" Link="Controls/VuMeter.cs" />
+  </ItemGroup>
+  <PropertyGroup>
+    <BassRuntimeRoot>../../../RadioMaker/src/RadioMaker.UI/runtimes</BassRuntimeRoot>
+    <BassSourceDirectory>$(BassRuntimeRoot)/**</BassSourceDirectory>
+    <BassPackageDirectory>runtimes</BassPackageDirectory>
+    <BassSourceDirectory Condition="'$(RuntimeIdentifier)' != ''">$(BassRuntimeRoot)/$(RuntimeIdentifier)/**</BassSourceDirectory>
+    <BassPackageDirectory Condition="'$(RuntimeIdentifier)' != ''">runtimes/$(RuntimeIdentifier)</BassPackageDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(BassSourceDirectory)/bass.dll;$(BassSourceDirectory)/bassenc.dll;$(BassSourceDirectory)/bassenc_mp3.dll;$(BassSourceDirectory)/libbass.so;$(BassSourceDirectory)/libbassenc.so;$(BassSourceDirectory)/libbassenc_mp3.so;$(BassSourceDirectory)/libbass.dylib;$(BassSourceDirectory)/libbassenc.dylib;$(BassSourceDirectory)/libbassenc_mp3.dylib"
+          Link="$(BassPackageDirectory)/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

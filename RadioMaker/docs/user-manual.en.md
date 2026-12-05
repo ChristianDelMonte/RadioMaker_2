@@ -1,6 +1,6 @@
 # RadioMaker User Manual
 
-> Initial user manual for RadioMaker and its RMVoice and RMWave add-ons. The interface and features may change between releases.
+> User manual for RadioMaker and its RMVoice, RMWave, and RMCast add-ons. The interface and features may change between releases.
 
 [Versión en español](manual-usuario.md) · **English**
 
@@ -14,6 +14,7 @@ The add-ons included in the package extend its features:
 
 - **RMVoice** manages voice profiles and creates time and weather announcements.
 - **RMWave** edits multitrack `.rmw` projects and exports mixes.
+- **RMCast** streams audio to an Icecast or SHOUTcast 2 server. [See setup](#16-rmcast-streaming).
 
 ## 2. Getting started
 
@@ -358,3 +359,13 @@ Check **Settings > Module Routing** and the tab's bus selector. Remember that Se
 - **Chainer:** audio inserted between playlist or Scheduled tracks.
 - **Mix:** audio or a voice announcement associated with a playlist track according to its settings.
 - **Fade/Crossfade:** a gradual transition between audio items.
+
+## 16. RMCast: streaming
+
+1. Open **Add-ons > RMCast** to stream the **Air** device mix after effects. Other buses that share that device are also audible in the stream.
+2. Choose **Icecast** or **SHOUTcast 2** and enter the server, port, and source password. For Icecast, enter a mount point such as `/live.mp3`. For SHOUTcast 2, enter the stream ID assigned by the server, such as `1`.
+3. Choose an MP3 bitrate and click **Connect**. RMCast shows the connection status and retries if the connection drops. Click **Disconnect** to stop streaming and further retries.
+
+To use RMCast independently, run `RMCast.exe` on Windows or `RMCast` on Linux or macOS and select a system audio input. Change the language and theme at the top of the window. Preferences are saved between sessions, and RMCast asks for the password again when reopened.
+
+This version uses source connections without TLS. Use the source port provided by your server.

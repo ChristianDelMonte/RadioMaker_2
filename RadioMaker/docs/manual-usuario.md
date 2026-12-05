@@ -1,6 +1,6 @@
 # Manual de uso de RadioMaker
 
-> Manual inicial de usuario para RadioMaker y sus complementos RMVoice y RMWave. La interfaz y las funciones pueden cambiar entre versiones
+> Manual de usuario para RadioMaker y sus complementos RMVoice, RMWave y RMCast. La interfaz y las funciones pueden cambiar entre versiones.
 
 [English version](user-manual.en.md)
 
@@ -14,6 +14,7 @@ Los complementos incluidos en el paquete amplían sus funciones:
 
 - **RMVoice** administra perfiles de voz y genera locuciones de hora y clima.
 - **RMWave** permite editar proyectos multipista `.rmw` y exportar mezclas.
+- **RMCast** transmite audio a un servidor Icecast o SHOUTcast 2. [Ver configuración](#16-rmcast-transmisión).
 
 ## 2. Primeros pasos
 
@@ -359,3 +360,13 @@ Revise **Configuración > Ruteo por módulo** y el selector de bus de la pestañ
 - **Encadenador:** audio insertado entre pistas de playlists o Programados.
 - **Mixado:** audio o locución asociado a una pista de playlist según su configuración.
 - **Fade/Crossfade:** transición gradual entre audios.
+
+## 16. RMCast: transmisión
+
+1. Abra **Complementos > RMCast** para transmitir la mezcla del dispositivo de **Aire** después de los efectos. Si otro bus comparte ese mismo dispositivo, también se escucha en la transmisión.
+2. Elija **Icecast** o **SHOUTcast 2** e ingrese el servidor, el puerto y la contraseña de origen. Para Icecast indique el punto de montaje, por ejemplo `/live.mp3`. Para SHOUTcast 2 indique el ID de transmisión que le asignó el servidor, por ejemplo `1`.
+3. Elija la tasa de bits MP3 y pulse **Conectar**. RMCast muestra el estado de la conexión y vuelve a intentarlo si se corta. Use **Desconectar** para detener tanto el envío como los reintentos.
+
+Para usarlo por separado, ejecute `RMCast.exe` en Windows o `RMCast` en Linux o macOS y elija una entrada de audio. El idioma y el tema se cambian en la parte superior. Las preferencias se guardan entre sesiones y la contraseña se pide al volver a abrir RMCast.
+
+Esta versión usa conexiones de origen sin TLS. Utilice el puerto de origen que le indique su servidor.

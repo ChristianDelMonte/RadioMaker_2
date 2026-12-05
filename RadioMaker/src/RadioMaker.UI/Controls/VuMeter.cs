@@ -1,9 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using Avalonia.Threading;
-using RadioMaker.UI.Services;
-using SkiaSharp;
+using Avalonia.Styling;
 using System.Globalization;
 
 namespace RadioMaker.UI.Controls;
@@ -93,8 +91,6 @@ public sealed class VuMeter : Control
     private static readonly int[] ScaleMarks = { 0, -6, -12, -24, -48, -60 };
     private const double MinDb = -60.0;
 
-    private bool _subscribed;
-
     static VuMeter()
     {
         AffectsMeasure<VuMeter>(OrientationProperty, ShowDbScaleProperty, BarWidthProperty);
@@ -107,33 +103,7 @@ public sealed class VuMeter : Control
             LeftRmsProperty, RightRmsProperty, ShowClipProperty);
     }
 
-    public VuMeter()
-    {
-        AttachedToVisualTree += OnAttachedToVisualTree;
-        DetachedFromVisualTree += OnDetachedFromVisualTree;
-    }
-
-    // ───── Tema ──────────────────────────────────────────────────────────
-
-    private void OnAttachedToVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
-    {
-        if (_subscribed) return;
-        ThemeService.ThemeChanged += OnThemeChanged;
-        _subscribed = true;
-        InvalidateVisual();
-    }
-
-    private void OnDetachedFromVisualTree(object? sender, VisualTreeAttachmentEventArgs e)
-    {
-        if (!_subscribed) return;
-        ThemeService.ThemeChanged -= OnThemeChanged;
-        _subscribed = false;
-    }
-
-    private void OnThemeChanged(object? sender, EventArgs e)
-    {
-        Dispatcher.UIThread.Post(InvalidateVisual);
-    }
+    public VuMeter() => ActualThemeVariantChanged += (_, _) => InvalidateVisual();
 
     /// -------------
     /// Devuelve el color de fondo efectivo de las barras.
@@ -145,7 +115,7 @@ public sealed class VuMeter : Control
         if (IsSet(BackgroundColorProperty))
             return BackgroundColor;
 
-        return ThemeService.IsDarkVariant
+        return ActualThemeVariant == ThemeVariant.Dark
             ? Color.Parse("#1A1A1A")
             : Color.Parse("#C8E0E8");
     }
@@ -158,7 +128,7 @@ public sealed class VuMeter : Control
         if (IsSet(ScaleTextColorProperty))
             return ScaleTextColor;
 
-        return ThemeService.IsDarkVariant
+        return ActualThemeVariant == ThemeVariant.Dark
             ? Color.Parse("#9CA3AF")
             : Color.Parse("#4B5563");
     }
