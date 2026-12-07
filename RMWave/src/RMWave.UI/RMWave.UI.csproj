@@ -32,16 +32,14 @@
     <ProjectReference Include="..\RMWave.Core\RMWave.Core.csproj" />
   </ItemGroup>
 
-  <!--
-    Empaquetado de DLLs nativas de BASS.
-    Colocar los archivos en /runtimes/{rid}/native/ y
-    se copiarán automáticamente junto al ejecutable respetando la estructura.
-  -->
-<ItemGroup>
-    <None Include="runtimes\**\native\*"
+  <PropertyGroup>
+    <NativeRuntimeFolder Condition="'$(RuntimeIdentifier)' == ''">**</NativeRuntimeFolder>
+    <NativeRuntimeFolder Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</NativeRuntimeFolder>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="runtimes/$(NativeRuntimeFolder)/native/*"
           CopyToOutputDirectory="PreserveNewest"
-          CopyToPublishDirectory="PreserveNewest"
-          Link="runtimes\%(RecursiveDir)%(Filename)%(Extension)" />
-</ItemGroup>
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 
 </Project>

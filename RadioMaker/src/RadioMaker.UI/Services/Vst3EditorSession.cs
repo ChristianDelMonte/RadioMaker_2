@@ -8,7 +8,6 @@ using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using RadioMaker.Core.Engine;
 using RadioMaker.UI.Localization;
-using RadioMaker.UI.Views;
 
 namespace RadioMaker.UI.Services;
 
@@ -107,30 +106,37 @@ internal static class Vst3EditorSession
 
             var state = File.Exists(_request.File) ? ReadState(_request.File) : null;
             var effect = Vst3PreviewEffect.Open(_request.Plugin, _request.Rate, state);
-            var window = new Vst3ParametersWindow();
-            window.LoadEffect(effect);
-            desktop.MainWindow = window;
+            Dispatcher.UIThread.Post(() => _ = CompleteEditAsync(desktop, effect));
+            base.OnFrameworkInitializationCompleted();
+        }
+
+        private static async Task CompleteEditAsync(IClassicDesktopStyleApplicationLifetime desktop,
+            Vst3PreviewEffect effect)
+        {
+            using var ownedEffect = effect;
+            var presentation = new Vst3EditorPresentation(effect, live: false);
             var monitor = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-            monitor.Tick += (_, _) => { if (_request.Parent.HasExited) window.Close(); };
+            monitor.Tick += (_, _) => { if (_request.Parent.HasExited) presentation.Close(); };
             monitor.Start();
-            window.Closed += (_, _) =>
+            int exitCode = Failed;
+            try
+            {
+                var state = await presentation.ShowAsync();
+                if (state is null) exitCode = Cancelled;
+                else
+                {
+                    using (var file = File.Create(_request.File))
+                        JsonSerializer.Serialize(file, state);
+                    exitCode = 0;
+                }
+            }
+            catch (Exception) { }
+            finally
             {
                 monitor.Stop();
-                try
-                {
-                    effect.Dispose();
-                    if (window.SavedState is not { } saved)
-                    {
-                        desktop.Shutdown(Cancelled);
-                        return;
-                    }
-                    using (var file = File.Create(_request.File))
-                        JsonSerializer.Serialize(file, saved);
-                    desktop.Shutdown(0);
-                }
-                catch (Exception) { desktop.Shutdown(Failed); }
-            };
-            base.OnFrameworkInitializationCompleted();
+                presentation.Close();
+            }
+            desktop.Shutdown(exitCode);
         }
     }
 }

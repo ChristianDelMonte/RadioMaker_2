@@ -59,6 +59,18 @@ public sealed class Vst3PreviewEffect : IDisposable
         => NativeEditorHandleDescriptor is not null && !_effect.IsClosed &&
            owner != IntPtr.Zero && NativeOpenEditor(_effect, owner) != 0;
 
+    /// <summary>Opens the plugin editor, or returns false when the plugin has no editor.</summary>
+    public bool TryOpenStandaloneEditor()
+    {
+        ObjectDisposedException.ThrowIf(_effect.IsClosed, this);
+        return NativeOpenStandaloneEditor(_effect) switch
+        {
+            1 => true,
+            0 => false,
+            _ => throw new InvalidOperationException("The plugin editor could not be opened on this system.")
+        };
+    }
+
     public bool PumpEditor()
         => !_effect.IsClosed && NativePumpEditor(_effect) != 0;
 
@@ -244,6 +256,9 @@ public sealed class Vst3PreviewEffect : IDisposable
 
     [DllImport(BridgeName, EntryPoint = "rm_vst3_open_editor", CallingConvention = CallingConvention.Cdecl)]
     private static extern int NativeOpenEditor(EffectHandle effect, IntPtr owner);
+
+    [DllImport(BridgeName, EntryPoint = "rm_vst3_open_standalone_editor", CallingConvention = CallingConvention.Cdecl)]
+    private static extern int NativeOpenStandaloneEditor(EffectHandle effect);
 
     [DllImport(BridgeName, EntryPoint = "rm_vst3_close_editor", CallingConvention = CallingConvention.Cdecl)]
     private static extern void NativeCloseEditor(EffectHandle effect);

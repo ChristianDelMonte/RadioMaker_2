@@ -17,15 +17,11 @@
     <Compile Include="../../../RadioMaker/src/RadioMaker.UI/Controls/VuMeter.cs" Link="Controls/VuMeter.cs" />
   </ItemGroup>
   <PropertyGroup>
-    <BassRuntimeRoot>../../../RadioMaker/src/RadioMaker.UI/runtimes</BassRuntimeRoot>
-    <BassSourceDirectory>$(BassRuntimeRoot)/**</BassSourceDirectory>
-    <BassPackageDirectory>runtimes</BassPackageDirectory>
-    <BassSourceDirectory Condition="'$(RuntimeIdentifier)' != ''">$(BassRuntimeRoot)/$(RuntimeIdentifier)/**</BassSourceDirectory>
-    <BassPackageDirectory Condition="'$(RuntimeIdentifier)' != ''">runtimes/$(RuntimeIdentifier)</BassPackageDirectory>
+    <NativeRuntimeFolder Condition="'$(RuntimeIdentifier)' == ''">**</NativeRuntimeFolder>
+    <NativeRuntimeFolder Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</NativeRuntimeFolder>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="$(BassSourceDirectory)/bass.dll;$(BassSourceDirectory)/bassenc.dll;$(BassSourceDirectory)/bassenc_mp3.dll;$(BassSourceDirectory)/libbass.so;$(BassSourceDirectory)/libbassenc.so;$(BassSourceDirectory)/libbassenc_mp3.so;$(BassSourceDirectory)/libbass.dylib;$(BassSourceDirectory)/libbassenc.dylib;$(BassSourceDirectory)/libbassenc_mp3.dylib"
-          Link="$(BassPackageDirectory)/%(RecursiveDir)%(Filename)%(Extension)"
+    <None Update="runtimes/$(NativeRuntimeFolder)/native/*"
           CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

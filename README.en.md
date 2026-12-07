@@ -413,6 +413,12 @@ The feature is split between the engine's model and persistence, the registry th
 
 Download the native libraries from [un4seen.com](https://www.un4seen.com) and place them under `RadioMaker/src/RadioMaker.UI/runtimes/{rid}/native/`.
 
+Each add-on keeps its native libraries under
+`<addon>/src/<addon>.UI/runtimes/{rid}/native/`. RID-specific publishes copy
+the libraries for the selected target. RMCast uses BASS, BASSenc, and
+BASSenc MP3. RMVoice uses BASS and BASSFLAC. RMWave uses BASS, BASSmix,
+BASS_FX, BASSenc, and BASSenc MP3.
+
 ---
 
 ## 🔧 Build

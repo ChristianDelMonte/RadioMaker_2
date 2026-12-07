@@ -34,22 +34,7 @@ public static class NativeLibraryLoader
     /// -------------
     private static readonly string[] ManagedBassAssemblies = new[]
     {
-        "ManagedBass",
-        "ManagedBass.Fx",
-        "ManagedBass.Mix",
-        "ManagedBass.Enc",
-        "ManagedBass.Flac",
-        "ManagedBass.Aac",
-        "ManagedBass.Ac3",
-        "ManagedBass.Alac",
-        "ManagedBass.Ape",
-        "ManagedBass.Dsd",
-        "ManagedBass.Hls",
-        "ManagedBass.Mpc",
-        "ManagedBass.Opus",
-        "ManagedBass.Spx",
-        "ManagedBass.Wma",
-        "ManagedBass.Wv",
+        "ManagedBass"
     };
 
     public static string? EnsureLoaded()

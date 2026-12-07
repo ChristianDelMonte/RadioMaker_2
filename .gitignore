@@ -70,4 +70,5 @@ profiles.json
 settings.json
 *.rmt
 *.txt
+*.pdf
 !RadioMaker/native/vst3/CMakeLists.txt

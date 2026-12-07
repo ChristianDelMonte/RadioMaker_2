@@ -7,14 +7,13 @@ using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using RadioMaker.Core.Engine;
 using RadioMaker.UI.Localization;
-using RadioMaker.UI.Views;
 
 namespace RadioMaker.UI.Services;
 
 internal sealed class Vst3LiveEditor(string pipeName, IReadOnlyList<Vst3PreviewEffect> effects)
 {
     private const int MaxResponseBytes = 12 * 1024 * 1024;
-    private Vst3ParametersWindow? _window;
+    private Vst3EditorPresentation? _presentation;
 
     internal static void InitializeGui(string language)
     {
@@ -55,7 +54,7 @@ internal sealed class Vst3LiveEditor(string pipeName, IReadOnlyList<Vst3PreviewE
         {
             stopAudio();
             lifetime.Cancel();
-            _window?.Close();
+            _presentation?.Close();
             try { server.GetAwaiter().GetResult(); }
             catch (OperationCanceledException) { }
             finally { audio.GetAwaiter().GetResult(); }
@@ -89,20 +88,16 @@ internal sealed class Vst3LiveEditor(string pipeName, IReadOnlyList<Vst3PreviewE
         }
     }
 
-    private Task<Vst3EffectState?> ShowEffect(int index)
+    private async Task<Vst3EffectState?> ShowEffect(int index)
     {
-        var completion = new TaskCompletionSource<Vst3EffectState?>(TaskCreationOptions.RunContinuationsAsynchronously);
-        var window = new Vst3ParametersWindow();
-        window.LoadEffect(effects[index], live: true);
-        _window = window;
-        window.Closed += (_, _) =>
+        var presentation = new Vst3EditorPresentation(effects[index], live: true);
+        _presentation = presentation;
+        try { return await presentation.ShowAsync(); }
+        finally
         {
-            _window = null;
-            completion.TrySetResult(window.SavedState);
-        };
-        window.Show();
-        window.Activate();
-        return completion.Task;
+            presentation.Close();
+            _presentation = null;
+        }
     }
 
     private sealed class EditorApplication : Application

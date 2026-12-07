@@ -44,7 +44,7 @@ public:
     }
 
     bool show(NSWindow* owner, Steinberg::IPtr<Steinberg::IPlugView> editorView) {
-        if (!owner || !editorView ||
+        if (!editorView ||
             editorView->isPlatformTypeSupported(Steinberg::kPlatformTypeNSView) != Steinberg::kResultTrue)
             return false;
 
@@ -72,18 +72,23 @@ public:
             return false;
         attached = true;
 
-        const auto ownerBounds = owner.frame;
-        const auto editorBounds = panel.frame;
-        [panel setFrameOrigin:NSMakePoint(NSMidX(ownerBounds) - NSWidth(editorBounds) / 2,
-            NSMidY(ownerBounds) - NSHeight(editorBounds) / 2)];
+        if (owner) {
+            const auto ownerBounds = owner.frame;
+            const auto editorBounds = panel.frame;
+            [panel setFrameOrigin:NSMakePoint(NSMidX(ownerBounds) - NSWidth(editorBounds) / 2,
+                NSMidY(ownerBounds) - NSHeight(editorBounds) / 2)];
+        } else {
+            [panel center];
+        }
         return bringToFront();
     }
 
     bool bringToFront() const {
         NSWindow* owner = hostWindow;
-        if (!panel || !owner) return false;
-        if (panel.parentWindow != owner)
+        if (!panel) return false;
+        if (owner && panel.parentWindow != owner)
             [owner addChildWindow:panel ordered:NSWindowAbove];
+        if (!owner) [NSApp activateIgnoringOtherApps:YES];
         [panel makeKeyAndOrderFront:nil];
         return true;
     }
@@ -113,7 +118,7 @@ MacEditor::MacEditor() : window(std::make_unique<Window>()) {}
 MacEditor::~MacEditor() = default;
 
 bool MacEditor::show(void* owner, Steinberg::IPtr<Steinberg::IPlugView> view) {
-    if (![NSThread isMainThread] || !owner) return false;
+    if (![NSThread isMainThread]) return false;
     return window->show((__bridge NSWindow*)owner, std::move(view));
 }
 

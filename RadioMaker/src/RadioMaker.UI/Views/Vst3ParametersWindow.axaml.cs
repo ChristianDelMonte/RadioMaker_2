@@ -2,7 +2,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using Avalonia.Threading;
 using RadioMaker.Core.Engine;
 using RadioMaker.UI.Localization;
 
@@ -12,41 +11,21 @@ public partial class Vst3ParametersWindow : Window
 {
     private readonly Dictionary<int, Action<double>> _updateRows = new();
     private Vst3PreviewEffect? _effect;
-    private bool _editorOpened;
     private bool _live;
-    private readonly DispatcherTimer _editorTimer = new(DispatcherPriority.Background)
-    {
-        Interval = TimeSpan.FromMilliseconds(OperatingSystem.IsLinux() ? 16 : 100)
-    };
 
     internal Vst3EffectState? SavedState { get; private set; }
 
     public Vst3ParametersWindow()
     {
         InitializeComponent();
-        Opened += (_, _) =>
-        {
-            var descriptor = Vst3PreviewEffect.NativeEditorHandleDescriptor;
-            NativeEditorButton.IsVisible = descriptor is not null && TryGetPlatformHandle()?.HandleDescriptor == descriptor;
-            if (_live && NativeEditorButton.IsVisible)
-                Dispatcher.UIThread.Post(() => { if (IsVisible) OnOpenEditorClick(null, new RoutedEventArgs()); });
-        };
         Activated += (_, _) => RefreshParameterRows();
         Closing += (_, _) =>
         {
-            CloseNativeEditor();
             if (_live && _effect is { } effect)
             {
                 try { SavedState = effect.CaptureState(flushEdits: false); }
                 catch (Exception) { }
             }
-        };
-        _editorTimer.Tick += (_, _) =>
-        {
-            if (_effect?.PumpEditor() == true) return;
-            CloseNativeEditor();
-            if (_live) Close();
-            else RefreshParameterRows();
         };
     }
 
@@ -79,7 +58,6 @@ public partial class Vst3ParametersWindow : Window
         if (_effect is not { } effect) return;
         try
         {
-            CloseNativeEditor();
             SavedState = effect.CaptureState();
             Close();
         }
@@ -141,42 +119,6 @@ public partial class Vst3ParametersWindow : Window
         row.Children.Add(header);
         row.Children.Add(slider);
         return row;
-    }
-
-    private void OnOpenEditorClick(object? sender, RoutedEventArgs e)
-    {
-        if (_effect is not { } effect || TryGetPlatformHandle() is not { } owner)
-            return;
-
-        var expectedHandle = Vst3PreviewEffect.NativeEditorHandleDescriptor;
-        if (owner.HandleDescriptor != expectedHandle)
-        {
-            ShowEditorStatus("Loc.Vst3Air.EditorUnavailable");
-            return;
-        }
-
-        try
-        {
-            _editorOpened = effect.TryOpenEditor(owner.Handle);
-            EditorStatus.IsVisible = !_editorOpened;
-            if (_editorOpened)
-                _editorTimer.Start();
-            else if (!_editorOpened)
-                ShowEditorStatus("Loc.Vst3Air.EditorUnavailable");
-        }
-        catch (EntryPointNotFoundException)
-        {
-            ShowEditorStatus("Loc.Vst3Air.UpdateBridge");
-        }
-    }
-
-    private void CloseNativeEditor()
-    {
-        _editorTimer.Stop();
-        if (!_editorOpened) return;
-
-        _editorOpened = false;
-        _effect?.CloseEditor();
     }
 
     private void RefreshParameterRows()

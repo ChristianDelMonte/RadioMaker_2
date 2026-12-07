@@ -6,11 +6,11 @@ Abrí **Configuración → Plugins → VST3 de aire**. La carpeta que muestra el
 
 Armá una cadena de hasta ocho efectos y elegí **Guardar y aplicar**. RadioMaker restaura esa selección al arrancar. La cadena se aplica a toda la mezcla estéreo que RadioMaker envía al dispositivo físico de Aire, incluidos otros buses que usen ese dispositivo.
 
-Para editar un efecto que ya está en Aire, abrí **VST3** en la barra principal y elegilo en el menú. RadioMaker abre la interfaz original del plugin cuando es compatible y ofrece sus propios controles de parámetros en el resto de los casos. Los cambios llegan a Aire durante la reproducción y se guardan al cerrar el editor.
+Para editar un efecto que ya está en Aire, abrí **VST3** en la barra principal y elegilo en el menú. Si el plugin tiene editor propio, se abre directamente. Los plugins sin editor se ajustan desde la ventana de parámetros de RadioMaker. Los cambios llegan a Aire durante la reproducción y se guardan al cerrar el editor.
 
 En Configuración, **Guardar y aplicar** se usa para cargar y ordenar la cadena. El botón **Parámetros…** abre el editor en vivo para un efecto aplicado o permite preparar los ajustes de un efecto que todavía no está en Aire.
 
-El editor propio usa Windows, macOS o X11 en Linux según el plugin. Con Wayland directo, están disponibles los controles de parámetros de RadioMaker. Los efectos requieren una entrada y una salida estéreo.
+El editor propio usa Windows, macOS o X11 en Linux según el plugin. En una sesión Wayland, un editor X11 requiere XWayland disponible. Si un editor existente falla al abrirse, la aplicación informa el error. Los efectos requieren una entrada y una salida estéreo.
 
 
 Para compartir el procesamiento entre buses, seleccioná la misma salida física por nombre en todos ellos. La salida «Sistema predeterminado» puede tener una mezcla independiente aunque Windows o macOS la redirijan al mismo dispositivo.

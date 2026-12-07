@@ -36,6 +36,7 @@ public sealed class AudioService : IDisposable
     private float _volume = 1f;
     private bool _initialized;
     private bool _disposed;
+    private int _flacPlugin;
 
     // ---------- DEBUG TEMPORAL ----------
     private static readonly bool DebugLog = true;   // poner en false cuando terminemos
@@ -129,7 +130,7 @@ public sealed class AudioService : IDisposable
         // Precargar las DLLs nativas de BASS ANTES de que ManagedBass las
         // intente cargar. Sin esto, `Bass.Init()` falla con DllNotFoundException
         // cuando el engine corre standalone (RMVoice.exe sin RadioMaker).
-        try { NativeLibraryLoader.EnsureLoaded(); } catch { }
+        string? nativeDirectory = NativeLibraryLoader.EnsureLoaded();
 
         if (OwnsBass)
         {
@@ -137,6 +138,14 @@ public sealed class AudioService : IDisposable
                 throw new InvalidOperationException(
                     $"No se pudo inicializar BASS (último error: {Bass.LastError}). " +
                     "Comprueba que exista un dispositivo de audio disponible.");
+
+            if (nativeDirectory is not null)
+            {
+                string file = OperatingSystem.IsWindows() ? "bassflac.dll" :
+                    OperatingSystem.IsMacOS() ? "libbassflac.dylib" : "libbassflac.so";
+                string path = Path.Combine(nativeDirectory, file);
+                if (File.Exists(path)) _flacPlugin = Bass.PluginLoad(path);
+            }
         }
 
         _initialized = true;
@@ -182,12 +191,11 @@ public sealed class AudioService : IDisposable
         if (!File.Exists(audioPath))
             throw new FileNotFoundException("No se encontró el archivo de audio.", audioPath);
 
-        var handle = Bass.CreateStream(audioPath, 0, 0,BassFlags.Prescan);
+        var handle = Bass.CreateStream(audioPath, 0, 0, BassFlags.Prescan);
 
         if (handle == 0)
             throw new InvalidOperationException(
-                $"BASS no pudo abrir «{Path.GetFileName(audioPath)}» (error: {Bass.LastError}). " +
-                "Si el archivo es MP3/OGG/FLAC necesitas añadir el plugin correspondiente de BASS.");
+                $"BASS no pudo abrir «{Path.GetFileName(audioPath)}» (error: {Bass.LastError}).");
 
         Bass.ChannelSetAttribute(handle, ChannelAttribute.Volume, _volume);
 
@@ -403,7 +411,10 @@ public sealed class AudioService : IDisposable
             UnloadTrack(kind);
 
         if (_initialized && OwnsBass)
+        {
+            if (_flacPlugin != 0) Bass.PluginFree(_flacPlugin);
             Bass.Free();
+        }
 
         _initialized = false;
         _playLock.Dispose();

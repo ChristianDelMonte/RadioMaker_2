@@ -1,6 +1,11 @@
 cmake_minimum_required(VERSION 3.25)
 project(RadioMakerVst3 LANGUAGES CXX)
 
+if(APPLE)
+    # The Steinberg SDK also builds Objective-C++ sources on macOS.
+    enable_language(OBJCXX)
+endif()
+
 set(VST3_SDK_ROOT "" CACHE PATH "Path to the Steinberg VST 3 SDK checkout")
 if(NOT EXISTS "${VST3_SDK_ROOT}/pluginterfaces/vst/ivstaudioprocessor.h")
     message(FATAL_ERROR "Set VST3_SDK_ROOT to a checkout of the VST 3 SDK with its submodules.")
@@ -24,7 +29,6 @@ target_link_libraries(RadioMakerVst3 PRIVATE sdk_hosting)
 if(WIN32)
     target_sources(RadioMakerVst3 PRIVATE "${hosting}/module_win32.cpp")
 elseif(APPLE)
-    enable_language(OBJCXX)
     target_sources(RadioMakerVst3 PRIVATE mac_editor.mm "${hosting}/module_mac.mm")
     set_target_properties(RadioMakerVst3 PROPERTIES OBJCXX_STANDARD 17 OBJCXX_STANDARD_REQUIRED YES)
     set_source_files_properties(mac_editor.mm "${hosting}/module_mac.mm" PROPERTIES COMPILE_OPTIONS "-fobjc-arc")

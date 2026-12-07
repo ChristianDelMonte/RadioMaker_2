@@ -255,19 +255,20 @@ private:
     }
 
 public:
-    bool openEditor(void* owner) {
+    int openEditor(void* owner) {
 #if defined(_WIN32) || defined(__APPLE__) || defined(__linux__)
-        if (editor && editor->bringToFront()) return true;
+        if (editor && editor->bringToFront()) return 1;
         editor.reset();
-        if (!controller) return false;
+        if (!controller) return 0;
         auto view = owned(controller->createView(ViewType::kEditor));
+        if (!view) return 0;
         auto window = std::make_unique<PlatformEditor>();
-        if (!window->show(owner, std::move(view))) return false;
+        if (!window->show(owner, std::move(view))) return -1;
         editor = std::move(window);
-        return true;
+        return 1;
 #else
         (void)owner;
-        return false;
+        return -1;
 #endif
     }
 
@@ -441,8 +442,13 @@ RM_EXPORT int rm_vst3_set_parameter(void* effect, int index, double value) noexc
 }
 
 RM_EXPORT int rm_vst3_open_editor(void* effect, void* owner) noexcept {
-    try { return static_cast<Effect*>(effect)->openEditor(owner) ? 1 : 0; }
+    try { return owner && static_cast<Effect*>(effect)->openEditor(owner) == 1 ? 1 : 0; }
     catch (...) { return 0; }
+}
+
+RM_EXPORT int rm_vst3_open_standalone_editor(void* effect) noexcept {
+    try { return static_cast<Effect*>(effect)->openEditor(nullptr); }
+    catch (...) { return -1; }
 }
 
 RM_EXPORT void rm_vst3_close_editor(void* effect) noexcept {

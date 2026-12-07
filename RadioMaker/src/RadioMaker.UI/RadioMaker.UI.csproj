@@ -150,7 +150,7 @@
     </PropertyGroup>
 
     <ItemGroup Condition="Exists('$(RMVoiceOutputDir)RMVoice.exe') OR Exists('$(RMVoiceOutputDir)RMVoice')">
-      <RMVoiceOutputFiles Include="$(RMVoiceOutputDir)**\*.*" Exclude="$(RMVoiceOutputDir)runtimes\**\bass*.*" />
+      <RMVoiceOutputFiles Include="$(RMVoiceOutputDir)**\*.*" />
     </ItemGroup>
 
     <Copy SourceFiles="@(RMVoiceOutputFiles)" DestinationFolder="$(RMVoiceAddonDir)%(RecursiveDir)" SkipUnchangedFiles="true" Condition="Exists('$(RMVoiceOutputDir)RMVoice.exe') OR Exists('$(RMVoiceOutputDir)RMVoice')" />
@@ -179,7 +179,7 @@
 
     <!-- 1) Copiar TODO el output de RMWave (exe + dlls + assets + runtimes propios). -->
      <ItemGroup Condition="Exists('$(RMWaveOutputDir)RMWave.exe') OR Exists('$(RMWaveOutputDir)RMWave')">
-      <RMWaveOutputFiles Include="$(RMWaveOutputDir)**\*.*" Exclude="$(RMWaveOutputDir)runtimes\**\bass*.*" />
+      <RMWaveOutputFiles Include="$(RMWaveOutputDir)**\*.*" />
     </ItemGroup>
 
     <Copy SourceFiles="@(RMWaveOutputFiles)" DestinationFolder="$(RMWaveAddonDir)%(RecursiveDir)" SkipUnchangedFiles="true" />

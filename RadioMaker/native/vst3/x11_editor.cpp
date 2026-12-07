@@ -125,7 +125,7 @@ public:
     }
 
     bool show(void* owner, IPtr<IPlugView> pluginView) {
-        if (!owner || !pluginView ||
+        if (!pluginView ||
             pluginView->isPlatformTypeSupported(kPlatformTypeX11EmbedWindowID) != kResultTrue)
             return false;
 
@@ -142,7 +142,8 @@ public:
         if (!shell || !container) return false;
 
         XStoreName(display, shell, "VST3");
-        XSetTransientForHint(display, shell, static_cast<::Window>(reinterpret_cast<std::uintptr_t>(owner)));
+        if (owner)
+            XSetTransientForHint(display, shell, static_cast<::Window>(reinterpret_cast<std::uintptr_t>(owner)));
         XSelectInput(display, shell, StructureNotifyMask | FocusChangeMask);
         XSelectInput(display, container, SubstructureNotifyMask);
         protocols = XInternAtom(display, "WM_PROTOCOLS", False);

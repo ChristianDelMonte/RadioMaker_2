@@ -38,15 +38,13 @@
     <None Update="Assets\**\*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
-  <!--
-    Empaquetado de DLLs nativas de BASS.
-    Colocar los archivos en src/RadioMaker.UI/runtimes/{rid}/native/ y
-    se copiarán automáticamente junto al ejecutable respetando la estructura.
-  -->
-<ItemGroup>
-    <None Include="runtimes\**\native\*"
+  <PropertyGroup>
+    <NativeRuntimeFolder Condition="'$(RuntimeIdentifier)' == ''">**</NativeRuntimeFolder>
+    <NativeRuntimeFolder Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</NativeRuntimeFolder>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="runtimes/$(NativeRuntimeFolder)/native/*"
           CopyToOutputDirectory="PreserveNewest"
-          CopyToPublishDirectory="PreserveNewest"
-          Link="runtimes\%(RecursiveDir)%(Filename)%(Extension)" />
-</ItemGroup>
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

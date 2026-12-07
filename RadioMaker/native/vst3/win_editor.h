@@ -27,14 +27,14 @@ public:
 
     bool show(void* ownerHandle, Steinberg::IPtr<Steinberg::IPlugView> editorView) {
         const auto owner = static_cast<HWND>(ownerHandle);
-        if (!editorView || !IsWindow(owner) || !registerWindowClass() ||
+        if (!editorView || (owner && !IsWindow(owner)) || !registerWindowClass() ||
             editorView->isPlatformTypeSupported(Steinberg::kPlatformTypeHWND) != Steinberg::kResultTrue)
             return false;
 
         Steinberg::ViewRect size;
         if (editorView->getSize(&size) != Steinberg::kResultOk) return false;
 
-        window = CreateWindowExW(windowExStyle, className, L"VST3", windowStyle,
+        window = CreateWindowExW(owner ? WS_EX_TOOLWINDOW : WS_EX_APPWINDOW, className, L"VST3", windowStyle,
             CW_USEDEFAULT, CW_USEDEFAULT, 200, 150, owner, nullptr, GetModuleHandleW(nullptr), this);
         if (!window) return false;
 
@@ -43,8 +43,7 @@ public:
         view->setFrame(frame.get());
         if (view->attached(window, Steinberg::kPlatformTypeHWND) != Steinberg::kResultOk) return false;
         attached = true;
-        ShowWindow(window, SW_SHOWNORMAL);
-        return true;
+        return bringToFront();
     }
 
     bool bringToFront() const {
@@ -59,7 +58,6 @@ public:
 private:
     static constexpr auto className = L"RadioMakerVst3Editor";
     static constexpr DWORD windowStyle = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_CLIPCHILDREN;
-    static constexpr DWORD windowExStyle = WS_EX_TOOLWINDOW;
 
     static bool registerWindowClass() {
         static const bool registered = [] {
@@ -96,7 +94,7 @@ private:
             return false;
 
         RECT bounds{0, 0, width, height};
-        if (!AdjustWindowRectEx(&bounds, windowStyle, FALSE, windowExStyle)) return false;
+        if (!AdjustWindowRectEx(&bounds, windowStyle, FALSE, GetWindowLongW(window, GWL_EXSTYLE))) return false;
         return SetWindowPos(window, nullptr, 0, 0, bounds.right - bounds.left, bounds.bottom - bounds.top,
             SWP_NOMOVE | SWP_NOACTIVATE | SWP_NOZORDER) != 0;
     }

@@ -462,6 +462,12 @@ configuración.
 Descargar las librerías nativas desde [un4seen.com](https://www.un4seen.com) y
 colocarlas en `RadioMaker/src/RadioMaker.UI/runtimes/{rid}/native/`.
 
+Cada complemento guarda sus propias bibliotecas nativas en
+`<addon>/src/<addon>.UI/runtimes/{rid}/native/`. Las publicaciones por RID
+copian las bibliotecas del destino elegido. RMCast usa BASS, BASSenc y
+BASSenc MP3. RMVoice usa BASS y BASSFLAC. RMWave usa BASS, BASSmix, BASS_FX,
+BASSenc y BASSenc MP3.
+
 ---
 
 ## 🔧 Compilación
