@@ -4,6 +4,30 @@ Version: 2.01 · Linux x64 (x86_64) · Tested distributions: Debian 12+, Ubuntu 
 
 [Versión en español](README-LINUX.md) · **English**
 
+## Install the DEB on Debian
+
+Copy `radiomaker_<version>_amd64.deb` to a local folder and open a terminal there:
+
+```bash
+sudo apt install ./radiomaker_<version>_amd64.deb
+```
+
+Open **RadioMaker** from the application menu or run `radiomaker`. Find RMVoice, RMWave, and RMCast in the **Add-ons** menu. The package includes the .NET runtime, and `apt` resolves the system dependencies.
+
+To update, close RadioMaker and its add-ons, then install the new DEB. To uninstall, run `sudo apt remove radiomaker`. Your settings and projects stored in your profile are preserved.
+
+The package includes the VST3 bridge when the publish contains the binary and its license notice. For Debian 12, use a bridge compatible with glibc 2.36. If PDF log export fails because `libjpeg.so.8` is missing, export to CSV or Excel.
+
+### Build the package
+
+With PowerShell 7 and Python 3 installed, run this from the repository root:
+
+```powershell
+pwsh -File ./build-linux-installer.ps1
+```
+
+The command builds once and writes the TAR.GZ and DEB to `publish/`. Pass `-PublishedDirectory ./publish/RadioMaker-linux` to build only the DEB from an existing publish.
+
 ## Requirements
 
 - Linux x64. ARM64 support is planned for the future.
@@ -23,7 +47,7 @@ Version: 2.01 · Linux x64 (x86_64) · Tested distributions: Debian 12+, Ubuntu 
   sudo pacman -S libice libsm fontconfig libgdiplus
   ```
 
-## Installation and launch
+## Install and launch the portable package
 
 Copy `RadioMaker-linux.tar.gz` to a local disk, then extract it:
 

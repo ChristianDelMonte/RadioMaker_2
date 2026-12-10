@@ -210,8 +210,7 @@
                 <Button Content="{DynamicResource Loc.Views.CartEditor.Save}"
                         x:Name="SaveButton"
                         Click="OnSaveClick"
-                        MinWidth="100"
-                        Classes="accent" />
+                        MinWidth="100" />
             </StackPanel>
         </Grid>
     </Grid>

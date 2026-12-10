@@ -9,6 +9,15 @@
         MinWidth="560" MinHeight="650"
         WindowStartupLocation="CenterOwner">
 
+    <controls:CustomChromeWindow.Styles>
+        <Style Selector="TextBlock.tag-status">
+            <Setter Property="Foreground" Value="{DynamicResource Success}" />
+        </Style>
+        <Style Selector="TextBlock.tag-status.error">
+            <Setter Property="Foreground" Value="{DynamicResource Error}" />
+        </Style>
+    </controls:CustomChromeWindow.Styles>
+
     <Grid RowDefinitions="Auto,*">
 
         <!-- Barra de titulo personalizada -->
@@ -205,10 +214,11 @@
                 </Border>
 
                 <TextBlock Text="{Binding StatusMessage}"
+                           Classes="tag-status"
+                           Classes.error="{Binding HasError}"
                            FontSize="10"
                            TextWrapping="Wrap"
-                           IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                           Foreground="{Binding HasError, Converter={x:Static vm:TagEditorStatusColorConverter.Instance}}" />
+                           IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
 
             <!-- Botones -->
@@ -226,9 +236,7 @@
                         x:Name="SaveButton"
                         Click="OnSaveClick"
                         MinWidth="90"
-                        FontSize="11"
-                        Background="{DynamicResource Success}"
-                        Foreground="White" />
+                        FontSize="11" />
             </StackPanel>
         </Grid>
     </Grid>

@@ -382,7 +382,7 @@ The feature is split between the engine's model and persistence, the registry th
 
 - **Windows**: Windows 10 build 1809+ or Windows 11 (x64 / ARM64).
 - **Linux**: any modern x64 distribution with PulseAudio / PipeWire / ALSA.
-- **macOS**: macOS 11 (Big Sur) or later (Apple Silicon or Intel).
+- **macOS**: macOS 12 (Monterey) or later (Apple Silicon or Intel). Exporting logs to PDF requires macOS 14.
 - **No .NET installation required** for self-contained packages.
 - Approximately 500 MB of free disk space.
 - Configured audio device.

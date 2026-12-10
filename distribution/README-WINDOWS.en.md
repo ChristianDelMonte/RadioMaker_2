@@ -1,6 +1,6 @@
 # RadioMaker — Windows installation guide
 
-Version: 2.01 · Windows 10 (build 1809+) / Windows 11 · x64 and ARM64
+Version: 2.01 · Windows 10 (build 1809+) / Windows 11 · x64
 
 [Versión en español](README-WINDOWS.md) · **English**
 
@@ -8,15 +8,33 @@ Version: 2.01 · Windows 10 (build 1809+) / Windows 11 · x64 and ARM64
 
 - Windows 10 build 1809 or later, or Windows 11.
 - .NET does not need to be installed; it is included in the package.
-- Approximately 500 MB of free disk space.
+- Free disk space for the installer and the complete package.
 - An audio device configured in Windows.
 
 ## Installation
 
-1. Extract the `.zip` contents to a local folder, for example `C:\RadioMaker\`. **Do not run the application directly from the zip file.**
-2. Launch `RadioMaker.exe`.
+1. Run `RadioMaker-Setup-<version>-win-x64.exe` and choose English or Spanish.
+2. When installation finishes, open **RadioMaker** from the Start menu. RMVoice, RMWave, and RMCast are included.
 
-There is no installer or system registry entry. To uninstall, delete the folder.
+The installer uses `%LOCALAPPDATA%\Programs\RadioMaker` for your account.
+To update, close RadioMaker and its add-ons, then run the new installer.
+To remove it, use **Settings → Apps → RadioMaker → Uninstall**.
+Your settings and projects are preserved.
+
+**Portable version.** Extract the complete `.zip` to a local folder and open
+`RadioMaker.exe` there. To remove it, delete the extracted folder.
+
+### Build the installer from source
+
+Install [NSIS](https://nsis.sourceforge.io/Download) and run this from the repository root:
+
+```powershell
+pwsh -File ./build-windows-installer.ps1
+```
+
+The command builds once and writes the ZIP and Setup to `publish/`. Use
+`-PublishedDirectory` to create Setup from an existing publish directory. If you use
+a portable copy of NSIS, use `-MakeNsisPath` to point to its `makensis.exe`.
 
 ## First launch
 
@@ -39,7 +57,8 @@ RadioMaker-windows-x64/
 │   └── bass_fx.dll
 ├── Addons/
 │   ├── RMVoice/RMVoice.exe
-│   └── RMWave/RMWave.exe
+│   ├── RMWave/RMWave.exe
+│   └── RMCast/RMCast.exe
 └── README-WINDOWS.md
 ```
 

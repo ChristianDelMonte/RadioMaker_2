@@ -2,6 +2,7 @@
 #include "pluginterfaces/vst/ivstcomponent.h"
 #include "pluginterfaces/vst/ivsteditcontroller.h"
 #include "public.sdk/source/common/memorystream.h"
+#include "public.sdk/source/vst/hosting/connectionproxy.h"
 #include "public.sdk/source/vst/hosting/hostclasses.h"
 #include "public.sdk/source/vst/hosting/module.h"
 #include "public.sdk/source/vst/hosting/parameterchanges.h"
@@ -69,6 +70,8 @@ public:
         }
         if (processing) processor->setProcessing(false);
         if (active) component->setActive(false);
+        if (controllerConnection) controllerConnection->disconnect();
+        if (componentConnection) componentConnection->disconnect();
         if (separateController) controller->terminate();
         if (initialized) component->terminate();
     }
@@ -308,6 +311,21 @@ private:
             if (!candidate || candidate->initialize(host.get()) != kResultOk) return;
             controller = std::move(candidate);
             separateController = true;
+
+            auto componentPoint = FUnknownPtr<IConnectionPoint>(component.get());
+            auto controllerPoint = FUnknownPtr<IConnectionPoint>(controller.get());
+            if (componentPoint && controllerPoint) {
+                auto fromComponent = owned(new ConnectionProxy(componentPoint));
+                auto fromController = owned(new ConnectionProxy(controllerPoint));
+                if (fromComponent->connect(controllerPoint) == kResultOk) {
+                    if (fromController->connect(componentPoint) == kResultOk) {
+                        componentConnection = std::move(fromComponent);
+                        controllerConnection = std::move(fromController);
+                    } else {
+                        fromComponent->disconnect();
+                    }
+                }
+            }
         }
 
         auto componentState = owned(new MemoryStream());
@@ -355,6 +373,8 @@ private:
     IPtr<IComponent> component;
     FUnknownPtr<IAudioProcessor> processor;
     IPtr<IEditController> controller;
+    IPtr<ConnectionProxy> componentConnection;
+    IPtr<ConnectionProxy> controllerConnection;
     IPtr<EditHandler> editHandler;
     std::vector<ParameterInfo> parameters;
     std::vector<size_t> visibleParameters;

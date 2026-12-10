@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>RadioMaker</string>
+    <key>CFBundleIconFile</key>
+    <string>RadioMaker.icns</string>
+    <key>CFBundleIdentifier</key>
+    <string>io.github.christiandelmonte.radiomaker</string>
+    <key>CFBundleName</key>
+    <string>RadioMaker</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>@SHORT_VERSION@</string>
+    <key>CFBundleVersion</key>
+    <string>@BUILD_VERSION@</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>12.0</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>© 2026 Christian Adrian Del Monte</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>RadioMaker uses the microphone for live audio and automatic ducking.</string>
+</dict>
+</plist>

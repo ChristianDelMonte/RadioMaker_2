@@ -5,6 +5,30 @@
 Versión: 2.01 · Plataformas: Linux x64 (x86_64)
 Distribuciones probadas: Debian 12+, Ubuntu 22.04+, Fedora 38+, Arch
 
+## Instalar el paquete DEB en Debian
+
+Copiá `radiomaker_<versión>_amd64.deb` a una carpeta local y abrí una terminal allí:
+
+```bash
+sudo apt install ./radiomaker_<versión>_amd64.deb
+```
+
+Abrí **RadioMaker** desde el menú de aplicaciones o ejecutá `radiomaker` en la terminal. RMVoice, RMWave y RMCast están en el menú **Complementos**. El paquete incluye el runtime .NET y `apt` resuelve las dependencias del sistema.
+
+Para actualizar, cerrá RadioMaker y sus complementos e instalá el DEB nuevo. Para desinstalar, ejecutá `sudo apt remove radiomaker`. Tus ajustes y proyectos guardados en tu perfil se conservan.
+
+El puente VST3 se incluye cuando la publicación dispone del binario y su aviso de licencia. Para usarlo en Debian 12, el puente debe ser compatible con glibc 2.36. Si la exportación de logs a PDF falla por falta de `libjpeg.so.8`, podés exportar a CSV o Excel.
+
+### Generar el paquete
+
+Con PowerShell 7 y Python 3, ejecutá desde la raíz del repositorio:
+
+```powershell
+pwsh -File ./build-linux-installer.ps1
+```
+
+El comando compila una vez y deja el TAR.GZ y el DEB en `publish/`. Pasá `-PublishedDirectory ./publish/RadioMaker-linux` para generar solo el DEB a partir de una publicación existente.
+
 ## Requisitos
 
 - Linux x64 (x86_64). ARM64 soportado a futuro.
@@ -24,7 +48,7 @@ Distribuciones probadas: Debian 12+, Ubuntu 22.04+, Fedora 38+, Arch
   sudo pacman -S libice libsm fontconfig libgdiplus
   ```
 
-## Instalación
+## Instalación portable
 
 Copiar `RadioMaker-linux.tar.gz` al disco local
 (no ejecutar directamente desde el pendrive).
@@ -33,7 +57,7 @@ Copiar `RadioMaker-linux.tar.gz` al disco local
 
 ```bash
 tar -xzf RadioMaker-linux.tar.gz
-cd RadioMaker-linux`
+cd RadioMaker-linux
 ```
 
 ## Ejecutar el lanzador:

@@ -72,3 +72,4 @@ settings.json
 *.txt
 *.pdf
 !RadioMaker/native/vst3/CMakeLists.txt
+.dotnet-cli-home

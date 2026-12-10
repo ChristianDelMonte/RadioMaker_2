@@ -397,7 +397,7 @@ The feature is split between the engine's model and persistence, the registry th
 
 - **Windows**: Windows 10 build 1809+ or Windows 11 (x64 / ARM64).
 - **Linux**: any modern x64 distribution with PulseAudio / PipeWire / ALSA.
-- **macOS**: macOS 11 (Big Sur) or later (Apple Silicon or Intel).
+- **macOS**: macOS 12 (Monterey) or later (Apple Silicon or Intel). Exporting logs to PDF requires macOS 14.
 - **No .NET installation required** for self-contained packages.
 - Approximately 500 MB of free disk space.
 - Configured audio device.
@@ -475,17 +475,17 @@ To build and package in one step on the target OS, run
 For a direct `dotnet build`, pass `-p:Vst3BridgeDirectory="path-to-bridge"`.
 [VST3 bridge build guide (Spanish)](RadioMaker/native/vst3/README.md#compilar-el-puente)
 
-Run the PowerShell scripts from the repository root (`RadioMaker_2`):
+Run one command per platform from the repository root (`RadioMaker_2`):
 
 ```powershell
-# Windows → creates RadioMaker-windows-x64.zip
-.\build-windows.ps1
+# Windows → ZIP and x64 Setup (NSIS)
+pwsh -File ./build-windows-installer.ps1
 
-# Linux → creates RadioMaker-linux.tar.gz
-.\build-linux.ps1
+# Linux → TAR.GZ and x64 DEB (Python 3)
+pwsh -File ./build-linux-installer.ps1
 
-# macOS (Apple Silicon) → creates RadioMaker-mac-arm64.tar.gz
-.\build-mac.ps1
+# macOS → TAR.GZ and DMG for Intel and Apple Silicon (run on macOS)
+pwsh -File ./build-mac-installer.ps1
 ```
 
 Each script:
@@ -494,9 +494,18 @@ Each script:
 2. Packages the add-ons under `Addons/RMVoice/`, `Addons/RMWave/`, and `Addons/RMCast/`.
 3. If the VST3 bridge and its license notice are available, copies them alongside the executable and verifies both files.
 4. Includes the corresponding `README-{PLATFORM}.md`.
-5. Creates the final `.zip` / `.tar.gz`.
+5. Creates the portable archive and uses the same publish output to build the installer.
 
 **Output**: `publish/RadioMaker-{platform}.[zip|tar.gz]`
+
+The Windows installer is saved as `publish/RadioMaker-Setup-<version>-win-x64.exe`.
+[Install or build Windows Setup](distribution/README-WINDOWS.en.md#installation)
+
+DMGs are saved as `publish/RadioMaker-<version>-mac-<architecture>.dmg`.
+[Install or build the macOS DMG](distribution/README-MAC.en.md#build-the-dmgs)
+
+The Debian package is saved as `publish/radiomaker_<version>_amd64.deb`.
+[Install or build the DEB](distribution/README-LINUX.en.md#install-the-deb-on-debian)
 
 Live VST3 editing with MP3 playback and bridge packaging were verified on
 Windows x64. Runtime testing on macOS and Linux is pending.
@@ -663,9 +672,9 @@ These features are proposals for evaluation; they are not necessarily implemente
 ### Packaging
 
 - □ **Native installers**:
-  - Windows: Inno Setup / MSIX.
-  - macOS: `.dmg` signed with Developer ID + notarization.
-  - Linux: AppImage / Flatpak / Snap.
+  - Windows: x64 installer built with NSIS.
+  - macOS: `.dmg` for Intel and Apple Silicon without Developer ID.
+  - Linux: x64 `.deb` package, followed by AppImage.
 - □ **Code signing** on Windows (EV certificate) and macOS (Apple Developer).
 - □ **CI/CD** with GitHub Actions (build matrix for all three platforms).
 

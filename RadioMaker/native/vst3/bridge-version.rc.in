@@ -1,0 +1,28 @@
+#pragma code_page(65001)
+#include <winver.h>
+
+1 VERSIONINFO
+FILEVERSION @version_numbers@
+PRODUCTVERSION @version_numbers@
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Christian Adrian Del Monte"
+            VALUE "FileDescription", "RadioMaker VST3 Bridge"
+            VALUE "FileVersion", "@file_version@"
+            VALUE "InternalName", "RadioMakerVst3"
+            VALUE "LegalCopyright", "© 2026 Christian Adrian Del Monte"
+            VALUE "OriginalFilename", "RadioMakerVst3.dll"
+            VALUE "ProductName", "RadioMaker"
+            VALUE "ProductVersion", "@product_version@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

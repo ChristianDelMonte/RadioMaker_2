@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=RadioMaker
+Comment=Radio automation and live playout
+Comment[es]=Automatización de radio y emisión en vivo
+Exec=radiomaker
+Icon=radiomaker
+Terminal=false
+Categories=AudioVideo;Audio;Player;

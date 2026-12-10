@@ -1,166 +1,44 @@
-
-# RadioMaker — Guía de ejecución en macOS
+# RadioMaker — Instalación en macOS
 
 [English version](README-MAC.en.md)
 
-Versión: 2.01 · Plataformas: macOS 11 (Big Sur) o superior
-Arquitecturas: Apple Silicon (arm64) · Intel (x64)
+Compatible con macOS 12 o superior. El paquete incluye .NET, RMVoice, RMWave y RMCast.
+Las bibliotecas de exportación de logs a PDF requieren macOS 14 o superior.
 
-## Requisitos
+## Instalar desde el DMG
 
-- macOS 11 (Big Sur) o superior
-- No requiere .NET instalado (viene incluido)
-- ~500 MB de espacio libre en disco
-- Dispositivo de audio configurado en macOS
+1. Elegí `RadioMaker-<versión>-mac-arm64.dmg` para Apple Silicon o `RadioMaker-<versión>-mac-x64.dmg` para Intel. Podés identificar tu equipo en **Apple → Acerca de esta Mac**.
+2. Abrí el DMG, arrastrá **RadioMaker.app** a **Aplicaciones** y expulsá la imagen.
+3. Abrí **RadioMaker** desde **Aplicaciones**. Los complementos están en el menú **Complementos** de RadioMaker.
 
-## ⚠️ IMPORTANTE — Firma obligatoria
+El paquete lleva firma ad hoc. Si macOS impide el primer arranque porque no puede verificar al desarrollador, usá **Configuración del Sistema → Privacidad y seguridad → Abrir de todos modos** para autorizar esa copia. En macOS 12, buscá la opción en **Preferencias del Sistema → Seguridad y privacidad → General**. [Ayuda de Apple](https://support.apple.com/es-es/102445)
 
-Los binarios NO están firmados con un certificado de Apple. En macOS
-**Apple Silicon (M1/M2/M3/M4)** el sistema operativo **mata cualquier
-binario sin firma** con el mensaje "damaged and can't be opened".
+Para actualizar, cerrá RadioMaker y sus complementos antes de reemplazar `RadioMaker.app` en Aplicaciones. Para desinstalar, enviá esa app a la Papelera. Tus ajustes guardados y proyectos fuera de la app se conservan.
 
-Por eso, antes de ejecutar la app por primera vez, hay que correr el
-script `first-run.sh` que hace:
+## Generar los DMG
 
-1. `chmod +x` (permisos de ejecución)
-2. `codesign --force --sign -` (firma ad-hoc)
-3. `xattr -d com.apple.quarantine` (limpia atributo de cuarentena)
+Ejecutá estos comandos en macOS desde la raíz del repositorio, con PowerShell 7, las herramientas de línea de comandos de Xcode y el SDK de .NET.
 
-Esto es normal y no requiere certificado de Apple. La firma ad-hoc es
-suficiente para uso personal.
-
-## Instalación
-
-1. Copiar `RadioMaker-mac-arm64.tar.gz` (o `RadioMaker-mac-x64.tar.gz`)
-   al disco local (**no ejecutar directamente desde el pendrive**).
-2. Extraer:
-   ```bash
-   tar -xzf RadioMaker-mac-arm64.tar.gz
-   cd RadioMaker-mac-arm64
-   ```
-
-Ejecutar la configuración inicial UNA SOLA VEZ:
-
-```bash
-first-run.sh
+```powershell
+pwsh -File ./build-mac-installer.ps1
 ```
 
-Debería terminar con:
-```bash
-Configuracion completada.
-Ahora podes ejecutar:  ./run.sh
-```
+El comando genera un TAR.GZ y un DMG por arquitectura en `publish/`. Usá `-RuntimeIdentifier osx-x64` o `-RuntimeIdentifier osx-arm64` para limitarlo a un destino. Si ya tenés una publicación, combiná ese parámetro con `-PublishedDirectory` para generar solo el DMG. Ese modo precisa las herramientas de empaquetado. Podés usar `-OutputDirectory` para guardar los DMG en otra carpeta. El puente VST3 se incluye cuando la publicación también contiene su aviso de licencia.
 
-## Lanzar la app:
+Si la publicación ya está lista, también podés armar el DMG desde Terminal con las herramientas de macOS, sin PowerShell. Pasá la versión real de esa publicación:
 
 ```bash
-./run.sh
+bash ./distribution/macos/create-dmg.sh osx-arm64 ./publish/RadioMaker-mac-arm64 2.01.261209.2330 "$HOME/Downloads"
 ```
 
-## Estructura esperada del paquete
+## Paquete portable
 
-RadioMaker-mac-arm64/
-├── RadioMaker                    ← ejecutable principal
-├── first-run.sh                  ← configurar UNA VEZ
-├── run.sh                        ← lanzador
-├── runtimes/
-│   └── osx-arm64/
-│       └── native/
-│           ├── libbass.dylib
-│           ├── libbassmix.dylib
-│           └── libbass_fx.dylib
-├── Addons/
-│   ├── RMVoice/
-│   │   └── RMVoice
-│   └── RMWave/
-│       └── RMWave
-└── README-MAC.md                 ← este archivo
+Si elegiste el `.tar.gz`, extraelo en una carpeta local. Desde esa carpeta, ejecutá `bash first-run.sh` una vez y luego `./run.sh` para iniciar RadioMaker.
 
 ## Si algo no funciona
 
-"damaged and can't be opened" o "code signature is invalid"
-Significa que no corriste `first-run.sh`, o falló.
-Solución manual:
+- Para problemas de audio, verificá el dispositivo de salida en **Configuración del Sistema → Sonido**.
+- Los logs se pueden consultar en `~/Library/Application Support/RadioMaker/log/` o `~/.config/RadioMaker/log/`, según el entorno.
+- Para informar un problema, indicá la arquitectura, la versión de macOS y los mensajes del log. [Problemas en GitHub](https://github.com/ChristianDelMonte/RadioMaker_2/issues)
 
-```bash
-codesign --force --sign - RadioMaker
-codesign --force --sign - Addons/RMVoice/RMVoice
-codesign --force --sign - Addons/RMWave/RMWave
-```
-
-"cannot be opened because the developer cannot be verified"
-Gatekeeper.
-
-Dos opciones:
-
-Click derecho sobre RadioMaker → Open → Open otra vez.
-
-O directamente:
-
-```bash
-xattr -d com.apple.quarantine RadioMaker
-xattr -d com.apple.quarantine Addons/RMVoice/RMVoice
-xattr -d com.apple.quarantine Addons/RMWave/RMWave
-```
-
-## La app arranca pero falla con DllNotFoundException
-Faltan las `.dylib` de `BASS`.
-
-Verificar:
-
-```bash
-ls runtimes/osx-arm64/native/libbass*.dylib
-```
-Debería listar `libbass.dylib, libbassmix.dylib, libbass_fx.dylib`.
-
-## La app no arranca o se cierra al inicio
-Revisá el log. Según la versión de .NET la ruta puede variar:
-
-```bash
-tail -50 ~/.config/RadioMaker/log/*.log 2>/dev/null
-# o bien
-tail -50 ~/Library/Application\ Support/RadioMaker/log/*.log 2>/dev/null
-```
-Buscá líneas con [ERROR] o [FATAL].
-
-## No se pudo inicializar BASS
-Falta dispositivo de audio, o el sistema no lo tiene habilitado.
-Verificar en System Settings → Sound.
-
-## Arquitectura — Apple Silicon vs Intel
-El paquete `RadioMaker-mac-arm64.tar.gz` está compilado para Apple
-Silicon (M1/M2/M3/M4).
-
-Si tu Mac es Intel (fabricado antes de 2020), necesitás el paquete
-`RadioMaker-mac-x64.tar.gz`. Para saber cuál tenés:
-
-```bash
-uname -m
-```
-arm64 → Apple Silicon → usar `RadioMaker-mac-arm64`
-
-x86_64 → Intel → usar `RadioMaker-mac-x64`
-
-## Complementos (RMVoice / RMWave)
-Se abren desde el menú Complementos de RadioMaker, o directamente:
-
-```bash
-./Addons/RMVoice/RMVoice
-./Addons/RMWave/RMWave
-```
-
-Si macOS bloquea alguno, aplicar `codesign --force --sign` - sobre el
-binario correspondiente (igual que con el ejecutable principal).
-
-## Sobre BASS y licencia
-BASS es gratis para uso no comercial. Para uso comercial se requiere una licencia de `un4seen.com`.
-Ver `README.md` del proyecto para más detalles.
-
-## Soporte
-
-- Documentación técnica completa: ver `README.md` en el repositorio
-- [github.com/ChristianDelMonte/RadioMaker_2/](https://github.com/ChristianDelMonte/RadioMaker_2/)
-- Reportar problemas: [github.com/ChristianDelMonte/RadioMaker_2/issues](https://github.com/ChristianDelMonte/RadioMaker_2/issues)
-
-## Para Donaciones monetarias y apoyar el proyecto comunicarse via correo electronico:
-<strong>creadig@gmail.com / creadig@hotmail.com</strong>
+BASS es gratis para uso no comercial. Para uso comercial se aplican las condiciones de [Un4seen](https://www.un4seen.com/).

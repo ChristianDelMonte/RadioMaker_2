@@ -4,23 +4,39 @@
 [English version](README-WINDOWS.en.md)
 
 Versión: 2.01 · Plataformas: Windows 10 (build 1809+) / Windows 11
-Arquitecturas: x64 · ARM64
+Arquitectura del paquete: x64
 
 ## Requisitos
 
 - Windows 10 build 1809 o superior, o Windows 11
 - No requiere .NET instalado (viene incluido)
-- ~500 MB de espacio libre en disco
+- Espacio libre para el instalador y el paquete completo
 - Dispositivo de audio configurado en Windows
 
 ## Instalación
 
-1. Extraer el contenido del `.zip` en una carpeta local
-   (por ejemplo `C:\RadioMaker\`). **No ejecutar desde el .zip directamente.**
-2. Ejecutar `RadioMaker.exe`.
+1. Ejecutá `RadioMaker-Setup-<versión>-win-x64.exe` y elegí español o inglés.
+2. Al terminar, abrí **RadioMaker** desde el menú Inicio. RMVoice, RMWave y RMCast vienen incluidos.
 
-No hay instalador. No hay registro de sistema. Para desinstalar, borrá la
-carpeta.
+Se instala para tu usuario en `%LOCALAPPDATA%\Programs\RadioMaker`. Para actualizar,
+cerrá RadioMaker y los complementos y ejecutá el instalador nuevo. Para desinstalar,
+usá **Configuración → Aplicaciones → RadioMaker → Desinstalar**. Tus ajustes y
+proyectos se conservan.
+
+**Versión portable.** Extraé el `.zip` completo a una carpeta local y abrí
+`RadioMaker.exe` desde allí. Para quitarla, eliminá la carpeta que extrajiste.
+
+### Generar el instalador desde el repositorio
+
+Instalá [NSIS](https://nsis.sourceforge.io/Download) y ejecutá desde la raíz del repositorio:
+
+```powershell
+pwsh -File ./build-windows-installer.ps1
+```
+
+El comando compila una vez y deja el ZIP y el Setup en `publish/`. Para generar
+solo el Setup desde una publicación existente, pasá su carpeta con `-PublishedDirectory`. Si usás una
+copia portable de NSIS, indicá la ruta a `makensis.exe` con `-MakeNsisPath`.
 
 ## Sobre el primer arranque
 
@@ -48,10 +64,9 @@ RadioMaker-windows-x64/
 │ ├── bassmix.dll
 │ └── bass_fx.dll
 ├── Addons/
-│ ├── RMVoice/
-│ │ └── RMVoice.exe
-│ └── RMWave/
-│ └── RMWave.exe
+│ ├── RMVoice/RMVoice.exe
+│ ├── RMWave/RMWave.exe
+│ └── RMCast/RMCast.exe
 └── README-WINDOWS.md ← este archivo
 
 ## Si algo no funciona
@@ -86,7 +101,7 @@ Algunos antivirus (Avast, Kaspersky, Windows Defender con heurística
 agresiva) bloquean ejecutables no firmados. Agregá una exclusión para la
 carpeta `RadioMaker\` en tu antivirus.
 
-## Complementos (RMVoice / RMWave)
+## Complementos (RMVoice / RMWave / RMCast)
 
 Se abren desde el menú **Complementos** de RadioMaker, o directamente ejecutando los `.exe` de la carpeta `Addons/`.
 

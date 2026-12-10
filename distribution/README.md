@@ -432,7 +432,7 @@ configuración.
 
 - **Windows**: Windows 10 build 1809+ o Windows 11 (x64 / ARM64).
 - **Linux**: cualquier distro moderna x64 con PulseAudio / PipeWire / ALSA.
-- **macOS**: macOS 11 (Big Sur) o superior (Apple Silicon o Intel).
+- **macOS**: macOS 12 (Monterey) o superior (Apple Silicon o Intel). La exportación de logs a PDF requiere macOS 14.
 - **No requiere .NET instalado** en los paquetes self-contained.
 - ~500 MB de espacio libre en disco.
 - Dispositivo de audio configurado.

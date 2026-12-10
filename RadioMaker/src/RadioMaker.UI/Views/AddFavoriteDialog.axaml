@@ -63,9 +63,7 @@
                 <Button Content="{DynamicResource Loc.Views.FavoriteDialog.Add}"
                         x:Name="AddButton"
                         Click="OnAddClick"
-                        MinWidth="100"
-                        Background="{DynamicResource Success}"
-                        Foreground="White" />
+                        MinWidth="100" />
             </StackPanel>
         </Grid>
     </Grid>
