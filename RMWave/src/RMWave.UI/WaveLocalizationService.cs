@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Resources;
 using Avalonia;
 using Avalonia.Controls;
+using RadioMaker.Localization;
 
 namespace RMWave.UI.Localization;
 
@@ -17,7 +18,7 @@ internal static class WaveLocalizationService
     private static ResourceDictionary? _activeDictionary;
 
     public static CultureInfo CurrentCulture => _culture;
-    public static string CurrentLanguage => _culture.TwoLetterISOLanguageName;
+    public static string CurrentLanguage => _culture.Name;
     public static event EventHandler? LanguageChanged;
 
     public static string GetString(string key) => ResourceManager.GetString(key, _culture) ?? key;
@@ -27,7 +28,7 @@ internal static class WaveLocalizationService
 
     public static string TranslateExportStatus(string status)
     {
-        if (_culture.TwoLetterISOLanguageName != "en") return status;
+        if (CurrentLanguage == "es") return status;
 
         if (status == "Error creando mixer de renderizado.") return GetString("Loc.RMWave.Export.MixerError");
         if (status == "El proyecto está vacío.") return GetString("Loc.RMWave.Export.EmptyProject");
@@ -74,7 +75,7 @@ internal static class WaveLocalizationService
     {
         try
         {
-            if (language is not ("en" or "es")) language = "en";
+            language = UiLanguages.Normalize(language) ?? "en";
             var culture = CultureInfo.GetCultureInfo(language);
             var set = ResourceManager.GetResourceSet(culture, createIfNotExists: true, tryParents: true);
             var application = Application.Current;

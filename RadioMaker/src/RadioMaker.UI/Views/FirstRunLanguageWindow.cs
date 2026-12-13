@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using RadioMaker.Localization;
+using RadioMaker.UI.Localization;
 
 namespace RadioMaker.UI.Views;
 
@@ -11,8 +13,9 @@ public sealed class FirstRunLanguageWindow : Window
 
     public FirstRunLanguageWindow()
     {
-        Title = "RadioMaker — Language / Idioma";
-        Width = 410;
+        var language = UiLanguages.DetectSystemLanguage();
+        Title = LocalizationService.GetStringForLanguage("Loc.FirstRun.Title", language);
+        Width = 490;
         Height = 210;
         MinWidth = Width;
         MinHeight = Height;
@@ -21,21 +24,18 @@ public sealed class FirstRunLanguageWindow : Window
         CanResize = false;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
 
-        var englishButton = new Button
+        var buttons = new StackPanel
         {
-            Content = "English",
-            MinWidth = 125,
-            Height = 42
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            Spacing = 12
         };
-        englishButton.Click += (_, _) => LanguageSelected?.Invoke("en");
-
-        var spanishButton = new Button
+        foreach (var option in LocalizationService.Languages)
         {
-            Content = "Español",
-            MinWidth = 125,
-            Height = 42
-        };
-        spanishButton.Click += (_, _) => LanguageSelected?.Invoke("es");
+            var button = new Button { Content = option.DisplayName, MinWidth = 125, Height = 42 };
+            button.Click += (_, _) => LanguageSelected?.Invoke(option.Code);
+            buttons.Children.Add(button);
+        }
 
         Content = new Border
         {
@@ -48,21 +48,15 @@ public sealed class FirstRunLanguageWindow : Window
                 {
                     new TextBlock
                     {
-                        Text = "Select the interface language / Selecciona el idioma de la interfaz",
+                        Text = LocalizationService.GetStringForLanguage("Loc.FirstRun.Prompt", language),
                         TextWrapping = Avalonia.Media.TextWrapping.Wrap,
                         HorizontalAlignment = HorizontalAlignment.Center,
                         TextAlignment = Avalonia.Media.TextAlignment.Center
                     },
-                    new StackPanel
-                    {
-                        Orientation = Orientation.Horizontal,
-                        HorizontalAlignment = HorizontalAlignment.Center,
-                        Spacing = 12,
-                        Children = { spanishButton, englishButton }
-                    },
+                    buttons,
                     new TextBlock
                     {
-                        Text = "You can change it later in Settings / Podrás cambiarlo luego en Configuración",
+                        Text = LocalizationService.GetStringForLanguage("Loc.FirstRun.ChangeLater", language),
                         FontSize = 11,
                         Opacity = 0.75,
                         TextWrapping = Avalonia.Media.TextWrapping.Wrap,

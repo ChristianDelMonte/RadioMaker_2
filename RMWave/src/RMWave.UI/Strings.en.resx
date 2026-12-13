@@ -213,4 +213,81 @@
   <data name="Loc.RMWave.FileType.Wav" xml:space="preserve"><value>WAV audio</value></data>
   <data name="Loc.RMWave.FileType.Mp3" xml:space="preserve"><value>MP3 audio</value></data>
   <data name="Loc.RMWave.FileType.Audio" xml:space="preserve"><value>Audio files</value></data>
+  <data name="Loc.RMWave.Cli.Version" xml:space="preserve"><value>** Version {0} - Last build: {1:yyyy-MM-dd}</value></data>
+  <data name="Loc.RMWave.Cli.Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Loc.RMWave.Cli.No" xml:space="preserve"><value>No</value></data>
+  <data name="Loc.RMWave.Cli.ProjectRequired" xml:space="preserve"><value>Error: You must specify the project file.</value></data>
+  <data name="Loc.RMWave.Cli.PlayUsage" xml:space="preserve"><value>Usage: RMWave play &lt;project.rmw&gt;</value></data>
+  <data name="Loc.RMWave.Cli.DeviceRequired" xml:space="preserve"><value>Error: You must specify the device name.</value></data>
+  <data name="Loc.RMWave.Cli.DeviceUsage" xml:space="preserve"><value>Usage: RMWave play &lt;project.rmw&gt; -device &lt;name&gt;</value></data>
+  <data name="Loc.RMWave.Cli.ExportFilesRequired" xml:space="preserve"><value>Error: You must specify the input and output files.</value></data>
+  <data name="Loc.RMWave.Cli.ExportUsage" xml:space="preserve"><value>Usage: RMWave export &lt;project.rmw&gt; &lt;output.wav|mp3&gt;</value></data>
+  <data name="Loc.RMWave.Cli.InfoUsage" xml:space="preserve"><value>Usage: RMWave info &lt;project.rmw&gt;</value></data>
+  <data name="Loc.RMWave.Cli.ListMarkersUsage" xml:space="preserve"><value>Usage: RMWave listmarkers &lt;project.rmw&gt;</value></data>
+  <data name="Loc.RMWave.Cli.PlayMarkerUsage" xml:space="preserve"><value>Usage: RMWave playmarker &lt;project.rmw&gt; &lt;marker_name&gt; [-device X] [-silent]</value></data>
+  <data name="Loc.RMWave.Cli.PlayRangeUsage" xml:space="preserve"><value>Usage: RMWave playrange &lt;project.rmw&gt; &lt;start&gt; &lt;end&gt; [-device X] [-silent]</value></data>
+  <data name="Loc.RMWave.Cli.InvalidTime" xml:space="preserve"><value>Error: Invalid time format. Use seconds (90) or hh:mm:ss (0:01:30).</value></data>
+  <data name="Loc.RMWave.Cli.ImportMarkersUsage" xml:space="preserve"><value>Usage: RMWave importmarkers &lt;project.rmw&gt; &lt;regions.txt&gt; [output.rmw]</value></data>
+  <data name="Loc.RMWave.Cli.UnknownCommand" xml:space="preserve"><value>Unknown command: {0}</value></data>
+  <data name="Loc.RMWave.Cli.GeneralUsage" xml:space="preserve"><value>General usage:</value></data>
+  <data name="Loc.RMWave.Cli.OpenGui" xml:space="preserve"><value>  RMWave                                                    Opens the graphical interface</value></data>
+  <data name="Loc.RMWave.Cli.Playback" xml:space="preserve"><value>Playback:</value></data>
+  <data name="Loc.RMWave.Cli.PlayHelp" xml:space="preserve"><value>  RMWave play &lt;project.rmw&gt; [-device X] [-silent]</value></data>
+  <data name="Loc.RMWave.Cli.PlayMarkerHelp" xml:space="preserve"><value>  RMWave playmarker &lt;project.rmw&gt; &lt;name&gt; [-device X] [-silent]</value></data>
+  <data name="Loc.RMWave.Cli.PlayRangeHelp" xml:space="preserve"><value>  RMWave playrange &lt;project.rmw&gt; &lt;start&gt; &lt;end&gt; [-device X] [-silent]</value></data>
+  <data name="Loc.RMWave.Cli.Markers" xml:space="preserve"><value>Markers:</value></data>
+  <data name="Loc.RMWave.Cli.ListMarkersHelp" xml:space="preserve"><value>  RMWave listmarkers &lt;project.rmw&gt;</value></data>
+  <data name="Loc.RMWave.Cli.ImportMarkersHelp" xml:space="preserve"><value>  RMWave importmarkers &lt;project.rmw&gt; &lt;regions.txt&gt; [output.rmw]</value></data>
+  <data name="Loc.RMWave.Cli.Export" xml:space="preserve"><value>Export:</value></data>
+  <data name="Loc.RMWave.Cli.ExportHelp" xml:space="preserve"><value>  RMWave export &lt;project.rmw&gt; &lt;output.wav|mp3&gt;</value></data>
+  <data name="Loc.RMWave.Cli.Info" xml:space="preserve"><value>Information:</value></data>
+  <data name="Loc.RMWave.Cli.InfoHelp" xml:space="preserve"><value>  RMWave info &lt;project.rmw&gt;</value></data>
+  <data name="Loc.RMWave.Cli.Options" xml:space="preserve"><value>Options:</value></data>
+  <data name="Loc.RMWave.Cli.DeviceHelp" xml:space="preserve"><value>  -device &lt;name&gt;          Selects the audio output device (-dispositivo is also accepted)</value></data>
+  <data name="Loc.RMWave.Cli.SilentHelp" xml:space="preserve"><value>  -silent                 Hides console output</value></data>
+  <data name="Loc.RMWave.Cli.TimeFormats" xml:space="preserve"><value>Time formats: seconds (90), mm:ss (1:30), hh:mm:ss (0:01:30)</value></data>
+  <data name="Loc.RMWave.Cli.CancelPlayback" xml:space="preserve"><value>During playback: ESC cancels</value></data>
+  <data name="Loc.RMWave.Cli.FileMissing" xml:space="preserve"><value>Error: File does not exist: {0}</value></data>
+  <data name="Loc.RMWave.Cli.Playing" xml:space="preserve"><value>Playing: {0}</value></data>
+  <data name="Loc.RMWave.Cli.Duration" xml:space="preserve"><value>Duration: {0}</value></data>
+  <data name="Loc.RMWave.Cli.ProjectLoaded" xml:space="preserve"><value>Project loaded: {0} track(s), duration: {1}</value></data>
+  <data name="Loc.RMWave.Cli.ExportDestination" xml:space="preserve"><value>Exporting to: {0}</value></data>
+  <data name="Loc.RMWave.Cli.EngineError" xml:space="preserve"><value>Error: Could not initialize the audio engine.</value></data>
+  <data name="Loc.RMWave.Cli.ExportMp3Progress" xml:space="preserve"><value>&#13;  Exporting MP3: {0:F0}%</value></data>
+  <data name="Loc.RMWave.Cli.ExportWavProgress" xml:space="preserve"><value>&#13;  Exporting WAV: {0:F0}%</value></data>
+  <data name="Loc.RMWave.Cli.ExportCompleted" xml:space="preserve"><value>Export completed.</value></data>
+  <data name="Loc.RMWave.Cli.ProjectInfo" xml:space="preserve"><value>Project information:</value></data>
+  <data name="Loc.RMWave.Cli.TrackCount" xml:space="preserve"><value>  Tracks:       {0}</value></data>
+  <data name="Loc.RMWave.Cli.ProjectDuration" xml:space="preserve"><value>  Duration:     {0}</value></data>
+  <data name="Loc.RMWave.Cli.SampleRate" xml:space="preserve"><value>  Sample rate:              {0} Hz</value></data>
+  <data name="Loc.RMWave.Cli.Track" xml:space="preserve"><value>  Track: {0}</value></data>
+  <data name="Loc.RMWave.Cli.TrackControls" xml:space="preserve"><value>    Volume: {0:F2}  |  Pan: {1:F2}  |  Mute: {2}  |  Solo: {3}</value></data>
+  <data name="Loc.RMWave.Cli.TrackRows" xml:space="preserve"><value>    Rows: {0}  |  Clips: {1}</value></data>
+  <data name="Loc.RMWave.Cli.ClipTimes" xml:space="preserve"><value>          Start: {0:F2}s  |  Duration: {1:F2}s  |  Offset: {2:F2}s</value></data>
+  <data name="Loc.RMWave.Cli.TotalClips" xml:space="preserve"><value>  Total clips: {0}</value></data>
+  <data name="Loc.RMWave.Cli.DeserializeError" xml:space="preserve"><value>Error: Could not deserialize the project.</value></data>
+  <data name="Loc.RMWave.Cli.FileMissingWarning" xml:space="preserve"><value>  Warning: File not found: {0}</value></data>
+  <data name="Loc.RMWave.Cli.MissingAudioCount" xml:space="preserve"><value>  {0} audio file(s) not found.</value></data>
+  <data name="Loc.RMWave.Cli.LoadError" xml:space="preserve"><value>Error loading project: {0}</value></data>
+  <data name="Loc.RMWave.Cli.NoMarkers" xml:space="preserve"><value>The project has no markers.</value></data>
+  <data name="Loc.RMWave.Cli.ProjectMarkers" xml:space="preserve"><value>Project markers ({0}):</value></data>
+  <data name="Loc.RMWave.Cli.MarkerRow" xml:space="preserve"><value>  {0,3}. {1,-20}  Start: {2}   Duration: {3}</value></data>
+  <data name="Loc.RMWave.Cli.MarkerMissing" xml:space="preserve"><value>Error: Marker '{0}' was not found.</value></data>
+  <data name="Loc.RMWave.Cli.AvailableMarkers" xml:space="preserve"><value>Available markers:</value></data>
+  <data name="Loc.RMWave.Cli.PlayingMarker" xml:space="preserve"><value>Playing marker: '{0}'</value></data>
+  <data name="Loc.RMWave.Cli.FromTo" xml:space="preserve"><value>From {0} to {1}</value></data>
+  <data name="Loc.RMWave.Cli.InvalidRange" xml:space="preserve"><value>Error: The range end must be later than its start.</value></data>
+  <data name="Loc.RMWave.Cli.PlayingRange" xml:space="preserve"><value>Playing range: {0} to {1}</value></data>
+  <data name="Loc.RMWave.Cli.DeviceFallback" xml:space="preserve"><value>Warning: Device '{0}' not found. Using the default device.</value></data>
+  <data name="Loc.RMWave.Cli.PlaybackError" xml:space="preserve"><value>Error: Could not start playback.</value></data>
+  <data name="Loc.RMWave.Cli.Elapsed" xml:space="preserve"><value>&#13;Elapsed: {0}   </value></data>
+  <data name="Loc.RMWave.Cli.Cancelled" xml:space="preserve"><value>
+Playback cancelled.</value></data>
+  <data name="Loc.RMWave.Cli.PlaybackFinished" xml:space="preserve"><value>
+Playback finished.</value></data>
+  <data name="Loc.RMWave.Cli.ProjectMissing" xml:space="preserve"><value>Error: Project does not exist: {0}</value></data>
+  <data name="Loc.RMWave.Cli.RegionFileMissing" xml:space="preserve"><value>Error: Region file does not exist: {0}</value></data>
+  <data name="Loc.RMWave.Cli.NoValidRegions" xml:space="preserve"><value>No valid regions were found in the file.</value></data>
+  <data name="Loc.RMWave.Cli.MarkersImported" xml:space="preserve"><value>Imported {0} marker(s) from {1}.</value></data>
+  <data name="Loc.RMWave.Cli.ProjectSaved" xml:space="preserve"><value>Project saved to: {0}</value></data>
 </root>

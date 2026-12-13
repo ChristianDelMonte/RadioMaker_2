@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Resources;
 using Avalonia;
 using Avalonia.Controls;
+using RadioMaker.Localization;
 using RadioMaker.UI.Configuration;
 
 namespace RadioMaker.UI.Localization;
@@ -23,7 +24,8 @@ public static class LocalizationService
     public static IReadOnlyList<UiLanguageOption> Languages { get; } = new[]
     {
         new UiLanguageOption("es", "Español"),
-        new UiLanguageOption("en", "English")
+        new UiLanguageOption("en", "English"),
+        new UiLanguageOption("pt-BR", "Português (Brasil)")
     };
 
     public static void Initialize() => Apply(LanguageSettingsStore.LoadOrCreate(), persist: false);
@@ -49,9 +51,9 @@ public static class LocalizationService
         foreach (var key in resourceKeys)
         {
             var current = GetString(key);
-            foreach (var language in new[] { "es", "en" })
+            foreach (var language in Languages)
             {
-                var source = GetStringForLanguage(key, language);
+                var source = GetStringForLanguage(key, language.Code);
                 if (value == source) return current;
 
                 if (TryFormatDefault(value, source, out var argument))
@@ -62,7 +64,7 @@ public static class LocalizationService
         return value;
     }
 
-    private static string GetStringForLanguage(string key, string language)
+    internal static string GetStringForLanguage(string key, string language)
     {
         try
         {
@@ -94,7 +96,7 @@ public static class LocalizationService
 
     internal static void Apply(string language, bool persist)
     {
-        if (language is not ("en" or "es")) language = "es";
+        language = UiLanguages.Normalize(language) ?? "es";
         if (language == CurrentLanguage && _activeDictionary is not null) return;
 
         var culture = CultureInfo.GetCultureInfo(language);

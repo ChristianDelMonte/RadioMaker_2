@@ -15,7 +15,7 @@ Arquitectura del paquete: x64
 
 ## Instalación
 
-1. Ejecutá `RadioMaker-Setup-<versión>-win-x64.exe` y elegí español o inglés.
+1. Ejecutá `RadioMaker-Setup-<versión>-win-x64.exe` y elegí español o inglés para el instalador.
 2. Al terminar, abrí **RadioMaker** desde el menú Inicio. RMVoice, RMWave y RMCast vienen incluidos.
 
 Se instala para tu usuario en `%LOCALAPPDATA%\Programs\RadioMaker`. Para actualizar,
@@ -36,7 +36,7 @@ pwsh -File ./build-windows-installer.ps1
 
 El comando compila una vez y deja el ZIP y el Setup en `publish/`. Para generar
 solo el Setup desde una publicación existente, pasá su carpeta con `-PublishedDirectory`. Si usás una
-copia portable de NSIS, indicá la ruta a `makensis.exe` con `-MakeNsisPath`.
+copia portable de NSIS, pasá su carpeta o la ruta a `makensis.exe` con `-MakeNsisPath`.
 
 ## Sobre el primer arranque
 
@@ -52,6 +52,13 @@ comercial. Solución:
 2. Click en **"Ejecutar de todas formas"**
 
 En futuras versiones firmadas con un certificado EV, este aviso desaparece.
+
+## Idioma y controles de reproducción
+
+En el primer inicio, elegí **Español**, **English** o **Português (Brasil)**. Si cerrás el selector, RadioMaker usa el idioma del sistema cuando está disponible y, en los demás casos, inicia en inglés. Podés cambiarlo en **Configuración → Idioma de la interfaz**. RMVoice, RMWave y RMCast guardan su propia preferencia. Con la interfaz en portugués, la presentación y las locuciones predeterminadas de RMVoice se escuchan en español.
+
+- En **Carts**, los botones se numeran desde el 1, empezando arriba a la izquierda. Arrastrá un audio sobre el **+** para asignarlo. La duración se muestra con letra más grande y al pasar el puntero aparece la ruta. Para quitar la asignación, pulsá la **X** de arriba a la derecha o hacé clic derecho y elegí **Limpiar botón**. Los botones vacíos no muestran ayuda emergente.
+- Hacé clic derecho sobre el **VU Meter** del panel superior y elegí **Vista clásica** o **Vista centrada**. En la centrada, los canales parten del medio y crecen hacia la izquierda y la derecha, respectivamente. RadioMaker recuerda la vista elegida.
 
 ## Estructura esperada del paquete
 

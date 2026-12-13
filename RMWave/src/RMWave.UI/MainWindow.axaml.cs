@@ -126,11 +126,11 @@ public partial class MainWindow : Controls.CustomChromeWindow
         UpdateWindowTitle();
     }
 
-    private void SpanishLanguage_Click(object? sender, RoutedEventArgs e)
-        => WaveLocalizationService.SetLanguage("es");
-
-    private void EnglishLanguage_Click(object? sender, RoutedEventArgs e)
-        => WaveLocalizationService.SetLanguage("en");
+    private void Language_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem { Tag: string language })
+            WaveLocalizationService.SetLanguage(language);
+    }
 
     private void OnLanguageChanged(object? sender, EventArgs e)
     {

@@ -38,7 +38,7 @@ public sealed class Announcer : IAnnouncer
     public Announcer(AnnouncerOptions options)
     {
         _options = options ?? throw new ArgumentNullException(nameof(options));
-        _interfaceLanguage = options.InterfaceLanguage;
+        _interfaceLanguage = DefaultVoiceLanguage(options.InterfaceLanguage);
 
         _audio = new AudioService(options.OwnsBass)
         {
@@ -145,6 +145,7 @@ public sealed class Announcer : IAnnouncer
 
     public void SetInterfaceLanguage(string language)
     {
+        language = DefaultVoiceLanguage(language);
         if (language is not ("en" or "es") ||
             string.Equals(_interfaceLanguage, language, StringComparison.OrdinalIgnoreCase))
             return;
@@ -152,6 +153,9 @@ public sealed class Announcer : IAnnouncer
         _interfaceLanguage = language;
         ReloadProfiles();
     }
+
+    // The bundled sample profiles currently have recordings in English and Spanish.
+    private static string DefaultVoiceLanguage(string language) => language == "pt-BR" ? "es" : language;
 
     private void LoadProfilesFromDisk()
     {

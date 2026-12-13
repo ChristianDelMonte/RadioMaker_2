@@ -1,0 +1,1522 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Loc.FirstRun.Title" xml:space="preserve"><value>RadioMaker — Idioma</value></data>
+  <data name="Loc.FirstRun.Prompt" xml:space="preserve"><value>Selecione o idioma da interface</value></data>
+  <data name="Loc.FirstRun.ChangeLater" xml:space="preserve"><value>Você pode mudar o idioma nas Configurações</value></data>
+  <data name="Loc.Window.Main.Title" xml:space="preserve"><value>RadioMaker</value></data>
+  <data name="Loc.App.Slogan" xml:space="preserve"><value>Software gratuito de automação de rádio</value></data>
+  <data name="Loc.Chrome.Minimize" xml:space="preserve"><value>Minimizar</value></data>
+  <data name="Loc.Chrome.Maximize" xml:space="preserve"><value>Maximizar</value></data>
+  <data name="Loc.Chrome.Restore" xml:space="preserve"><value>Restaurar</value></data>
+  <data name="Loc.Chrome.Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Loc.Menu.File" xml:space="preserve"><value>_Arquivo</value></data>
+  <data name="Loc.Menu.New" xml:space="preserve"><value>Novo</value></data>
+  <data name="Loc.Menu.New.Tanda" xml:space="preserve"><value>Sequência</value></data>
+  <data name="Loc.Menu.New.Scheduled" xml:space="preserve"><value>Item agendado</value></data>
+  <data name="Loc.Menu.New.Playlist" xml:space="preserve"><value>Playlist</value></data>
+  <data name="Loc.Menu.New.Cart" xml:space="preserve"><value>Cartucheira</value></data>
+  <data name="Loc.Menu.New.Note" xml:space="preserve"><value>Nota</value></data>
+  <data name="Loc.Menu.Open" xml:space="preserve"><value>Abrir</value></data>
+  <data name="Loc.Menu.Open.Tanda" xml:space="preserve"><value>Sequência...</value></data>
+  <data name="Loc.Menu.Open.Scheduled" xml:space="preserve"><value>Item agendado...</value></data>
+  <data name="Loc.Menu.Open.Playlist" xml:space="preserve"><value>Playlist...</value></data>
+  <data name="Loc.Menu.Open.Cart" xml:space="preserve"><value>Cartucheira...</value></data>
+  <data name="Loc.Menu.Open.Note" xml:space="preserve"><value>Nota...</value></data>
+  <data name="Loc.Menu.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.Menu.Save.Tanda" xml:space="preserve"><value>Sequência...</value></data>
+  <data name="Loc.Menu.Save.Scheduled" xml:space="preserve"><value>Item agendado...</value></data>
+  <data name="Loc.Menu.Save.Playlist" xml:space="preserve"><value>Playlist...</value></data>
+  <data name="Loc.Menu.Save.Cart" xml:space="preserve"><value>Cartucheira...</value></data>
+  <data name="Loc.Menu.Save.Note" xml:space="preserve"><value>Nota...</value></data>
+  <data name="Loc.Menu.Exit" xml:space="preserve"><value>Sair</value></data>
+  <data name="Loc.Menu.Edit" xml:space="preserve"><value>_Editar</value></data>
+  <data name="Loc.Menu.EditItem" xml:space="preserve"><value>Editar</value></data>
+  <data name="Loc.Menu.Edit.Block" xml:space="preserve"><value>Bloco...</value></data>
+  <data name="Loc.Menu.Edit.Tanda" xml:space="preserve"><value>Sequência...</value></data>
+  <data name="Loc.Menu.Edit.Playlist" xml:space="preserve"><value>Playlist...</value></data>
+  <data name="Loc.Menu.Edit.Tags" xml:space="preserve"><value>Editar tags...</value></data>
+  <data name="Loc.Menu.Playlists" xml:space="preserve"><value>Playlists</value></data>
+  <data name="Loc.Menu.Playlists.Generator" xml:space="preserve"><value>Gerador automático da playlist...</value></data>
+  <data name="Loc.Menu.AutoDj" xml:space="preserve"><value>Planejador do AutoDJ...</value></data>
+  <data name="Loc.Menu.Settings" xml:space="preserve"><value>Configurações...</value></data>
+  <data name="Loc.Menu.Addons" xml:space="preserve"><value>_Complementos</value></data>
+  <data name="Loc.Menu.Addons.Wave" xml:space="preserve"><value>RMWave...</value></data>
+  <data name="Loc.Menu.Addons.Voice" xml:space="preserve"><value>RMVoice...</value></data>
+  <data name="Loc.Menu.Addons.Cast" xml:space="preserve"><value>RMCast...</value></data>
+  <data name="Loc.Menu.Help" xml:space="preserve"><value>_Ajuda</value></data>
+  <data name="Loc.Menu.Help.About" xml:space="preserve"><value>Sobre...</value></data>
+  <data name="Loc.Toolbar.OnAir.Tooltip" xml:space="preserve"><value>Estado de saída no ar</value></data>
+  <data name="Loc.Toolbar.Cast.Disconnected" xml:space="preserve"><value>Desconectado</value></data>
+  <data name="Loc.Toolbar.Cast.Connecting" xml:space="preserve"><value>Conectando...</value></data>
+  <data name="Loc.Toolbar.Cast.Streaming" xml:space="preserve"><value>Transmitindo</value></data>
+  <data name="Loc.Toolbar.Cast.Retrying" xml:space="preserve"><value>A transmissão foi interrompida. O RMCast está tentando reconectar.</value></data>
+  <data name="Loc.Toolbar.Cast.Error" xml:space="preserve"><value>Erro de transmissão. Verifique RMCast para obter detalhes.</value></data>
+  <data name="Loc.Toolbar.Cast.Stopping" xml:space="preserve"><value>Desconectando…</value></data>
+  <data name="Loc.Toolbar.Processing.ToggleTooltip" xml:space="preserve"><value>Ative ou desative aqui. Ajuste os parâmetros nas Configurações.</value></data>
+  <data name="Loc.Toolbar.Theme.Tooltip" xml:space="preserve"><value>Alternar entre temas claros e escuros</value></data>
+  <data name="Loc.Toolbar.Settings.Tooltip" xml:space="preserve"><value>Configurações</value></data>
+  <data name="Loc.Settings.Window.Title" xml:space="preserve"><value>Configurações</value></data>
+  <data name="Loc.Settings.Header.Description" xml:space="preserve"><value>Processamento de áudio, roteamento de saída e comportamento do aplicativo.</value></data>
+  <data name="Loc.Settings.Language.Label" xml:space="preserve"><value>Idioma da interface</value></data>
+  <data name="Loc.Settings.Language.Spanish" xml:space="preserve"><value>Español</value></data>
+  <data name="Loc.Settings.Language.English" xml:space="preserve"><value>English</value></data>
+  <data name="Loc.Settings.Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Loc.Settings.Section.fade" xml:space="preserve"><value>Fades</value></data>
+  <data name="Loc.Settings.Section.silence" xml:space="preserve"><value>Silêncio</value></data>
+  <data name="Loc.Settings.Section.normalization" xml:space="preserve"><value>Normalização</value></data>
+  <data name="Loc.Settings.Section.ducking" xml:space="preserve"><value>Ducking</value></data>
+  <data name="Loc.Settings.Section.behavior" xml:space="preserve"><value>Comportamento</value></data>
+  <data name="Loc.Settings.Section.buses" xml:space="preserve"><value>Barramentos de saída</value></data>
+  <data name="Loc.Settings.Section.routing" xml:space="preserve"><value>Roteamento por módulo</value></data>
+  <data name="Loc.Settings.Section.exclusivity" xml:space="preserve"><value>Exclusividade</value></data>
+  <data name="Loc.Settings.Section.climate" xml:space="preserve"><value>Dados meteorológicos</value></data>
+  <data name="Loc.Settings.Section.vumeter" xml:space="preserve"><value>Medidor VU</value></data>
+  <data name="Loc.Settings.Section.plugins" xml:space="preserve"><value>Plug-ins de formato</value></data>
+  <data name="Loc.Settings.Section.emergency" xml:space="preserve"><value>Emergência</value></data>
+  <data name="Loc.Settings.Section.appearance" xml:space="preserve"><value>Aparência</value></data>
+  <data name="Loc.Main.Tab.Spectrum" xml:space="preserve"><value>Espectro</value></data>
+  <data name="Loc.Main.Tab.Equalizer" xml:space="preserve"><value>Equalizador</value></data>
+  <data name="Loc.Main.Tab.Log" xml:space="preserve"><value>Registros</value></data>
+  <data name="Loc.Main.Tip.Tooltip" xml:space="preserve"><value>Clique para ver outra dica</value></data>
+  <data name="Loc.Main.Emergency.Active" xml:space="preserve"><value>EMERGÊNCIA ATIVA</value></data>
+  <data name="Loc.Main.Emergency.Stop" xml:space="preserve"><value>PARAR EMERGÊNCIA</value></data>
+  <data name="Loc.Main.OnAir.Live" xml:space="preserve"><value>NO AR</value></data>
+  <data name="Loc.Main.OnAir.OffAir" xml:space="preserve"><value>FORA DO AR</value></data>
+  <data name="Loc.Main.Playback.Playing" xml:space="preserve"><value>Reproduzindo</value></data>
+  <data name="Loc.Main.Playback.Paused" xml:space="preserve"><value>Pausado</value></data>
+  <data name="Loc.Main.Playback.Stopped" xml:space="preserve"><value>Parado</value></data>
+  <data name="Loc.Main.Playback.Ended" xml:space="preserve"><value>Reprodução concluída</value></data>
+  <data name="Loc.Main.Playback.Stalled" xml:space="preserve"><value>Reprodução travada</value></data>
+  <data name="Loc.Main.Playback.Error" xml:space="preserve"><value>Erro</value></data>
+  <data name="Loc.Settings.Body.BehaviorTitle" xml:space="preserve"><value>Comportamento</value></data>
+  <data name="Loc.Settings.Body.BehaviorDescription" xml:space="preserve"><value>Opções gerais para como o sistema lida com interrupções e transições entre módulos.</value></data>
+  <data name="Loc.Settings.Body.PlaylistInterruptTitle" xml:space="preserve"><value>Quando um item agendado interrompe uma playlist</value></data>
+  <data name="Loc.Settings.Body.PlaylistInterruptDescription" xml:space="preserve"><value>Se um item agendado (ou qualquer módulo de prioridade superior) interromper uma playlist, o motor poderá retomá- la quando o item agendado terminar. Esta opção seleciona o ponto de retomada.</value></data>
+  <data name="Loc.Settings.Body.CurrentBehavior" xml:space="preserve"><value>Comportamento atual: {0}</value></data>
+  <data name="Loc.Settings.Body.BusesTitle" xml:space="preserve"><value>Barramentos de saída</value></data>
+  <data name="Loc.Settings.Body.BusesDescription" xml:space="preserve"><value>Cada barramento é uma saída física independente com seu próprio dispositivo, nome e volume mestre.</value></data>
+  <data name="Loc.Settings.Body.AddBusTooltip" xml:space="preserve"><value>Adicionar um novo barramento de saída</value></data>
+  <data name="Loc.Settings.Body.AddBus" xml:space="preserve"><value>Adicionar barramento</value></data>
+  <data name="Loc.Settings.Body.RefreshDevicesTooltip" xml:space="preserve"><value>Atualizar a lista de dispositivos de áudio do sistema</value></data>
+  <data name="Loc.Settings.Body.RefreshDevices" xml:space="preserve"><value>Atualizar os dispositivos</value></data>
+  <data name="Loc.Settings.Body.Name" xml:space="preserve"><value>Nome:</value></data>
+  <data name="Loc.Settings.Body.Primary" xml:space="preserve"><value>PRIMÁRIO</value></data>
+  <data name="Loc.Settings.Body.TestTone" xml:space="preserve"><value>Toque o tom de teste (440 Hz, 1s)</value></data>
+  <data name="Loc.Settings.Body.RemoveBus" xml:space="preserve"><value>Remover barramento</value></data>
+  <data name="Loc.Settings.Body.Device" xml:space="preserve"><value>Dispositivo:</value></data>
+  <data name="Loc.Settings.Body.Volume" xml:space="preserve"><value>Volume:</value></data>
+  <data name="Loc.Settings.Body.PrimaryBusNote" xml:space="preserve"><value>Nota: o dispositivo de barramento primário não pode ser alterado aqui porque isso pode interromper a reprodução. Crie um novo barramento para uma saída alternativa.</value></data>
+  <data name="Loc.Settings.Body.RoutingTitle" xml:space="preserve"><value>Roteamento por módulo</value></data>
+  <data name="Loc.Settings.Body.RoutingDescription" xml:space="preserve"><value>Escolha se todos os módulos compartilham um barramento de saída ou cada um pode usar um dispositivo diferente.</value></data>
+  <data name="Loc.Settings.Body.SingleBus" xml:space="preserve"><value>Usar um barramento para todos os módulos</value></data>
+  <data name="Loc.Settings.Body.SingleBusDescription" xml:space="preserve"><value>Quando ativado, todos os módulos compartilham o mesmo barramento. Quando desativados, cada módulo pode selecionar seu próprio barramento de saída em seu painel.</value></data>
+  <data name="Loc.Settings.Body.OnAirBus" xml:space="preserve"><value>Barramento de saída no ar</value></data>
+  <data name="Loc.Settings.Body.OnAirBusDescription" xml:space="preserve"><value>O indicador NO AR e as abas ativas acendem quando há áudio nesse barramento.</value></data>
+  <data name="Loc.Settings.Body.Bus" xml:space="preserve"><value>barramento:</value></data>
+  <data name="Loc.Settings.Body.RoutingCurrent" xml:space="preserve"><value>Roteamento atual por módulo</value></data>
+  <data name="Loc.Settings.Body.CartBoard" xml:space="preserve"><value>Cartucheira</value></data>
+  <data name="Loc.Settings.Body.Playlists" xml:space="preserve"><value>Playlists</value></data>
+  <data name="Loc.Settings.Body.Scheduled" xml:space="preserve"><value>Programados</value></data>
+  <data name="Loc.Settings.Body.FileBrowser" xml:space="preserve"><value>Gerenciador de arquivos</value></data>
+  <data name="Loc.Settings.Body.RoutingNote" xml:space="preserve"><value>Nota: as alterações de barramento aplicam-se aos próximos itens de áudio. Tudo o que já está a ser reproduzido continua no seu barramento anterior.</value></data>
+  <data name="Loc.Settings.Body.ExclusivityDescription" xml:space="preserve"><value>Quando dois módulos solicitam o mesmo barramento, o coordenador escolhe qual ganha. Ganha maior prioridade; se as prioridades corresponderem, o módulo mais recentemente acionado ganha. Um módulo não exclusivo pode jogar em paralelo sem competir pelo barramento.</value></data>
+  <data name="Loc.Settings.Body.ResetPolicies" xml:space="preserve"><value>Restaurar os padrões</value></data>
+  <data name="Loc.Settings.Body.ResetPoliciesTooltip" xml:space="preserve"><value>Restaure todas as políticas em seus valores originais: Agendador com AutoResume, Cart/Playlist com Stop.</value></data>
+  <data name="Loc.Settings.Body.Module" xml:space="preserve"><value>Módulo</value></data>
+  <data name="Loc.Settings.Body.Exclusive" xml:space="preserve"><value>Exclusivo</value></data>
+  <data name="Loc.Settings.Body.Priority" xml:space="preserve"><value>Prioridade</value></data>
+  <data name="Loc.Settings.Body.OnPreempt" xml:space="preserve"><value>Sobre a preempção</value></data>
+  <data name="Loc.Settings.Body.OnPreemptTooltip" xml:space="preserve"><value>O que este módulo faz com o módulo deslocado quando ele pega o barramento</value></data>
+  <data name="Loc.Settings.Body.ExclusiveTooltip" xml:space="preserve"><value>Quando marcado, o módulo compete para o barramento. Caso contrário, ele joga em paralelo.</value></data>
+  <data name="Loc.Settings.Body.PreemptActionsTooltip" xml:space="preserve"><value>Parar: desbotar e eliminar. Pausa: desbotar e pausar (manual). Pausar e retomar: desbotar, pausar e, em seguida, retomar quando o barramento é liberado.</value></data>
+  <data name="Loc.Settings.Body.PolicyHowTitle" xml:space="preserve"><value>Como funcionam as políticas</value></data>
+  <data name="Loc.Settings.Body.PolicyHowDescription" xml:space="preserve"><value>Cada barramento de áudio é como um fader de console de mistura: apenas um módulo pode controlá-lo de cada vez. Quando dois módulos solicitam o mesmo barramento, o coordenador decide qual ganha com base nesta tabela.</value></data>
+  <data name="Loc.Settings.Body.PolicyColumns" xml:space="preserve"><value>O que cada coluna controla</value></data>
+  <data name="Loc.Settings.Body.PolicyOperator" xml:space="preserve"><value>Como usá-lo</value></data>
+  <data name="Loc.Settings.Body.CrossfadeNote" xml:space="preserve"><value>A duração do Crossfade (fade-out + fade-in) vem do painel Fade, sob crossfade entre cartuchos.</value></data>
+  <data name="Loc.Settings.Body.AppearanceTitle" xml:space="preserve"><value>Aparência</value></data>
+  <data name="Loc.Settings.Body.AppearanceDescription" xml:space="preserve"><value>Escolha o tema do aplicativo.</value></data>
+  <data name="Loc.Settings.Body.Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="Loc.Settings.Body.FollowSystem" xml:space="preserve"><value>Seguir o sistema</value></data>
+  <data name="Loc.Settings.Body.Light" xml:space="preserve"><value>Claro</value></data>
+  <data name="Loc.Settings.Body.Dark" xml:space="preserve"><value>Escuro</value></data>
+  <data name="Loc.Settings.Body.ThemeRestartNote" xml:space="preserve"><value>O tema é salvo automaticamente e aplicado após reiniciar.</value></data>
+  <data name="Loc.Settings.Body.ClimateTitle" xml:space="preserve"><value>Dados meteorológicos</value></data>
+  <data name="Loc.Settings.Body.ClimateDescription" xml:space="preserve"><value>Configurações para o painel meteorológico e anúncios acionados a partir do TopInfoPanel.</value></data>
+  <data name="Loc.Settings.Body.RMVoiceEngine" xml:space="preserve"><value>Motor de RMVoice:</value></data>
+  <data name="Loc.Settings.Body.Available" xml:space="preserve"><value>Disponível</value></data>
+  <data name="Loc.Settings.Body.Unavailable" xml:space="preserve"><value>Indisponível</value></data>
+  <data name="Loc.Settings.Body.RMVoiceMissing" xml:space="preserve"><value>Se o RMVoice estiver indisponível, verifique se a pasta Addons/RMVoice e os arquivos de regiões estão presentes.</value></data>
+  <data name="Loc.Settings.Body.PanelVoiceOutput" xml:space="preserve"><value>Saída das locuções do painel</value></data>
+  <data name="Loc.Settings.Body.PanelVoiceOutputDescription" xml:space="preserve"><value>Barramento de saída dos botões de hora e clima no painel superior. Essa opção independe da saída das locuções em playlists.</value></data>
+  <data name="Loc.Settings.Body.VoiceVolume" xml:space="preserve"><value>Volume das locuções do painel</value></data>
+  <data name="Loc.Settings.Body.DuckDuringVoice" xml:space="preserve"><value>Reduzir o volume do áudio durante as locuções</value></data>
+  <data name="Loc.Settings.Body.VoiceDuckLevel" xml:space="preserve"><value>Nível de áudio durante as locuções</value></data>
+  <data name="Loc.Settings.Body.VoiceDuckHelp" xml:space="preserve"><value>Controla o volume do áudio no mesmo barramento durante uma locução. A 30%, o áudio fica em segundo plano.</value></data>
+  <data name="Loc.Settings.Body.WeatherRefresh" xml:space="preserve"><value>Atualizações meteorológicas</value></data>
+  <data name="Loc.Settings.Body.RefreshAutomatically" xml:space="preserve"><value>Atualizar automaticamente</value></data>
+  <data name="Loc.Settings.Body.Every" xml:space="preserve"><value>Cada</value></data>
+  <data name="Loc.Settings.Body.Minutes" xml:space="preserve"><value>minutos</value></data>
+  <data name="Loc.Settings.Body.RefreshNow" xml:space="preserve"><value>Atualizar agora</value></data>
+  <data name="Loc.Settings.Run.ContinueTitle" xml:space="preserve"><value>Retomar onde parou:</value></data>
+  <data name="Loc.Settings.Run.ContinueDescription" xml:space="preserve"><value> A playlist retoma do mesmo ponto em que foi pausada.</value></data>
+  <data name="Loc.Settings.Run.SkipTitle" xml:space="preserve"><value>Ir para o próximo item:</value></data>
+  <data name="Loc.Settings.Run.SkipDescription" xml:space="preserve"><value> A playlist marca a faixa atual como terminada e avança para a próxima quando a reprodução é retomada.</value></data>
+  <data name="Loc.Settings.Run.ExclusiveTitle" xml:space="preserve"><value>Exclusivo:</value></data>
+  <data name="Loc.Settings.Run.ExclusiveDescription" xml:space="preserve"><value> Quando habilitado, o módulo compete para o barramento (o áudio atual desaparece e o novo desaparece). Caso contrário, ele toca em paralelo. Por exemplo, o gerenciador de arquivos não é exclusivo para que você possa visualizar os arquivos enquanto o áudio no ar continua.</value></data>
+  <data name="Loc.Settings.Run.PriorityTitle" xml:space="preserve"><value>Prioridade:</value></data>
+  <data name="Loc.Settings.Run.PriorityDescription" xml:space="preserve"><value> Determina qual o módulo que ganha quando dois solicitam o mesmo barramento. Ganha a prioridade mais elevada. Se as prioridades corresponderem, o módulo mais recentemente acionado ganha. "ON AIR" é o valor mais alto e é reservado para Scheduled, que representa a saída real no ar.</value></data>
+  <data name="Loc.Settings.Run.PreemptTitle" xml:space="preserve"><value>Em caso de preempção:</value></data>
+  <data name="Loc.Settings.Run.PreemptDescription" xml:space="preserve"><value> Define o que este módulo faz ao módulo que desloca ao apanhar o barramento. Parar = desbotar e descartar. Pausar = desbotar e pausar para a retoma manual. Pausar e retomar = desbotar e pausar, depois retomar automaticamente quando este módulo terminar. Por exemplo, o Agendado poderá retomar a música após o fim de um item agendado.</value></data>
+  <data name="Loc.Settings.Run.NormalAirTitle" xml:space="preserve"><value>• Operação normal no ar:</value></data>
+  <data name="Loc.Settings.Run.NormalAirDescription" xml:space="preserve"><value> Defina a prioridade agendada para ON AIR e "Pausar e retomar." Quando um item agendado começa, a playlist atual ou o cartucho pausa e retoma quando o item termina.</value></data>
+  <data name="Loc.Settings.Run.AggressiveCartTitle" xml:space="preserve"><value>• Operação da cartucheira:</value></data>
+  <data name="Loc.Settings.Run.AggressiveCartDescription" xml:space="preserve"><value> Para que um cartucho interrompa a reprodução atual, configure a Cartucheira como "Parar". Para pausar e retomar a reprodução, selecione "Pausar e retomar".</value></data>
+  <data name="Loc.Settings.Run.PreviewTitle" xml:space="preserve"><value>• Antevisão:</value></data>
+  <data name="Loc.Settings.Run.PreviewDescription" xml:space="preserve"><value> Definir Gerenciador de arquivos e pastas favoritas como não exclusivas para visualização sem afetar a reprodução no ar. Para permitir a visualização interromper o ar, habilite o modo exclusivo.</value></data>
+  <data name="Loc.Settings.Run.MultiplePlaylistsTitle" xml:space="preserve"><value>• Várias playlists:</value></data>
+  <data name="Loc.Settings.Run.MultiplePlaylistsDescription" xml:space="preserve"><value> Por padrão, a playlist mais recente para iniciar ganha e pára a anterior. Para manter vários disponíveis, configure- os como não exclusivos (podem sobrepor-se, o que normalmente não é recomendado).</value></data>
+  <data name="Loc.Settings.Body.BehaviorContinue" xml:space="preserve"><value>Continue onde parou.</value></data>
+  <data name="Loc.Settings.Body.BehaviorSkip" xml:space="preserve"><value>Saltar para o próximo item</value></data>
+  <data name="Loc.Settings.Body.BehaviorSkipShort" xml:space="preserve"><value>Saltar para o próximo</value></data>
+  <data name="Loc.Settings.Body.CurrentBehaviorPrefix" xml:space="preserve"><value>Comportamento atual</value></data>
+  <data name="Loc.Controls.Fade.AutoTitle" xml:space="preserve"><value>Fades automáticos</value></data>
+  <data name="Loc.Controls.Fade.AutoEnabled" xml:space="preserve"><value>Aplicar o fade-in e fade-out automático em todo o áudio</value></data>
+  <data name="Loc.Controls.Fade.Duration" xml:space="preserve"><value>Duração do desfalecimento:</value></data>
+  <data name="Loc.Controls.Fade.AutoHelp" xml:space="preserve"><value>O fade-out é executado antes do fim utilizável do áudio. Se o ajuste automático estiver ativado, o fade-out começa pouco antes do ponto de corte.</value></data>
+  <data name="Loc.Controls.Fade.CartCrossfade" xml:space="preserve"><value>Crossfade da cartucheira</value></data>
+  <data name="Loc.Controls.Fade.CartCrossfadeEnabled" xml:space="preserve"><value>Aplicar crossfade ao disparar um cartucho enquanto outro está em reprodução</value></data>
+  <data name="Loc.Controls.Fade.CrossfadeDuration" xml:space="preserve"><value>Duração cruzada:</value></data>
+  <data name="Loc.Controls.Fade.CrossfadeHelp" xml:space="preserve"><value>Com o crossfade ativo, disparar um cartucho durante outro reduz gradualmente o volume do atual e aumenta o volume do novo. Com o crossfade desativado, as reproduções se sobrepõem.</value></data>
+  <data name="Loc.Controls.Silence.Title" xml:space="preserve"><value>Análise do silêncio</value></data>
+  <data name="Loc.Controls.Silence.Enabled" xml:space="preserve"><value>Auto- aparar ativado (leadering e silêncio)</value></data>
+  <data name="Loc.Controls.Silence.Threshold" xml:space="preserve"><value>Limiar (dB):</value></data>
+  <data name="Loc.Controls.Silence.Block" xml:space="preserve"><value>Bloco (ms):</value></data>
+  <data name="Loc.Controls.Silence.Minimum" xml:space="preserve"><value>Silêncio mínimo (ms):</value></data>
+  <data name="Loc.Controls.Silence.Help" xml:space="preserve"><value>A análise é executada automaticamente quando cada arquivo é carregado. Os resultados são armazenados em cache.</value></data>
+  <data name="Loc.Controls.Silence.Leading" xml:space="preserve"><value>Silenciosos</value></data>
+  <data name="Loc.Controls.Silence.EffectiveDuration" xml:space="preserve"><value>Duração efectiva</value></data>
+  <data name="Loc.Controls.Silence.Trailing" xml:space="preserve"><value>Silencio de seguimento</value></data>
+  <data name="Loc.Controls.Normalization.Title" xml:space="preserve"><value>Normalização do nível</value></data>
+  <data name="Loc.Controls.Normalization.Enabled" xml:space="preserve"><value>Ativar a normalização (aplicar ganho durante a reprodução)</value></data>
+  <data name="Loc.Controls.Normalization.Mode" xml:space="preserve"><value>Modo:</value></data>
+  <data name="Loc.Controls.Normalization.Target" xml:space="preserve"><value>Alvo (dBFS):</value></data>
+  <data name="Loc.Controls.Normalization.Help" xml:space="preserve"><value>Os níveis de pico e RMS são analisados ao carregar cada arquivo. Os resultados ficam no cache.</value></data>
+  <data name="Loc.Controls.Normalization.Peak" xml:space="preserve"><value>Pico</value></data>
+  <data name="Loc.Controls.Normalization.Rms" xml:space="preserve"><value>RMS médio</value></data>
+  <data name="Loc.Controls.Normalization.Crest" xml:space="preserve"><value>Fator de crista</value></data>
+  <data name="Loc.Controls.Normalization.Gain" xml:space="preserve"><value>Ganho calculado</value></data>
+  <data name="Loc.Controls.Ducking.Title" xml:space="preserve"><value>Escamudo de microfone</value></data>
+  <data name="Loc.Controls.Ducking.Enabled" xml:space="preserve"><value>Ativar</value></data>
+  <data name="Loc.Controls.Ducking.Microphone" xml:space="preserve"><value>Microfone:</value></data>
+  <data name="Loc.Controls.Ducking.Refresh" xml:space="preserve"><value>Atualizar a lista de microfones</value></data>
+  <data name="Loc.Controls.Ducking.MicLevel" xml:space="preserve"><value>Nível de microfone</value></data>
+  <data name="Loc.Controls.Ducking.VoiceDetected" xml:space="preserve"><value>Voz detectada</value></data>
+  <data name="Loc.Controls.Ducking.Threshold" xml:space="preserve"><value>Limiar</value></data>
+  <data name="Loc.Controls.Ducking.AppliedGain" xml:space="preserve"><value>Ganho aplicado</value></data>
+  <data name="Loc.Controls.Ducking.Active" xml:space="preserve"><value>ATIVO DE DUCKING</value></data>
+  <data name="Loc.Controls.Ducking.ThresholdDb" xml:space="preserve"><value>Limiar (dB):</value></data>
+  <data name="Loc.Controls.Ducking.Reduction" xml:space="preserve"><value>Redução (dB):</value></data>
+  <data name="Loc.Controls.Ducking.Hold" xml:space="preserve"><value>Aguarde (ms):</value></data>
+  <data name="Loc.Controls.Ducking.Attack" xml:space="preserve"><value>Ataque (ms):</value></data>
+  <data name="Loc.Controls.Ducking.Release" xml:space="preserve"><value>Liberação (ms):</value></data>
+  <data name="Loc.Controls.Ducking.Help" xml:space="preserve"><value>Ducking atenua todos os canais ativos em todos os barramento quando o nível do microfone excede o limiar.</value></data>
+  <data name="Loc.Controls.VuMeter.Description" xml:space="preserve"><value>Ajuste o estilo, orientação, segmentos, escala e cores. A pré-visualização atualiza ao vivo.</value></data>
+  <data name="Loc.Controls.VuMeter.StyleOrientation" xml:space="preserve"><value>Estilo e orientação</value></data>
+  <data name="Loc.Controls.VuMeter.Style" xml:space="preserve"><value>Estilo</value></data>
+  <data name="Loc.Controls.VuMeter.Orientation" xml:space="preserve"><value>Orientação</value></data>
+  <data name="Loc.Controls.VuMeter.Classic" xml:space="preserve"><value>Vista clássica</value></data>
+  <data name="Loc.Controls.VuMeter.Centered" xml:space="preserve"><value>Vista centralizada</value></data>
+  <data name="Loc.Controls.VuMeter.Structure" xml:space="preserve"><value>Disposição</value></data>
+  <data name="Loc.Controls.VuMeter.ShowDbScale" xml:space="preserve"><value>Mostrar a escala de dB</value></data>
+  <data name="Loc.Controls.VuMeter.PeakHold" xml:space="preserve"><value>Marcador de espera de pico</value></data>
+  <data name="Loc.Controls.VuMeter.OverlayRms" xml:space="preserve"><value>Sobrepor RMS (estilo da consola)</value></data>
+  <data name="Loc.Controls.VuMeter.Clipping" xml:space="preserve"><value>Indicador de recorte</value></data>
+  <data name="Loc.Controls.VuMeter.Segments" xml:space="preserve"><value>Número de segmentos (estilo LED)</value></data>
+  <data name="Loc.Controls.VuMeter.BarWidth" xml:space="preserve"><value>Largura da barra (px)</value></data>
+  <data name="Loc.Controls.VuMeter.PeakHoldDuration" xml:space="preserve"><value>Duração da espera máxima (ms)</value></data>
+  <data name="Loc.Controls.VuMeter.Colors" xml:space="preserve"><value>Cores (hex # RRGGBB)</value></data>
+  <data name="Loc.Controls.VuMeter.GreenZone" xml:space="preserve"><value>Zona verde</value></data>
+  <data name="Loc.Controls.VuMeter.AmberZone" xml:space="preserve"><value>Zona âmbar</value></data>
+  <data name="Loc.Controls.VuMeter.RedZone" xml:space="preserve"><value>Zona vermelha</value></data>
+  <data name="Loc.Controls.VuMeter.Background" xml:space="preserve"><value>Fundo do medidor</value></data>
+  <data name="Loc.Controls.VuMeter.ScaleText" xml:space="preserve"><value>Escalar o texto</value></data>
+  <data name="Loc.Controls.VuMeter.AccentColor" xml:space="preserve"><value>Cor do sotaque (estilo mínimo)</value></data>
+  <data name="Loc.Controls.VuMeter.ResetColors" xml:space="preserve"><value>Reiniciar as cores</value></data>
+  <data name="Loc.Controls.VuMeter.ResetLayout" xml:space="preserve"><value>Reiniciar a disposição</value></data>
+  <data name="Loc.Controls.VuMeter.LivePreview" xml:space="preserve"><value>Visualização ao vivo</value></data>
+  <data name="Loc.Controls.VuMeter.DemoSignal" xml:space="preserve"><value>Sinal de demonstração ativo</value></data>
+  <data name="Loc.Controls.Plugins.Description" xml:space="preserve"><value>Status dos add-ons BASS carregados nesta sessão.</value></data>
+  <data name="Loc.Controls.Plugins.Plugin" xml:space="preserve"><value>Plug-in</value></data>
+  <data name="Loc.Controls.Plugins.Extensions" xml:space="preserve"><value>Extensões</value></data>
+  <data name="Loc.Controls.Plugins.Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="Loc.Controls.Plugins.SupportedFormats" xml:space="preserve"><value>Formatos atualmente suportados</value></data>
+  <data name="Loc.Controls.Emergency.Enable" xml:space="preserve"><value>Ativar a monitorização do silêncio</value></data>
+  <data name="Loc.Controls.Emergency.Description" xml:space="preserve"><value>Quando ativado, RadioMaker monitora o barramento ON AIR. Se for detectado silêncio prolongado, ele toca automaticamente uma playlist de emergência até que o operador o pare.</value></data>
+  <data name="Loc.Controls.Emergency.Detection" xml:space="preserve"><value>Detecção</value></data>
+  <data name="Loc.Controls.Emergency.SilenceThreshold" xml:space="preserve"><value>Limiar de silêncio:</value></data>
+  <data name="Loc.Controls.Emergency.Seconds" xml:space="preserve"><value> segundos</value></data>
+  <data name="Loc.Controls.Emergency.MinimumLevel" xml:space="preserve"><value>Nível mínimo (dBFS):</value></data>
+  <data name="Loc.Controls.Emergency.NoChannel" xml:space="preserve"><value>Detectar quando não há nenhum canal ativo no barramento ON AIR</value></data>
+  <data name="Loc.Controls.Emergency.BelowThreshold" xml:space="preserve"><value>Detecta quando os canais ativos estão abaixo do limiar (silêncio digital)</value></data>
+  <data name="Loc.Controls.Emergency.Source" xml:space="preserve"><value>Fonte de áudio de emergência</value></data>
+  <data name="Loc.Controls.Emergency.Playlist" xml:space="preserve"><value>Playlist preparada (.rmf)</value></data>
+  <data name="Loc.Controls.Emergency.NoPlaylist" xml:space="preserve"><value>(sem playlist)</value></data>
+  <data name="Loc.Controls.Emergency.Choose" xml:space="preserve"><value>Escolher...</value></data>
+  <data name="Loc.Controls.Emergency.Folder" xml:space="preserve"><value>Pasta com áudio (embaralhamento)</value></data>
+  <data name="Loc.Controls.Emergency.NoFolder" xml:space="preserve"><value>(sem pasta)</value></data>
+  <data name="Loc.Controls.Emergency.IncludeSubfolders" xml:space="preserve"><value>Incluir subpastas</value></data>
+  <data name="Loc.Controls.Emergency.LoopHelp" xml:space="preserve"><value>Rastreia o ciclo até que o operador pare a emergência.</value></data>
+  <data name="Loc.Controls.Emergency.Alarm" xml:space="preserve"><value>Alarme de áudio</value></data>
+  <data name="Loc.Controls.Emergency.BeepEnabled" xml:space="preserve"><value>Tocar um bip periódico para alertar o operador</value></data>
+  <data name="Loc.Controls.Emergency.BeepEvery" xml:space="preserve"><value>Bip a cada</value></data>
+  <data name="Loc.Controls.Emergency.Tracks" xml:space="preserve"><value>via( s)</value></data>
+  <data name="Loc.Controls.Emergency.TestConfigTooltip" xml:space="preserve"><value>Ativar manualmente a emergência para testar a configuração</value></data>
+  <data name="Loc.Controls.Emergency.TestNow" xml:space="preserve"><value>Testem a emergência agora.</value></data>
+  <data name="Loc.Controls.Emergency.TestBeepTooltip" xml:space="preserve"><value>Apitar o alarme sem disparar a emergência</value></data>
+  <data name="Loc.Controls.Emergency.TestBeep" xml:space="preserve"><value>Sinal de teste</value></data>
+  <data name="Loc.Controls.Emergency.Stop" xml:space="preserve"><value>PARE DE EMERGÊNCIA</value></data>
+  <data name="Loc.Controls.Events.Active" xml:space="preserve"><value>Ativo:</value></data>
+  <data name="Loc.Controls.Events.Disabled" xml:space="preserve"><value>desativado:</value></data>
+  <data name="Loc.Controls.Events.Pending" xml:space="preserve"><value>Pendente:</value></data>
+  <data name="Loc.Controls.Events.ToggleTooltip" xml:space="preserve"><value>Iniciar / parar o escalonador</value></data>
+  <data name="Loc.Controls.Events.ResetTooltip" xml:space="preserve"><value>Reiniciar o estado do gatilho (marcar tudo como não disparado)</value></data>
+  <data name="Loc.Controls.Events.ClearTooltip" xml:space="preserve"><value>Limpar o registro do evento</value></data>
+  <data name="Loc.Controls.Events.Upcoming" xml:space="preserve"><value>Próximos gatilhos agendados</value></data>
+  <data name="Loc.Controls.Events.Empty" xml:space="preserve"><value>Não há itens pendentes para ativar.</value></data>
+  <data name="Loc.Controls.Events.EndPrefix" xml:space="preserve"><value>Fim: </value></data>
+  <data name="Loc.Controls.Events.LogTitle" xml:space="preserve"><value>registro de eventos</value></data>
+  <data name="Loc.Controls.Scheduler.Title" xml:space="preserve"><value>Motor de agendamento</value></data>
+  <data name="Loc.Controls.Scheduler.StartTooltip" xml:space="preserve"><value>Iniciar o escalonamento</value></data>
+  <data name="Loc.Controls.Scheduler.StopTooltip" xml:space="preserve"><value>Parar agendador</value></data>
+  <data name="Loc.Controls.Scheduler.EvaluateTooltip" xml:space="preserve"><value>Avaliar todos os itens agora</value></data>
+  <data name="Loc.Controls.Scheduler.Sequence" xml:space="preserve"><value>SEQUÊNCIA</value></data>
+  <data name="Loc.Controls.Scheduler.WaitingBadge" xml:space="preserve"><value>ESPERANDO</value></data>
+  <data name="Loc.Controls.Scheduler.NothingPlaying" xml:space="preserve"><value>Nada está a tocar.</value></data>
+  <data name="Loc.Controls.Scheduler.StopCurrentTooltip" xml:space="preserve"><value>Parar a reprodução agendada atual</value></data>
+  <data name="Loc.Controls.Scheduler.ForgetTriggersTooltip" xml:space="preserve"><value>Esquecer quais os itens acionados neste minuto</value></data>
+  <data name="Loc.Controls.Scheduler.ClearLogTooltip" xml:space="preserve"><value>Limpar o registro do escalonador</value></data>
+  <data name="Loc.Controls.Scheduler.QueueTitle" xml:space="preserve"><value>Fila de espera</value></data>
+  <data name="Loc.Controls.Scheduler.NoEvents" xml:space="preserve"><value>Nenhum evento ainda</value></data>
+  <data name="Loc.Controls.Log.Title" xml:space="preserve"><value>registro de reprodução</value></data>
+  <data name="Loc.Controls.Log.Debug" xml:space="preserve"><value>Depurar</value></data>
+  <data name="Loc.Controls.Log.Info" xml:space="preserve"><value>Informação</value></data>
+  <data name="Loc.Controls.Log.Warning" xml:space="preserve"><value>Atenção</value></data>
+  <data name="Loc.Controls.Log.Error" xml:space="preserve"><value>Erro</value></data>
+  <data name="Loc.Controls.Log.Filter" xml:space="preserve"><value>Filtro...</value></data>
+  <data name="Loc.Controls.Log.Refresh" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="Loc.Controls.Log.Export" xml:space="preserve"><value>Registro de exportação (TXT, CSV, HTML, Excel, PDF)</value></data>
+  <data name="Loc.Controls.Log.Clear" xml:space="preserve"><value>Limpar o registro</value></data>
+  <data name="Loc.Controls.Log.DateTime" xml:space="preserve"><value>Data / hora</value></data>
+  <data name="Loc.Controls.Log.Level" xml:space="preserve"><value>Nível</value></data>
+  <data name="Loc.Controls.Log.Category" xml:space="preserve"><value>Categoria</value></data>
+  <data name="Loc.Controls.Log.Message" xml:space="preserve"><value>Mensagem</value></data>
+  <data name="Loc.Controls.TopInfo.NowPlaying" xml:space="preserve"><value>EM REPRODUÇÃO</value></data>
+  <data name="Loc.Controls.TopInfo.ElapsedRemaining" xml:space="preserve"><value>Tempo decorrido / restante</value></data>
+  <data name="Loc.Controls.TopInfo.Next" xml:space="preserve"><value>SEGUINTE</value></data>
+  <data name="Loc.Controls.TopInfo.DateTime" xml:space="preserve"><value>Data / hora</value></data>
+  <data name="Loc.Controls.TopInfo.MasterVolume" xml:space="preserve"><value>Volume principal</value></data>
+  <data name="Loc.Controls.TopInfo.RefreshWeather" xml:space="preserve"><value>Atualizar os dados</value></data>
+  <data name="Loc.Controls.TopInfo.Settings" xml:space="preserve"><value>Configurações...</value></data>
+  <data name="Loc.Controls.TopInfo.OpenVoice" xml:space="preserve"><value>Abrir o RMVoice...</value></data>
+  <data name="Loc.Controls.Equalizer.Title" xml:space="preserve"><value>Equalizador</value></data>
+  <data name="Loc.Controls.Equalizer.Enable" xml:space="preserve"><value>Ativar</value></data>
+  <data name="Loc.Controls.Equalizer.Reset" xml:space="preserve"><value>Reiniciar todas as bandas para 0 dB</value></data>
+  <data name="Loc.Controls.Equalizer.SavePreset" xml:space="preserve"><value>Gravar a preset atual</value></data>
+  <data name="Loc.Controls.Equalizer.NewPreset" xml:space="preserve"><value>Novo:</value></data>
+  <data name="Loc.Controls.Equalizer.PresetName" xml:space="preserve"><value>Nome predefinido...</value></data>
+  <data name="Loc.Controls.Equalizer.DeletePreset" xml:space="preserve"><value>Apagar a preset personalizada selecionada</value></data>
+  <data name="Loc.Controls.Spectrum.Title" xml:space="preserve"><value>Analisador de espectro</value></data>
+  <data name="Loc.Controls.Spectrum.NextMode" xml:space="preserve"><value>Modo seguinte</value></data>
+  <data name="Loc.Controls.Spectrum.PauseResume" xml:space="preserve"><value>Pausa / retomar</value></data>
+  <data name="Loc.Controls.Spectrum.Help" xml:space="preserve"><value>Clique no analisador ou use o seletor para alterar os modos. Modos: FFT, Bandas, Cachoeira, Forma de onda.</value></data>
+  <data name="Loc.Views.Playlist.New" xml:space="preserve"><value>Nova playlist</value></data>
+  <data name="Loc.Views.Playlist.Open" xml:space="preserve"><value>Abrir arquivo .rmf</value></data>
+  <data name="Loc.Views.Playlist.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.Views.Playlist.SaveAs" xml:space="preserve"><value>Salvar como...</value></data>
+  <data name="Loc.Views.Playlist.Generate" xml:space="preserve"><value>Gerar uma playlist automaticamente de uma pasta</value></data>
+  <data name="Loc.Views.Playlist.AddTrack" xml:space="preserve"><value>Adicionar faixa</value></data>
+  <data name="Loc.Views.Playlist.RemoveTrack" xml:space="preserve"><value>Remover a faixa selecionada</value></data>
+  <data name="Loc.Views.Playlist.Import" xml:space="preserve"><value>Importar playlist</value></data>
+  <data name="Loc.Views.Playlist.ImportM3u" xml:space="preserve"><value>Importar de M3U / M3U8</value></data>
+  <data name="Loc.Views.Playlist.ImportPls" xml:space="preserve"><value>Importar de PLS</value></data>
+  <data name="Loc.Views.Playlist.Export" xml:space="preserve"><value>Exportar playlist</value></data>
+  <data name="Loc.Views.Playlist.ExportM3u" xml:space="preserve"><value>Exportação para M3U / M3U8</value></data>
+  <data name="Loc.Views.Playlist.ExportPls" xml:space="preserve"><value>Exportar para PLS</value></data>
+  <data name="Loc.Views.Playlist.TracksHeader" xml:space="preserve"><value>Faixas da playlist (clique com o botão direito para editar)</value></data>
+  <data name="Loc.Views.Playlist.Edit" xml:space="preserve"><value>Editar...</value></data>
+  <data name="Loc.Views.Playlist.EditTags" xml:space="preserve"><value>Editar tags...</value></data>
+  <data name="Loc.Views.Playlist.EditRmw" xml:space="preserve"><value>Editar no RMWave...</value></data>
+  <data name="Loc.Views.Playlist.Delete" xml:space="preserve"><value>Remover</value></data>
+  <data name="Loc.Views.Playlist.MoveUp" xml:space="preserve"><value>Mover a faixa para cima</value></data>
+  <data name="Loc.Views.Playlist.MoveDown" xml:space="preserve"><value>Mover a faixa para baixo</value></data>
+  <data name="Loc.Views.Playlist.Previous" xml:space="preserve"><value>Faixa anterior</value></data>
+  <data name="Loc.Views.Playlist.Play" xml:space="preserve"><value>Reproduzir</value></data>
+  <data name="Loc.Views.Playlist.Resume" xml:space="preserve"><value>Continuar</value></data>
+  <data name="Loc.Views.Playlist.Pause" xml:space="preserve"><value>Pausa</value></data>
+  <data name="Loc.Views.Playlist.Stop" xml:space="preserve"><value>Parar</value></data>
+  <data name="Loc.Views.Playlist.Next" xml:space="preserve"><value>Próxima faixa</value></data>
+  <data name="Loc.Views.Playlist.TotalDuration" xml:space="preserve"><value>Duração total das faixas habilitadas</value></data>
+  <data name="Loc.Views.Playlist.Total" xml:space="preserve"><value>Total:</value></data>
+  <data name="Loc.Views.Scheduled.New" xml:space="preserve"><value>Nova lista agendada</value></data>
+  <data name="Loc.Views.Scheduled.Open" xml:space="preserve"><value>Abrir arquivo .rms</value></data>
+  <data name="Loc.Views.Scheduled.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.Views.Scheduled.SaveAs" xml:space="preserve"><value>Salvar como...</value></data>
+  <data name="Loc.Views.Scheduled.AddFile" xml:space="preserve"><value>Adicionar um único arquivo de áudio</value></data>
+  <data name="Loc.Views.Scheduled.AddTanda" xml:space="preserve"><value>Adicionar sequência</value></data>
+  <data name="Loc.Views.Scheduled.AddPlaylist" xml:space="preserve"><value>Adicionar playlist (.rmf)</value></data>
+  <data name="Loc.Views.Scheduled.AddBlock" xml:space="preserve"><value>Adicionar bloco agendado (playlists, sequências e arquivos de áudio em ordem)</value></data>
+  <data name="Loc.Views.Scheduled.Remove" xml:space="preserve"><value>Remover o item selecionado</value></data>
+  <data name="Loc.Views.Scheduled.Active" xml:space="preserve"><value>Ativo</value></data>
+  <data name="Loc.Views.Scheduled.Disabled" xml:space="preserve"><value>Desativado</value></data>
+  <data name="Loc.Views.Scheduled.DisabledTooltip" xml:space="preserve"><value>Quando desativado, o escalonador ignora esta lista e nenhum dos seus itens irá ativar.</value></data>
+  <data name="Loc.Views.Scheduled.DisabledBanner" xml:space="preserve"><value>LIST DISABLED — O agendador ignorará esta lista até que você a habilite.</value></data>
+  <data name="Loc.Views.Scheduled.ItemsHeader" xml:space="preserve"><value>Itens agendados (descartar arquivos aqui ou clicar com o botão direito de um item para editar)</value></data>
+  <data name="Loc.Views.Scheduled.Edit" xml:space="preserve"><value>Editar...</value></data>
+  <data name="Loc.Views.Scheduled.EditRmw" xml:space="preserve"><value>Editar no RMWave...</value></data>
+  <data name="Loc.Views.Scheduled.Delete" xml:space="preserve"><value>Remover</value></data>
+  <data name="Loc.Views.Scheduled.MoveUp" xml:space="preserve"><value>Mover o item para cima</value></data>
+  <data name="Loc.Views.Scheduled.MoveDown" xml:space="preserve"><value>Mover o item para baixo</value></data>
+  <data name="Loc.Views.Scheduled.Previous" xml:space="preserve"><value>Artigo anterior</value></data>
+  <data name="Loc.Views.Scheduled.Resume" xml:space="preserve"><value>Continuar</value></data>
+  <data name="Loc.Views.Scheduled.Pause" xml:space="preserve"><value>Pausa</value></data>
+  <data name="Loc.Views.Scheduled.Stop" xml:space="preserve"><value>Parar</value></data>
+  <data name="Loc.Views.Scheduled.Next" xml:space="preserve"><value>Próximo item</value></data>
+  <data name="Loc.Views.Scheduled.TotalDuration" xml:space="preserve"><value>Duração total dos itens habilitados</value></data>
+  <data name="Loc.Views.Scheduled.Total" xml:space="preserve"><value>Total:</value></data>
+  <data name="Loc.Views.PlaylistTrack.Type" xml:space="preserve"><value>Tipo de item</value></data>
+  <data name="Loc.Views.PlaylistTrack.AudioFile" xml:space="preserve"><value>Arquivo de áudio</value></data>
+  <data name="Loc.Views.PlaylistTrack.NoFile" xml:space="preserve"><value>(sem arquivo)</value></data>
+  <data name="Loc.Views.PlaylistTrack.ChooseAudio" xml:space="preserve"><value>Escolha o arquivo de áudio</value></data>
+  <data name="Loc.Views.PlaylistTrack.Browse" xml:space="preserve"><value>Procurar...</value></data>
+  <data name="Loc.Views.PlaylistTrack.Title" xml:space="preserve"><value>Título (opcional)</value></data>
+  <data name="Loc.Views.PlaylistTrack.FileTitleHint" xml:space="preserve"><value>(usa o nome do arquivo)</value></data>
+  <data name="Loc.Views.PlaylistTrack.RelativeVolume" xml:space="preserve"><value>Volume relativo</value></data>
+  <data name="Loc.Views.PlaylistTrack.Enabled" xml:space="preserve"><value>Ativado</value></data>
+  <data name="Loc.Views.PlaylistTrack.Notes" xml:space="preserve"><value>Notas</value></data>
+  <data name="Loc.Views.PlaylistTrack.Optional" xml:space="preserve"><value>(facultativo)</value></data>
+  <data name="Loc.Views.PlaylistTrack.InterstitialMix" xml:space="preserve"><value>Mistura intersticial (opcional)</value></data>
+  <data name="Loc.Views.PlaylistTrack.InterstitialHelp" xml:space="preserve"><value>A mistura começa em um ponto específico no áudio principal e toca ao lado dele em um volume mais baixo. Quando termina, o áudio principal retorna ao seu nível normal.</value></data>
+  <data name="Loc.Views.PlaylistTrack.MixType" xml:space="preserve"><value>Tipo de mistura</value></data>
+  <data name="Loc.Views.PlaylistTrack.MixFile" xml:space="preserve"><value>Misturar arquivo de áudio</value></data>
+  <data name="Loc.Views.PlaylistTrack.NoMixFile" xml:space="preserve"><value>(sem arquivo de mistura)</value></data>
+  <data name="Loc.Views.PlaylistTrack.ChooseMix" xml:space="preserve"><value>Escolha o arquivo mix</value></data>
+  <data name="Loc.Views.PlaylistTrack.MixVolume" xml:space="preserve"><value>Misturar o volume</value></data>
+  <data name="Loc.Views.PlaylistTrack.VoiceCommand" xml:space="preserve"><value>Comando de anúncio de voz</value></data>
+  <data name="Loc.Views.PlaylistTrack.VoiceUnavailable" xml:space="preserve"><value>Se o RMVoice não estiver disponível, a mistura será ignorada e o áudio principal continuará ininterrupto.</value></data>
+  <data name="Loc.Views.PlaylistTrack.MixStart" xml:space="preserve"><value>Ponto inicial dentro do áudio principal</value></data>
+  <data name="Loc.Views.PlaylistTrack.Seconds" xml:space="preserve"><value>seg</value></data>
+  <data name="Loc.Views.PlaylistTrack.MainReduction" xml:space="preserve"><value>Redução de áudio principal durante a mistura</value></data>
+  <data name="Loc.Views.PlaylistTrack.VoiceOnlyHelp" xml:space="preserve"><value>Este item não reproduz um arquivo de áudio. Quando atinge a sua vez na playlist, o RMVoice executa o comando selecionado. O RMVoice determina a duração real em tempo de execução; A duração estimada só é usada para calcular o total e o progresso da playlist.</value></data>
+  <data name="Loc.Views.PlaylistTrack.VoiceCommandLabel" xml:space="preserve"><value>Comando de anúncio de voz</value></data>
+  <data name="Loc.Views.PlaylistTrack.EstimatedDuration" xml:space="preserve"><value>Duração estimada (segundos)</value></data>
+  <data name="Loc.Views.PlaylistTrack.EstimatedDurationTooltip" xml:space="preserve"><value>Duração estimada usada para calcular o total da playlist</value></data>
+  <data name="Loc.Views.PlaylistTrack.EstimatedDurationHelp" xml:space="preserve"><value>Só é usado para calcular o total. Não afecta a reprodução.</value></data>
+  <data name="Loc.Views.PlaylistTrack.CommandTitleHint" xml:space="preserve"><value>(usa o nome do comando)</value></data>
+  <data name="Loc.Views.PlaylistTrack.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Loc.Views.PlaylistTrack.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.Views.ScheduledEditor.Type" xml:space="preserve"><value>Tipo de conteúdo</value></data>
+  <data name="Loc.Views.ScheduledEditor.SingleFile" xml:space="preserve"><value>Arquivo único</value></data>
+  <data name="Loc.Views.ScheduledEditor.Sequence" xml:space="preserve"><value>Sequência</value></data>
+  <data name="Loc.Views.ScheduledEditor.PlaylistType" xml:space="preserve"><value>Playlist (.rmf)</value></data>
+  <data name="Loc.Views.ScheduledEditor.Block" xml:space="preserve"><value>Bloco</value></data>
+  <data name="Loc.Views.ScheduledEditor.AudioFile" xml:space="preserve"><value>Arquivo de áudio</value></data>
+  <data name="Loc.Views.ScheduledEditor.NoFile" xml:space="preserve"><value>(sem arquivo)</value></data>
+  <data name="Loc.Views.ScheduledEditor.ChooseAudio" xml:space="preserve"><value>Escolha o arquivo de áudio</value></data>
+  <data name="Loc.Views.ScheduledEditor.Browse" xml:space="preserve"><value>Procurar...</value></data>
+  <data name="Loc.Views.ScheduledEditor.NoPlaylist" xml:space="preserve"><value>(sem playlist)</value></data>
+  <data name="Loc.Views.ScheduledEditor.ChoosePlaylist" xml:space="preserve"><value>Escolha a playlist (.rmf)</value></data>
+  <data name="Loc.Views.ScheduledEditor.BrowsePlaylist" xml:space="preserve"><value>Escolher .rmf...</value></data>
+  <data name="Loc.Views.ScheduledEditor.PlaylistHelp" xml:space="preserve"><value>Crie e edite playlists na página Playlists. Aqui, escolha qual playlist este item agendado irá reproduzir. Ele toca uma vez quando for acionado, independentemente do modo de reprodução Loop/Shuffle.</value></data>
+  <data name="Loc.Views.ScheduledEditor.SequenceType" xml:space="preserve"><value>Sequência (.tnd)</value></data>
+  <data name="Loc.Views.ScheduledEditor.NoSequence" xml:space="preserve"><value>(sem sequência)</value></data>
+  <data name="Loc.Views.ScheduledEditor.ChooseSequence" xml:space="preserve"><value>Selecionar sequência (.tnd)</value></data>
+  <data name="Loc.Views.ScheduledEditor.BrowseSequence" xml:space="preserve"><value>Escolher .tnd...</value></data>
+  <data name="Loc.Views.ScheduledEditor.SequenceHelp" xml:space="preserve"><value>Crie e edite sequências na aba Sequências. Selecione aqui a sequência que este item programado vai reproduzir.</value></data>
+  <data name="Loc.Views.ScheduledEditor.BlockName" xml:space="preserve"><value>Nome do bloco</value></data>
+  <data name="Loc.Views.ScheduledEditor.BlockContents" xml:space="preserve"><value>Bloquear o conteúdo (em ordem)</value></data>
+  <data name="Loc.Views.ScheduledEditor.AddPlaylist" xml:space="preserve"><value>Adicionar uma playlist (.rmf)</value></data>
+  <data name="Loc.Views.ScheduledEditor.Playlist" xml:space="preserve"><value>Playlist</value></data>
+  <data name="Loc.Views.ScheduledEditor.AddSequence" xml:space="preserve"><value>Adicionar uma sequência (.tnd)</value></data>
+  <data name="Loc.Views.ScheduledEditor.AddFile" xml:space="preserve"><value>Adicionar um arquivo de áudio</value></data>
+  <data name="Loc.Views.ScheduledEditor.File" xml:space="preserve"><value>Arquivo</value></data>
+  <data name="Loc.Views.ScheduledEditor.EmptyBlock" xml:space="preserve"><value>Sem conteúdo. Use os botões acima para adicionar itens.</value></data>
+  <data name="Loc.Views.ScheduledEditor.ChooseFile" xml:space="preserve"><value>Escolher arquivo</value></data>
+  <data name="Loc.Views.ScheduledEditor.MoveUp" xml:space="preserve"><value>Subir</value></data>
+  <data name="Loc.Views.ScheduledEditor.MoveDown" xml:space="preserve"><value>Mover para baixo</value></data>
+  <data name="Loc.Views.ScheduledEditor.Remove" xml:space="preserve"><value>Remover item</value></data>
+  <data name="Loc.Views.ScheduledEditor.BlockTotal" xml:space="preserve"><value>Total do bloco:</value></data>
+  <data name="Loc.Views.ScheduledEditor.Title" xml:space="preserve"><value>Título (opcional)</value></data>
+  <data name="Loc.Views.ScheduledEditor.DefaultTitle" xml:space="preserve"><value>(usa o nome padrão)</value></data>
+  <data name="Loc.Views.ScheduledEditor.Priority" xml:space="preserve"><value>Prioridade</value></data>
+  <data name="Loc.Views.ScheduledEditor.Active" xml:space="preserve"><value>Ativo</value></data>
+  <data name="Loc.Views.ScheduledEditor.Notes" xml:space="preserve"><value>Notas</value></data>
+  <data name="Loc.Views.ScheduledEditor.Optional" xml:space="preserve"><value>(facultativo)</value></data>
+  <data name="Loc.Views.ScheduledEditor.Schedules" xml:space="preserve"><value>Horários agendados</value></data>
+  <data name="Loc.Views.ScheduledEditor.AddSchedule" xml:space="preserve"><value>Adicionar uma hora agendada</value></data>
+  <data name="Loc.Views.ScheduledEditor.Schedule" xml:space="preserve"><value>Agendar</value></data>
+  <data name="Loc.Views.ScheduledEditor.NoSchedules" xml:space="preserve"><value>Não há horários marcados.</value></data>
+  <data name="Loc.Views.ScheduledEditor.Time" xml:space="preserve"><value>Tempo:</value></data>
+  <data name="Loc.Views.ScheduledEditor.RemoveSchedule" xml:space="preserve"><value>Remover a hora agendada</value></data>
+  <data name="Loc.Views.ScheduledEditor.Day.Mon" xml:space="preserve"><value>Seg</value></data>
+  <data name="Loc.Views.ScheduledEditor.Day.Tue" xml:space="preserve"><value>Ter</value></data>
+  <data name="Loc.Views.ScheduledEditor.Day.Wed" xml:space="preserve"><value>Qua</value></data>
+  <data name="Loc.Views.ScheduledEditor.Day.Thu" xml:space="preserve"><value>Qui</value></data>
+  <data name="Loc.Views.ScheduledEditor.Day.Fri" xml:space="preserve"><value>Sex</value></data>
+  <data name="Loc.Views.ScheduledEditor.Day.Sat" xml:space="preserve"><value>Sáb</value></data>
+  <data name="Loc.Views.ScheduledEditor.Day.Sun" xml:space="preserve"><value>Dom</value></data>
+  <data name="Loc.Views.ScheduledEditor.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Loc.Views.ScheduledEditor.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.Views.Generator.Preset" xml:space="preserve"><value>Preset:</value></data>
+  <data name="Loc.Views.Generator.NewPreset" xml:space="preserve"><value>Nova preset (redefinição do formulário)</value></data>
+  <data name="Loc.Views.Generator.OpenPreset" xml:space="preserve"><value>Abrir a preset (.rpg)</value></data>
+  <data name="Loc.Views.Generator.SavePreset" xml:space="preserve"><value>Gravar a preset (sobrescrever)</value></data>
+  <data name="Loc.Views.Generator.SavePresetAs" xml:space="preserve"><value>Gravar a preset como...</value></data>
+  <data name="Loc.Views.Generator.CurrentPreset" xml:space="preserve"><value>Preset atual:</value></data>
+  <data name="Loc.Views.Generator.SourceFolder" xml:space="preserve"><value>Pasta de origem</value></data>
+  <data name="Loc.Views.Generator.SelectFolder" xml:space="preserve"><value>Selecionar uma pasta...</value></data>
+  <data name="Loc.Views.Generator.Browse" xml:space="preserve"><value>Procurar...</value></data>
+  <data name="Loc.Views.Generator.IncludeSubfolders" xml:space="preserve"><value>Incluir subpastas</value></data>
+  <data name="Loc.Views.Generator.Content" xml:space="preserve"><value>Conteúdo</value></data>
+  <data name="Loc.Views.Generator.TrackCount" xml:space="preserve"><value>Contagem de faixas</value></data>
+  <data name="Loc.Views.Generator.Quantity" xml:space="preserve"><value>Quantidade:</value></data>
+  <data name="Loc.Views.Generator.Tracks" xml:space="preserve"><value>faixas</value></data>
+  <data name="Loc.Views.Generator.TargetDuration" xml:space="preserve"><value>Duração do alvo</value></data>
+  <data name="Loc.Views.Generator.TargetDurationLabel" xml:space="preserve"><value>Duração do alvo:</value></data>
+  <data name="Loc.Views.Generator.Minutes" xml:space="preserve"><value>minutos</value></data>
+  <data name="Loc.Views.Generator.Tolerance" xml:space="preserve"><value>Tolerância (±):</value></data>
+  <data name="Loc.Views.Generator.Filters" xml:space="preserve"><value>Filtros (opcional)</value></data>
+  <data name="Loc.Views.Generator.GenreContains" xml:space="preserve"><value>O género contém:</value></data>
+  <data name="Loc.Views.Generator.EmptyFilter" xml:space="preserve"><value>(vazio = sem filtro)</value></data>
+  <data name="Loc.Views.Generator.ArtistContains" xml:space="preserve"><value>O artista contém:</value></data>
+  <data name="Loc.Views.Generator.AlbumContains" xml:space="preserve"><value>O álbum contém:</value></data>
+  <data name="Loc.Views.Generator.YearRange" xml:space="preserve"><value>Intervalo de anos:</value></data>
+  <data name="Loc.Views.Generator.TrackDuration" xml:space="preserve"><value>Duração da faixa:</value></data>
+  <data name="Loc.Views.Generator.MinutesShort" xml:space="preserve"><value>min</value></data>
+  <data name="Loc.Views.Generator.FilterHelp" xml:space="preserve"><value>Os filtros de gênero, artista, álbum e ano exigem a leitura das tags de cada arquivo. Os arquivos sem a tag correspondente são excluídos.</value></data>
+  <data name="Loc.Views.Generator.Variety" xml:space="preserve"><value>Variedade (opcional)</value></data>
+  <data name="Loc.Views.Generator.AvoidConsecutiveArtist" xml:space="preserve"><value>Evite faixas consecutivas pelo mesmo artista</value></data>
+  <data name="Loc.Views.Generator.MinimumArtistGap" xml:space="preserve"><value>Faixas mínimas entre o mesmo artista:</value></data>
+  <data name="Loc.Views.Generator.BalanceArtists" xml:space="preserve"><value>Equilíbrio por artista (round-robin)</value></data>
+  <data name="Loc.Views.Generator.BalanceTooltip" xml:space="preserve"><value>Distribua uniformemente as faixas de cada artista pela playlist</value></data>
+  <data name="Loc.Views.Generator.RelaxRules" xml:space="preserve"><value>Relaxar as regras se necessário para atingir o alvo</value></data>
+  <data name="Loc.Views.Generator.RelaxTooltip" xml:space="preserve"><value>Se as regras de variedade impedirem atingir a contagem ou duração solicitadas, as faixas descartadas são adicionadas para completar a playlist.</value></data>
+  <data name="Loc.Views.Generator.VarietyHelp" xml:space="preserve"><value>As regras de variedade usam a tag do artista. As faixas sem essa tag são caracteres especiais: elas não bloqueiam nem são bloqueadas por outras faixas.</value></data>
+  <data name="Loc.Views.Generator.Order" xml:space="preserve"><value>Ordem</value></data>
+  <data name="Loc.Views.Generator.OrderHelp" xml:space="preserve"><value>O equilíbrio do artista substitui a ordenação manual. As faixas são entrelaçadas pelo artista para a variedade máxima.</value></data>
+  <data name="Loc.Views.Generator.Preview" xml:space="preserve"><value>Antevisão</value></data>
+  <data name="Loc.Views.Generator.Generate" xml:space="preserve"><value>Gerar</value></data>
+  <data name="Loc.Views.Generator.Regenerate" xml:space="preserve"><value>Regenerar</value></data>
+  <data name="Loc.Views.Generator.PressGenerate" xml:space="preserve"><value>Selecione Gerar para visualizar o resultado.</value></data>
+  <data name="Loc.Views.Generator.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Loc.Views.Generator.Accept" xml:space="preserve"><value>Aceitar</value></data>
+  <data name="Loc.Views.AutoDj.OpenClockTooltip" xml:space="preserve"><value>Relógio aberto (.rmclock)</value></data>
+  <data name="Loc.Views.AutoDj.Open" xml:space="preserve"><value>Abrir</value></data>
+  <data name="Loc.Views.AutoDj.SaveClockTooltip" xml:space="preserve"><value>Gravar o relógio</value></data>
+  <data name="Loc.Views.AutoDj.SaveClock" xml:space="preserve"><value>Gravar o relógio</value></data>
+  <data name="Loc.Views.AutoDj.SaveAsTooltip" xml:space="preserve"><value>Gravar o relógio como</value></data>
+  <data name="Loc.Views.AutoDj.SaveAs" xml:space="preserve"><value>Salvar como...</value></data>
+  <data name="Loc.Views.AutoDj.StageDescription" xml:space="preserve"><value>Este primeiro passo cria e antevê uma programação. Não permite o AutoDJ ou inicia a reprodução. Cada linha do relógio é uma fenda; a sequência repete- se até atingir aproximadamente a duração do alvo. Use * para qualquer género.</value></data>
+  <data name="Loc.Views.AutoDj.MusicLibrary" xml:space="preserve"><value>Biblioteca de música</value></data>
+  <data name="Loc.Views.AutoDj.SelectMusicFolder" xml:space="preserve"><value>Selecionar uma pasta de música...</value></data>
+  <data name="Loc.Views.AutoDj.Browse" xml:space="preserve"><value>Procurar...</value></data>
+  <data name="Loc.Views.AutoDj.IncludeSubfolders" xml:space="preserve"><value>Incluir subpastas</value></data>
+  <data name="Loc.Views.AutoDj.TargetDuration" xml:space="preserve"><value>Duração do alvo</value></data>
+  <data name="Loc.Views.AutoDj.TargetDurationHelp" xml:space="preserve"><value>minutos (até 24 horas). As músicas não são cortadas, por isso a duração real pode exceder o alvo.</value></data>
+  <data name="Loc.Views.AutoDj.ArtistSeparation" xml:space="preserve"><value>Separação de artistas</value></data>
+  <data name="Loc.Views.AutoDj.ArtistSeparationHelp" xml:space="preserve"><value>faixas entre repetições. 0 desativa esta regra.</value></data>
+  <data name="Loc.Views.AutoDj.ClockSequence" xml:space="preserve"><value>Sequência do relógio</value></data>
+  <data name="Loc.Views.AutoDj.OneCategoryPerLine" xml:space="preserve"><value>Uma categoria por linha; por exemplo: Rock, Pop, Rock, *</value></data>
+  <data name="Loc.Views.AutoDj.GenreHelp" xml:space="preserve"><value>Indique os géneros à medida que aparecem nas tags de áudio. Repita um género para lhe dar mais 'slots'. * significa qualquer género. Um 'slot' é ignorado se o género não corresponder exactamente.</value></data>
+  <data name="Loc.Views.AutoDj.Preview" xml:space="preserve"><value>Pré-visualização da hora</value></data>
+  <data name="Loc.Views.AutoDj.GeneratePreview" xml:space="preserve"><value>Gerar a antevisão</value></data>
+  <data name="Loc.Views.AutoDj.SavePlaylist" xml:space="preserve"><value>Salvar a playlist (.rmf)</value></data>
+  <data name="Loc.Views.AutoDj.TakeAir" xml:space="preserve"><value>Assumir o ar</value></data>
+  <data name="Loc.Views.AutoDj.Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Loc.Views.CartEditor.AudioFile" xml:space="preserve"><value>Arquivo de áudio</value></data>
+  <data name="Loc.Views.CartEditor.NoFile" xml:space="preserve"><value>(sem arquivo)</value></data>
+  <data name="Loc.Views.CartEditor.ChooseAudio" xml:space="preserve"><value>Escolha o arquivo de áudio</value></data>
+  <data name="Loc.Views.CartEditor.Browse" xml:space="preserve"><value>Procurar...</value></data>
+  <data name="Loc.Views.CartEditor.RemoveFile" xml:space="preserve"><value>Remover arquivo</value></data>
+  <data name="Loc.Views.CartEditor.ButtonLabel" xml:space="preserve"><value>Rótulo (texto do botão)</value></data>
+  <data name="Loc.Views.CartEditor.FileNameHint" xml:space="preserve"><value>(usa o nome do arquivo)</value></data>
+  <data name="Loc.Views.CartEditor.BackgroundColor" xml:space="preserve"><value>Cor de fundo</value></data>
+  <data name="Loc.Views.CartEditor.QuickColors" xml:space="preserve"><value>Cores rápidas</value></data>
+  <data name="Loc.Views.CartEditor.Shortcut" xml:space="preserve"><value>atalho do teclado (opcional)</value></data>
+  <data name="Loc.Views.CartEditor.ShortcutHint" xml:space="preserve"><value>Por exemplo, 1, F1, Numpad1 (em breve)</value></data>
+  <data name="Loc.Views.CartEditor.RelativeVolume" xml:space="preserve"><value>Volume relativo</value></data>
+  <data name="Loc.Views.CartEditor.Enabled" xml:space="preserve"><value>Botão ativado</value></data>
+  <data name="Loc.Views.CartEditor.Loop" xml:space="preserve"><value>Reproduzir o ciclo (em breve)</value></data>
+  <data name="Loc.Views.CartEditor.Notes" xml:space="preserve"><value>Notas</value></data>
+  <data name="Loc.Views.CartEditor.Optional" xml:space="preserve"><value>(facultativo)</value></data>
+  <data name="Loc.Views.CartEditor.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Loc.Views.CartEditor.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.Views.Encadenadores.New" xml:space="preserve"><value>Novo arquivo de encadeadores</value></data>
+  <data name="Loc.Views.Encadenadores.Open" xml:space="preserve"><value>Abrir arquivo .rme</value></data>
+  <data name="Loc.Views.Encadenadores.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.Views.Encadenadores.SaveAs" xml:space="preserve"><value>Salvar como...</value></data>
+  <data name="Loc.Views.Encadenadores.Remove" xml:space="preserve"><value>Remover o áudio selecionado</value></data>
+  <data name="Loc.Views.Encadenadores.On" xml:space="preserve"><value>Ativado</value></data>
+  <data name="Loc.Views.Encadenadores.Off" xml:space="preserve"><value>Desativado</value></data>
+  <data name="Loc.Views.Encadenadores.OnlyOneActive" xml:space="preserve"><value>Apenas uma aba Encadeadores pode ser ativada de cada vez.</value></data>
+  <data name="Loc.Views.Encadenadores.AudioList" xml:space="preserve"><value>Áudio do encadeador</value></data>
+  <data name="Loc.Views.Encadenadores.Edit" xml:space="preserve"><value>Editar...</value></data>
+  <data name="Loc.Views.Encadenadores.EditTags" xml:space="preserve"><value>Editar tags...</value></data>
+  <data name="Loc.Views.Encadenadores.MoveUp" xml:space="preserve"><value>Mover o áudio para cima</value></data>
+  <data name="Loc.Views.Encadenadores.MoveDown" xml:space="preserve"><value>Descer o áudio</value></data>
+  <data name="Loc.Views.Encadenadores.Configuration" xml:space="preserve"><value>Configuração da inserção</value></data>
+  <data name="Loc.Views.Encadenadores.Order" xml:space="preserve"><value>Ordem</value></data>
+  <data name="Loc.Views.Encadenadores.InsertEvery" xml:space="preserve"><value>Inserir cada</value></data>
+  <data name="Loc.Views.Encadenadores.AudioUnit" xml:space="preserve"><value>item( s) de áudio</value></data>
+  <data name="Loc.Views.Encadenadores.ResetCounter" xml:space="preserve"><value>Contador de repor</value></data>
+  <data name="Loc.Views.Encadenadores.DragHint" xml:space="preserve"><value>Arraste os arquivos do Gestor de Arquivos; a lista irá inseri- los automaticamente.</value></data>
+  <data name="Loc.Views.Tanda.New" xml:space="preserve"><value>Nova sequência</value></data>
+  <data name="Loc.Views.Tanda.Open" xml:space="preserve"><value>Abrir o arquivo .tnd</value></data>
+  <data name="Loc.Views.Tanda.Save" xml:space="preserve"><value>Salvar o arquivo atual</value></data>
+  <data name="Loc.Views.Tanda.SaveAs" xml:space="preserve"><value>Salvar como...</value></data>
+  <data name="Loc.Views.Tanda.AddTrack" xml:space="preserve"><value>Adicionar faixa</value></data>
+  <data name="Loc.Views.Tanda.Empty" xml:space="preserve"><value>Sem faixas. Carregue em '+' na barra de ferramentas para adicionar uma.</value></data>
+  <data name="Loc.Views.Tanda.EnableTrack" xml:space="preserve"><value>Ativar / desativar esta faixa</value></data>
+  <data name="Loc.Views.Tanda.ChooseFile" xml:space="preserve"><value>Escolher arquivo</value></data>
+  <data name="Loc.Views.Tanda.EditRmw" xml:space="preserve"><value>Editar no RMWave...</value></data>
+  <data name="Loc.Views.Tanda.OpenRmwTooltip" xml:space="preserve"><value>Abra este projeto .rmw em RMWave</value></data>
+  <data name="Loc.Views.Tanda.MoveUp" xml:space="preserve"><value>Subir</value></data>
+  <data name="Loc.Views.Tanda.MoveDown" xml:space="preserve"><value>Mover para baixo</value></data>
+  <data name="Loc.Views.Tanda.Remove" xml:space="preserve"><value>Remover faixa</value></data>
+  <data name="Loc.Views.Tanda.Volume" xml:space="preserve"><value>Volume:</value></data>
+  <data name="Loc.Views.Tanda.Wait" xml:space="preserve"><value>Atraso (s):</value></data>
+  <data name="Loc.Views.CartBoard.New" xml:space="preserve"><value>Nova cartucheira</value></data>
+  <data name="Loc.Views.CartBoard.Open" xml:space="preserve"><value>Abrir cartucheira (.rcb)</value></data>
+  <data name="Loc.Views.CartBoard.Save" xml:space="preserve"><value>Salvar o arquivo atual</value></data>
+  <data name="Loc.Views.CartBoard.SaveAs" xml:space="preserve"><value>Salvar como...</value></data>
+  <data name="Loc.Views.CartBoard.PlaySelected" xml:space="preserve"><value>Reproduzir o cartucho selecionado</value></data>
+  <data name="Loc.Views.CartBoard.StopAll" xml:space="preserve"><value>Parar todos os cartuchos</value></data>
+  <data name="Loc.Views.CartBoard.Crossfade" xml:space="preserve"><value>Ativar ou desativar o crossfade entre cartuchos</value></data>
+  <data name="Loc.Views.CartBoard.OutputBus" xml:space="preserve"><value>Barramento de saída da cartucheira</value></data>
+  <data name="Loc.Views.CartBoard.Edit" xml:space="preserve"><value>Editar...</value></data>
+  <data name="Loc.Views.CartBoard.EditTags" xml:space="preserve"><value>Editar tags...</value></data>
+  <data name="Loc.Views.CartBoard.EditRmw" xml:space="preserve"><value>Editar no RMWave...</value></data>
+  <data name="Loc.Views.CartBoard.Play" xml:space="preserve"><value>Reproduzir</value></data>
+  <data name="Loc.Views.CartBoard.Stop" xml:space="preserve"><value>Parar</value></data>
+  <data name="Loc.Views.CartBoard.Clear" xml:space="preserve"><value>Limpar cartucho</value></data>
+  <data name="Loc.Views.CartBoard.Playing" xml:space="preserve"><value>REPRODUZINDO</value></data>
+  <data name="Loc.Views.FileBrowser.Home" xml:space="preserve"><value>Ir para a pasta pessoal</value></data>
+  <data name="Loc.Views.FileBrowser.Desktop" xml:space="preserve"><value>Ir para a área de trabalho</value></data>
+  <data name="Loc.Views.FileBrowser.Up" xml:space="preserve"><value>Subir um nível</value></data>
+  <data name="Loc.Views.FileBrowser.Refresh" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="Loc.Views.FileBrowser.FilterType" xml:space="preserve"><value>Filtrar por tipo de arquivo</value></data>
+  <data name="Loc.Views.FileBrowser.PreviewBus" xml:space="preserve"><value>Pré-visualização do barramento de saída</value></data>
+  <data name="Loc.Views.FileBrowser.StopPreview" xml:space="preserve"><value>Parar a antevisão</value></data>
+  <data name="Loc.Views.FileBrowser.FilterName" xml:space="preserve"><value>Filtrar pelo nome...</value></data>
+  <data name="Loc.Views.FileBrowser.AddFavorite" xml:space="preserve"><value>Adicionar aos Favoritos...</value></data>
+  <data name="Loc.Views.FileBrowser.RemoveFavorite" xml:space="preserve"><value>Remover dos Favoritos</value></data>
+  <data name="Loc.Views.FileBrowser.EditTags" xml:space="preserve"><value>Editar tags...</value></data>
+  <data name="Loc.Vst3Air.BridgeUnavailable" xml:space="preserve"><value>A ponte VST3 não está instalada para este sistema.</value></data>
+  <data name="Loc.Vst3Air.BridgeMissingNotice" xml:space="preserve"><value>Falta a ponte VST3 para esta plataforma. Para ativar os efeitos, restaure o arquivo ao lado do executável RadioMaker e reinicie o aplicativo.</value></data>
+  <data name="Loc.Vst3Air.ProbeStartFailed" xml:space="preserve"><value>Não foi possível iniciar a verificação do plugin VST3.</value></data>
+  <data name="Loc.Vst3Air.ProbeRejected" xml:space="preserve"><value>O plugin VST3 não pôde carregar ou processar áudio estéreo durante a verificação.</value></data>
+  <data name="Loc.Vst3Air.ProbeCrashed" xml:space="preserve"><value>A verificação do plugin VST3 terminou inesperadamente.</value></data>
+  <data name="Loc.Vst3Air.ProbeTimedOut" xml:space="preserve"><value>A verificação do plugin VST3 excedeu 10 segundos.</value></data>
+  <data name="Loc.Vst3Air.MoveUp" xml:space="preserve"><value>Subir</value></data>
+  <data name="Loc.Vst3Air.MoveDown" xml:space="preserve"><value>Mover para baixo</value></data>
+  <data name="Loc.Vst3Air.Remove" xml:space="preserve"><value>Remover</value></data>
+  <data name="Loc.Vst3Air.BypassChain" xml:space="preserve"><value>Bypass da corrente</value></data>
+  <data name="Loc.Vst3Air.NoParameters" xml:space="preserve"><value>Este efeito não expõe parâmetros editáveis.</value></data>
+  <data name="Loc.Vst3Air.UpdateBridge" xml:space="preserve"><value>Atualizar a ponte VST3 para ajustar os parâmetros.</value></data>
+  <data name="Loc.Vst3Air.OpenEditor" xml:space="preserve"><value>Abrir o editor de plug-ins</value></data>
+  <data name="Loc.Vst3Air.EditorUnavailable" xml:space="preserve"><value>Não foi possível abrir um editor compatível para este efeito.</value></data>
+  <data name="Loc.Views.FileBrowser.EditRmw" xml:space="preserve"><value>Editar no RMWave...</value></data>
+  <data name="Loc.Views.FileBrowser.RmwProject" xml:space="preserve"><value>Projeto RadioMaker (arrastá-lo para uma aba)</value></data>
+  <data name="Loc.Views.FileBrowser.NoCover" xml:space="preserve"><value>Não
+cobertura</value></data>
+  <data name="Loc.Views.FavoriteFolder.PlayBus" xml:space="preserve"><value>Barramento de saída de reprodução direta</value></data>
+  <data name="Loc.Views.FavoriteFolder.Stop" xml:space="preserve"><value>Parar reprodução</value></data>
+  <data name="Loc.Views.FavoriteFolder.EditTags" xml:space="preserve"><value>Editar tags...</value></data>
+  <data name="Loc.Views.FavoriteFolder.EditRmw" xml:space="preserve"><value>Editar no RMWave...</value></data>
+  <data name="Loc.Views.FavoriteFolder.NoCover" xml:space="preserve"><value>Não
+cobertura</value></data>
+  <data name="Loc.Views.AudioTags.NoCover" xml:space="preserve"><value>Não
+cobertura</value></data>
+  <data name="Loc.Views.AudioTags.Title" xml:space="preserve"><value>Título:</value></data>
+  <data name="Loc.Views.AudioTags.TitleHint" xml:space="preserve"><value>Título do áudio</value></data>
+  <data name="Loc.Views.AudioTags.Artists" xml:space="preserve"><value>Artista(s):</value></data>
+  <data name="Loc.Views.AudioTags.MultipleHint" xml:space="preserve"><value>Separar várias entradas com ;</value></data>
+  <data name="Loc.Views.AudioTags.Album" xml:space="preserve"><value>Álbum:</value></data>
+  <data name="Loc.Views.AudioTags.AlbumHint" xml:space="preserve"><value>Nome do álbum</value></data>
+  <data name="Loc.Views.AudioTags.AlbumArtists" xml:space="preserve"><value>Artista( s) do álbum:</value></data>
+  <data name="Loc.Views.AudioTags.Genres" xml:space="preserve"><value>Género(s):</value></data>
+  <data name="Loc.Views.AudioTags.YearTrackDisc" xml:space="preserve"><value>Ano / faixa / disco:</value></data>
+  <data name="Loc.Views.AudioTags.Comment" xml:space="preserve"><value>Comentário:</value></data>
+  <data name="Loc.Views.AudioTags.CommentHint" xml:space="preserve"><value>Comentários de formulário livre (opcional)</value></data>
+  <data name="Loc.Views.AudioTags.CoverHelp" xml:space="preserve"><value>A arte da capa incorporada não pode ser alterada neste editor. Campos vazios limpam as tags correspondentes.</value></data>
+  <data name="Loc.Views.AudioTags.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Loc.Views.AudioTags.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.Views.FavoriteDialog.Folder" xml:space="preserve"><value>Pasta a adicionar</value></data>
+  <data name="Loc.Views.FavoriteDialog.CustomName" xml:space="preserve"><value>Nome personalizado (opcional)</value></data>
+  <data name="Loc.Views.FavoriteDialog.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Loc.Views.FavoriteDialog.Add" xml:space="preserve"><value>Adicionar</value></data>
+  <data name="Loc.Views.AudioBuses.Title" xml:space="preserve"><value>Barramentos de saída</value></data>
+  <data name="Loc.Views.AudioBuses.Description" xml:space="preserve"><value>Cada barramento usa um dispositivo de áudio diferente e tem seu próprio volume mestre.</value></data>
+  <data name="Loc.Views.AudioBuses.Add" xml:space="preserve"><value>+ Adicionar</value></data>
+  <data name="Loc.Views.AudioBuses.Refresh" xml:space="preserve"><value>Atualizar a lista de dispositivos</value></data>
+  <data name="Loc.Views.AudioBuses.Details" xml:space="preserve"><value>Detalhes do barramento</value></data>
+  <data name="Loc.Views.AudioBuses.Name" xml:space="preserve"><value>Nome</value></data>
+  <data name="Loc.Views.AudioBuses.OutputDevice" xml:space="preserve"><value>Dispositivo de saída</value></data>
+  <data name="Loc.Views.AudioBuses.PrimaryNote" xml:space="preserve"><value>O barramento primário usa o dispositivo selecionado quando o aplicativo começa.</value></data>
+  <data name="Loc.Views.AudioBuses.MasterVolume" xml:space="preserve"><value>Volume principal</value></data>
+  <data name="Loc.Views.AudioBuses.Test" xml:space="preserve"><value>□ Saída de ensaio (440 Hz)</value></data>
+  <data name="Loc.Views.AudioBuses.Remove" xml:space="preserve"><value>Remover barramento</value></data>
+  <data name="Loc.Views.AudioBuses.Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Loc.Views.LogExport.Description" xml:space="preserve"><value>Escolha o formato e o conteúdo a exportar.</value></data>
+  <data name="Loc.Views.LogExport.FileName" xml:space="preserve"><value>Nome do arquivo</value></data>
+  <data name="Loc.Views.LogExport.FileNameHint" xml:space="preserve"><value>nome do arquivo- sem- extensão</value></data>
+  <data name="Loc.Views.LogExport.Format" xml:space="preserve"><value>Formato de saída</value></data>
+  <data name="Loc.Views.LogExport.Content" xml:space="preserve"><value>Conteúdo a exportar</value></data>
+  <data name="Loc.Views.LogExport.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Loc.Views.LogExport.Export" xml:space="preserve"><value>Exportar...</value></data>
+  <data name="Loc.Views.About.Title" xml:space="preserve"><value>Sobre</value></data>
+  <data name="Loc.Views.About.BuildInfo" xml:space="preserve"><value>Informações de compilação</value></data>
+  <data name="Loc.Views.About.Version" xml:space="preserve"><value>Versão:</value></data>
+  <data name="Loc.Views.About.Build" xml:space="preserve"><value>Compilação:</value></data>
+  <data name="Loc.Views.About.Platform" xml:space="preserve"><value>Plataforma:</value></data>
+  <data name="Loc.Views.About.Links" xml:space="preserve"><value>Links úteis</value></data>
+  <data name="Loc.Views.About.Libraries" xml:space="preserve"><value>Bibliotecas</value></data>
+  <data name="Loc.Views.About.LibraryNotice" xml:space="preserve"><value>RadioMaker é construído com as seguintes bibliotecas open-source e comerciais. Cada um tem sua própria licença, e seus termos são seguidos.</value></data>
+  <data name="Loc.Views.About.BassNoticeTitle" xml:space="preserve"><value>Comunicação BASS</value></data>
+  <data name="Loc.Views.About.BassNotice" xml:space="preserve"><value>A biblioteca BASS nativa da Un4seen é gratuita para uso pessoal e educacional. O uso comercial (incluindo vender o software ou usá-lo em uma estação de rádio com fins lucrativos) requer uma licença comercial da Un4seen Developments. Veja https://www.un4seen.com para mais informações.</value></data>
+  <data name="Loc.Views.About.CopyTooltip" xml:space="preserve"><value>Copiar as informações do aplicativo para a área de transferência</value></data>
+  <data name="Loc.Views.About.CopyInfo" xml:space="preserve"><value>Copiar informações</value></data>
+  <data name="Loc.Views.About.Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Loc.Controls.Spectrum.Status.NoChannel" xml:space="preserve"><value>Nenhum canal ativo.</value></data>
+  <data name="Loc.Controls.Spectrum.Status.Monitoring" xml:space="preserve"><value>Monitorização: {0}</value></data>
+  <data name="Loc.Controls.Spectrum.Status.Source" xml:space="preserve"><value>[{0}] {1}</value></data>
+  <data name="Loc.Controls.Spectrum.Status.Active" xml:space="preserve"><value>Análise ativa.</value></data>
+  <data name="Loc.Controls.Spectrum.Status.Paused" xml:space="preserve"><value>A análise parou.</value></data>
+  <data name="Loc.Controls.Silence.None" xml:space="preserve"><value>Nenhum</value></data>
+  <data name="Loc.Controls.Silence.Status.Analyzing" xml:space="preserve"><value>Analisando o silêncio...</value></data>
+  <data name="Loc.Controls.Silence.Status.Completed" xml:space="preserve"><value>Análise completa. Silêncio principal: {0}, seguindo: {1}.</value></data>
+  <data name="Loc.Controls.Silence.Status.Failed" xml:space="preserve"><value>Não foi possível analisar o arquivo.</value></data>
+  <data name="Loc.Controls.Silence.Status.Error" xml:space="preserve"><value>Erro: {0}</value></data>
+  <data name="Loc.Controls.Silence.Status.TrimError" xml:space="preserve"><value>Não foi possível aplicar o ajuste automático: {0}</value></data>
+  <data name="Loc.Controls.Silence.Trim.Disabled" xml:space="preserve"><value>Aparar automaticamente desativado.</value></data>
+  <data name="Loc.Controls.Silence.Trim.Waiting" xml:space="preserve"><value>Auto- aparar ativado - à espera de análise.</value></data>
+  <data name="Loc.Controls.Silence.Trim.NoTrim" xml:space="preserve"><value>Auto- aparar ativado - não há aparas significativas.</value></data>
+  <data name="Loc.Controls.Silence.Trim.Applied" xml:space="preserve"><value>Aparar automaticamente ativado: - {0} no início, - {1} no fim.</value></data>
+  <data name="Loc.Controls.Equalizer.Status.NoChannel" xml:space="preserve"><value>Nenhum canal carregado. Carregue um arquivo para ouvir o EQ.</value></data>
+  <data name="Loc.Controls.Equalizer.Status.ActiveOnChannel" xml:space="preserve"><value>EQ ativo no canal atual.</value></data>
+  <data name="Loc.Controls.Equalizer.Status.DisabledOnChannel" xml:space="preserve"><value>EQ desativado (permite- lhe ouvir as alterações).</value></data>
+  <data name="Loc.Controls.Equalizer.Status.ApplyError" xml:space="preserve"><value>Não foi possível aplicar o EQ: {0}</value></data>
+  <data name="Loc.Controls.Equalizer.Status.PresetApplied" xml:space="preserve"><value>Pré- definido aplicado: {0}</value></data>
+  <data name="Loc.Controls.Equalizer.Status.Active" xml:space="preserve"><value>EQ ativo.</value></data>
+  <data name="Loc.Controls.Equalizer.Status.Disabled" xml:space="preserve"><value>EQ desativado.</value></data>
+  <data name="Loc.Controls.Equalizer.Status.Error" xml:space="preserve"><value>Erro: {0}</value></data>
+  <data name="Loc.Controls.Equalizer.Status.Reset" xml:space="preserve"><value>Todas as bandas reset para 0 dB.</value></data>
+  <data name="Loc.Controls.Equalizer.Status.PresetNameRequired" xml:space="preserve"><value>Indique um nome predefinido.</value></data>
+  <data name="Loc.Controls.Equalizer.Status.FactoryPreset" xml:space="preserve"><value>'{0}' é uma preset de fábrica. Escolha outro nome.</value></data>
+  <data name="Loc.Controls.Equalizer.Status.PresetSaved" xml:space="preserve"><value>Preset pré- definida '{0}' salva.</value></data>
+  <data name="Loc.Controls.Equalizer.Status.CustomPresetOnly" xml:space="preserve"><value>Somente presets personalizadas podem ser excluídas.</value></data>
+  <data name="Loc.Controls.Equalizer.Status.PresetDeleted" xml:space="preserve"><value>Preset '{0}' apagada.</value></data>
+  <data name="Loc.AutoDJ.AnyGenre" xml:space="preserve"><value>Qualquer género</value></data>
+  <data name="Loc.AutoDJ.Status.Initial" xml:space="preserve"><value>Escolha a pasta de música e defina a ordem de categoria.</value></data>
+  <data name="Loc.AutoDJ.Status.Preparing" xml:space="preserve"><value>A preparar a biblioteca...</value></data>
+  <data name="Loc.AutoDJ.Status.PreviewReady" xml:space="preserve"><value>Antevisão pronta; duração {0}. Biblioteca: {1} faixa( s), {2} ilegível.</value></data>
+  <data name="Loc.AutoDJ.Status.SkippedSlots" xml:space="preserve"><value>Fendas sem uma faixa disponível: {0}.</value></data>
+  <data name="Loc.AutoDJ.Status.Cancelled" xml:space="preserve"><value>A análise foi cancelada.</value></data>
+  <data name="Loc.AutoDJ.Status.GenerateError" xml:space="preserve"><value>Não foi possível gerar o relógio: {0}</value></data>
+  <data name="Loc.AutoDJ.Status.TakingAir" xml:space="preserve"><value>Preparando AutoDJ e esperando por um ponto seguro para ir no ar...</value></data>
+  <data name="Loc.AutoDJ.Status.TakeAirEnabled" xml:space="preserve"><value>O AutoDJ está ativo. Irá para o ar quando a faixa atual terminar.</value></data>
+  <data name="Loc.AutoDJ.Status.TakeAirError" xml:space="preserve"><value>Não foi possível ativar o AutoDJ: {0}</value></data>
+  <data name="Loc.AutoDJ.Status.OpenError" xml:space="preserve"><value>Não foi possível abrir o arquivo do relógio.</value></data>
+  <data name="Loc.AutoDJ.Status.ClockLoaded" xml:space="preserve"><value>Relógio carregado: {0}.</value></data>
+  <data name="Loc.AutoDJ.Status.ClockSaved" xml:space="preserve"><value>Relógio salvo: {0}.</value></data>
+  <data name="Loc.AutoDJ.Status.ClockSaveError" xml:space="preserve"><value>Não foi possível salvar o relógio: {0}</value></data>
+  <data name="Loc.AutoDJ.Status.PlaylistSaved" xml:space="preserve"><value>A playlist do AutoDJ foi salva: {0}.</value></data>
+  <data name="Loc.AutoDJ.Status.PlaylistSaveError" xml:space="preserve"><value>Não foi possível salvar a playlist: {0}</value></data>
+  <data name="Loc.AutoDJ.Progress.Searching" xml:space="preserve"><value>A procurar por arquivos de áudio...</value></data>
+  <data name="Loc.AutoDJ.Progress.ReadingLibrary" xml:space="preserve"><value>Lendo biblioteca </value></data>
+  <data name="Loc.AutoDJ.Progress.Categorizing" xml:space="preserve"><value>Biblioteca analisada. Organizando categorias de relógio...</value></data>
+  <data name="Loc.AutoDJ.Progress.OrganizingCategories" xml:space="preserve"><value>Categorias de organização </value></data>
+  <data name="Loc.AutoDJ.Progress.Sequence" xml:space="preserve"><value>Gerando a sequência AutoDJ...</value></data>
+  <data name="Loc.AutoDJ.Progress.WithCount" xml:space="preserve"><value>{0} ({1:N0}/ {2:N0})</value></data>
+  <data name="Loc.AutoDJ.Progress.LibraryAnalyzed" xml:space="preserve"><value>Lista gerada: {0:N0} arquivos analisados.</value></data>
+  <data name="Loc.AutoDJ.Relation.OnTarget" xml:space="preserve"><value>corresponde ao alvo</value></data>
+  <data name="Loc.AutoDJ.Relation.Exceeds" xml:space="preserve"><value>superior a {0}</value></data>
+  <data name="Loc.AutoDJ.Relation.ShortBy" xml:space="preserve"><value>abreviado por {0}</value></data>
+  <data name="Loc.AutoDJ.Error.NoLibraryFolder" xml:space="preserve"><value>Nenhuma pasta da biblioteca foi especificada.</value></data>
+  <data name="Loc.AutoDJ.Error.MissingFolder" xml:space="preserve"><value>A pasta selecionada não existe.</value></data>
+  <data name="Loc.AutoDJ.Error.NoCompatibleFiles" xml:space="preserve"><value>Nenhum arquivo de áudio compatível foi encontrado.</value></data>
+  <data name="Loc.AutoDJ.Error.NoReadableAudio" xml:space="preserve"><value>Não foi possível ler a duração de nenhum arquivo de áudio.</value></data>
+  <data name="Loc.AutoDJ.Error.NoClock" xml:space="preserve"><value>Nenhum relógio está configurado.</value></data>
+  <data name="Loc.AutoDJ.Error.EmptyClock" xml:space="preserve"><value>Adicione pelo menos um espaço ao relógio.</value></data>
+  <data name="Loc.AutoDJ.Error.Generate" xml:space="preserve"><value>Não foi possível gerar o relógio.</value></data>
+  <data name="Loc.AutoDJ.Error.InvalidDuration" xml:space="preserve"><value>A duração do alvo deve ser entre 5 minutos e 24 horas.</value></data>
+  <data name="Loc.AutoDJ.Error.ReadLibrary" xml:space="preserve"><value>Não foi possível ler a biblioteca.</value></data>
+  <data name="Loc.AutoDJ.PreviewAvailable" xml:space="preserve"><value>A antevisão está pronta.</value></data>
+  <data name="Loc.AutoDJ.PreviewSummary" xml:space="preserve"><value>{0} faixas · {1} / {2}</value></data>
+  <data name="Loc.AutoDJ.Dialog.SelectMusicFolder" xml:space="preserve"><value>Selecionar pasta de música</value></data>
+  <data name="Loc.AutoDJ.Dialog.OpenClock" xml:space="preserve"><value>Abrir o relógio AutoDJ</value></data>
+  <data name="Loc.AutoDJ.Dialog.ClockFileType" xml:space="preserve"><value>Relógio do AutoDJ</value></data>
+  <data name="Loc.AutoDJ.Dialog.SaveClock" xml:space="preserve"><value>Gravar o relógio AutoDJ</value></data>
+  <data name="Loc.AutoDJ.Dialog.ClockFileName" xml:space="preserve"><value>Relógio AutoDJ</value></data>
+  <data name="Loc.AutoDJ.Dialog.SaveGeneratedPlaylist" xml:space="preserve"><value>Salvar a playlist gerada</value></data>
+  <data name="Loc.AutoDJ.Dialog.PlaylistFileType" xml:space="preserve"><value>Playlist do RadioMaker</value></data>
+  <data name="Loc.PlaylistGenerator.Filters.None" xml:space="preserve"><value>Sem filtros ativos</value></data>
+  <data name="Loc.PlaylistGenerator.Filters.Active" xml:space="preserve"><value>{0} filtro( s) ativo( s)</value></data>
+  <data name="Loc.PlaylistGenerator.Variety.None" xml:space="preserve"><value>Sem regras de variedade</value></data>
+  <data name="Loc.PlaylistGenerator.Variety.Active" xml:space="preserve"><value>{0} regra( s) ativa( s)</value></data>
+  <data name="Loc.PlaylistGenerator.Status.Initial" xml:space="preserve"><value>Configure as opções e selecione Gerar.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.PresetLoadError" xml:space="preserve"><value>Não foi possível carregar o '{0}' predefinido.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.PresetApplied" xml:space="preserve"><value>Aplicada a preset '{0}'.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.EmptySavePath" xml:space="preserve"><value>O caminho de salvamento está vazio.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.PresetSaved" xml:space="preserve"><value>Preset gravada em '{0}'.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.PresetSaveError" xml:space="preserve"><value>Não foi possível salvar a preset: {0}</value></data>
+  <data name="Loc.PlaylistGenerator.Status.NoPresetToSave" xml:space="preserve"><value>Nenhuma preset está carregada. Use 'Salvar como...'.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.NewPreset" xml:space="preserve"><value>Nova preset. Configure as opções.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.RemovedFromHistory" xml:space="preserve"><value>Removido do histórico: {0}</value></data>
+  <data name="Loc.PlaylistGenerator.Status.Starting" xml:space="preserve"><value>A começar...</value></data>
+  <data name="Loc.PlaylistGenerator.Status.Cancelled" xml:space="preserve"><value>Geração cancelada.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.Error" xml:space="preserve"><value>Erro: {0}</value></data>
+  <data name="Loc.PlaylistGenerator.Status.NoTracks" xml:space="preserve"><value>Nenhuma faixa pôde ser selecionada com estas configurações.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.Ready" xml:space="preserve"><value>Pronto: {0}</value></data>
+  <data name="Loc.PlaylistGenerator.Status.PreviewReady" xml:space="preserve"><value>A antevisão está pronta.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.SettingsChanged" xml:space="preserve"><value>Você alterou as configurações. Selecione Regenerar.</value></data>
+  <data name="Loc.PlaylistGenerator.Status.UntitledPreset" xml:space="preserve"><value>Sem título</value></data>
+  <data name="Loc.PlaylistGenerator.PreviewSummary" xml:space="preserve"><value>{0} faixa( s) · {1}</value></data>
+  <data name="Loc.PlaylistGenerator.Result.Selected" xml:space="preserve"><value>{0} faixa( s) selecionada( s) de {1} candidato( s) válido( s)</value></data>
+  <data name="Loc.PlaylistGenerator.Result.Unreadable" xml:space="preserve"><value>{0} ilegível</value></data>
+  <data name="Loc.PlaylistGenerator.Result.FilteredTags" xml:space="preserve"><value>{0} excluídos por tags</value></data>
+  <data name="Loc.PlaylistGenerator.Result.FilteredDuration" xml:space="preserve"><value>{0} excluídos por duração</value></data>
+  <data name="Loc.PlaylistGenerator.Result.RelaxedArtist" xml:space="preserve"><value>{0} regra( s) de variedade relaxada( s)</value></data>
+  <data name="Loc.PlaylistGenerator.Progress.Searching" xml:space="preserve"><value>A procurar por arquivos de áudio...</value></data>
+  <data name="Loc.PlaylistGenerator.Progress.Enumerating" xml:space="preserve"><value>A enumerar os arquivos...</value></data>
+  <data name="Loc.PlaylistGenerator.Progress.ReadingDurations" xml:space="preserve"><value>Lendo durações... </value></data>
+  <data name="Loc.PlaylistGenerator.Progress.ReadingDurationsTags" xml:space="preserve"><value>Lendo durações e tags... </value></data>
+  <data name="Loc.PlaylistGenerator.Progress.ReadingLibrary" xml:space="preserve"><value>Lendo biblioteca </value></data>
+  <data name="Loc.PlaylistGenerator.Progress.Building" xml:space="preserve"><value>A criar a playlist...</value></data>
+  <data name="Loc.PlaylistGenerator.Error.NoMatchingTracks" xml:space="preserve"><value>Nenhuma faixa corresponde aos filtros ativos. Excluído pelos filtros: {0}.</value></data>
+  <data name="Loc.PlaylistGenerator.Error.EmptyConfiguration" xml:space="preserve"><value>A configuração está vazia.</value></data>
+  <data name="Loc.PlaylistGenerator.Error.NoSourceFolder" xml:space="preserve"><value>Não foi indicada nenhuma pasta de origem.</value></data>
+  <data name="Loc.PlaylistGenerator.Error.MissingFolder" xml:space="preserve"><value>A pasta selecionada não existe.</value></data>
+  <data name="Loc.PlaylistGenerator.Error.NoAudioFiles" xml:space="preserve"><value>Nenhum arquivo de áudio foi encontrado na pasta.</value></data>
+  <data name="Loc.PlaylistGenerator.Error.NoReadableFiles" xml:space="preserve"><value>Nenhum arquivo foi lido com sucesso.</value></data>
+  <data name="Loc.PlaylistGenerator.Error.Generate" xml:space="preserve"><value>Não foi possível gerar a playlist.</value></data>
+  <data name="Loc.PlaylistGenerator.Dialog.SelectSourceFolder" xml:space="preserve"><value>Selecione a pasta de origem</value></data>
+  <data name="Loc.PlaylistGenerator.Dialog.PresetFileType" xml:space="preserve"><value>Preset do gerador</value></data>
+  <data name="Loc.PlaylistGenerator.Dialog.OpenPreset" xml:space="preserve"><value>Abrir a preset (.rpg)</value></data>
+  <data name="Loc.PlaylistGenerator.Dialog.DefaultPresetName" xml:space="preserve"><value>Preset do Gerador</value></data>
+  <data name="Loc.PlaylistGenerator.Dialog.SavePreset" xml:space="preserve"><value>Gravar a preset (.rpg)</value></data>
+  <data name="Loc.AudioBuses.NewBus" xml:space="preserve"><value>Novo barramento</value></data>
+  <data name="Loc.AudioBuses.Status.Removed" xml:space="preserve"><value>O barramento '{0}' foi removido.</value></data>
+  <data name="Loc.AudioBuses.Status.CannotRemove" xml:space="preserve"><value>Este barramento não pode ser removido.</value></data>
+  <data name="Loc.AudioBuses.Status.Added" xml:space="preserve"><value>Bus adicionado. Atribuir-lhe um nome e um dispositivo.</value></data>
+  <data name="Loc.AudioBuses.Status.CreateError" xml:space="preserve"><value>Não foi possível criar o barramento: {0}</value></data>
+  <data name="Loc.AudioBuses.Status.DevicesUpdated" xml:space="preserve"><value>A lista de dispositivos foi atualizada.</value></data>
+  <data name="Loc.AudioBuses.Status.TestToneSent" xml:space="preserve"><value>Tone de teste enviado (440 Hz, 1 s).</value></data>
+  <data name="Loc.AudioBuses.Status.Error" xml:space="preserve"><value>Erro: {0}</value></data>
+  <data name="Loc.AudioBuses.Status.DeviceChanged" xml:space="preserve"><value>O dispositivo foi alterado para: {0}</value></data>
+  <data name="Loc.AudioBuses.Status.ChangeDeviceError" xml:space="preserve"><value>Não foi possível alterar o dispositivo: {0}</value></data>
+  <data name="Loc.Carts.Status.OutputBus" xml:space="preserve"><value>Barramento de saída: {0}</value></data>
+  <data name="Loc.Carts.Status.NoEngine" xml:space="preserve"><value>Sem motor de reprodução.</value></data>
+  <data name="Loc.Carts.Status.PlayError" xml:space="preserve"><value>Erro de reprodução: {0}</value></data>
+  <data name="Loc.Carts.Status.AllStopped" xml:space="preserve"><value>Todos os botões pararam.</value></data>
+  <data name="Loc.Carts.Status.StopError" xml:space="preserve"><value>Erro de parada: {0}</value></data>
+  <data name="Loc.Carts.Status.ButtonCleared" xml:space="preserve"><value>Botão limpo.</value></data>
+  <data name="Loc.Carts.Status.Assigned" xml:space="preserve"><value>Atribuído: {0}</value></data>
+  <data name="Loc.Carts.Status.LoadFailed" xml:space="preserve"><value>Não foi possível carregar '{0}'.</value></data>
+  <data name="Loc.Carts.Status.NoSavePath" xml:space="preserve"><value>Nenhum caminho de gravação está disponível.</value></data>
+  <data name="Loc.Carts.Status.Saved" xml:space="preserve"><value>Salvo em '{0}'.</value></data>
+  <data name="Loc.Carts.Status.SaveError" xml:space="preserve"><value>Erro de gravação: {0}</value></data>
+  <data name="Loc.Carts.Status.NewBoard" xml:space="preserve"><value>Nova placa de cartucho criada.</value></data>
+  <data name="Loc.Carts.Status.CrossfadeEnabled" xml:space="preserve"><value>O Crossfade está ativo ({0} ms).</value></data>
+  <data name="Loc.Carts.Status.CrossfadeDisabled" xml:space="preserve"><value>Crossfade desativado (sobreposição de cartuchos).</value></data>
+  <data name="Loc.Carts.Status.SelectButton" xml:space="preserve"><value>Selecione um botão primeiro.</value></data>
+  <data name="Loc.PlaylistEditor.NewPlaylist" xml:space="preserve"><value>Nova Playlist</value></data>
+  <data name="Loc.PlaylistEditor.Status.Initial" xml:space="preserve"><value>Playlist pronta. Adicione faixas ou abra um arquivo.</value></data>
+  <data name="Loc.PlaylistEditor.Status.PlayError" xml:space="preserve"><value>Erro de reprodução: {0}</value></data>
+  <data name="Loc.PlaylistEditor.Status.TrackAdded" xml:space="preserve"><value>Faixa adicionada. Configure o arquivo.</value></data>
+  <data name="Loc.PlaylistEditor.Status.TrackRemoved" xml:space="preserve"><value>Faixa removida.</value></data>
+  <data name="Loc.PlaylistEditor.Status.MixRemoved" xml:space="preserve"><value>Misture removido.</value></data>
+  <data name="Loc.PlaylistEditor.Status.Generated" xml:space="preserve"><value>Playlist gerada automaticamente: {0} faixa( s).</value></data>
+  <data name="Loc.PlaylistEditor.Status.AutoDjReady" xml:space="preserve"><value>O AutoDJ está pronto para entrar no ar.</value></data>
+  <data name="Loc.PlaylistEditor.Status.AutoDjSaved" xml:space="preserve"><value>Visualização do AutoDJ salva temporariamente ({0} faixas).</value></data>
+  <data name="Loc.PlaylistEditor.Status.AutoDjSaveError" xml:space="preserve"><value>A antevisão do AutoDJ está pronta ({0} faixas), mas não foi possível salvá- la temporariamente: {1}</value></data>
+  <data name="Loc.PlaylistEditor.Status.LoadFailed" xml:space="preserve"><value>Não foi possível carregar '{0}'.</value></data>
+  <data name="Loc.PlaylistEditor.Status.Loaded" xml:space="preserve"><value>Carregado '{0}' com {1} faixa( s).</value></data>
+  <data name="Loc.PlaylistEditor.Status.BusMissing" xml:space="preserve"><value>O barramento salvo já não existe. O barramento no ar será usado.</value></data>
+  <data name="Loc.PlaylistEditor.Status.OutputBus" xml:space="preserve"><value>Barramento de saída: {0}</value></data>
+  <data name="Loc.PlaylistEditor.Status.NoSavePath" xml:space="preserve"><value>Nenhum caminho de gravação está disponível. Use 'Salvar como...'.</value></data>
+  <data name="Loc.PlaylistEditor.Status.Saved" xml:space="preserve"><value>Salvo em '{0}'.</value></data>
+  <data name="Loc.PlaylistEditor.Status.SaveError" xml:space="preserve"><value>Erro de gravação: {0}</value></data>
+  <data name="Loc.PlaylistEditor.Status.NewPlaylist" xml:space="preserve"><value>Nova playlist criada.</value></data>
+  <data name="Loc.PlaylistEditor.Status.ImportFailed" xml:space="preserve"><value>Não foi possível importar '{0}' ou está vazio.</value></data>
+  <data name="Loc.PlaylistEditor.Status.Imported" xml:space="preserve"><value>Importado {0} faixa( s) de '{1}'.</value></data>
+  <data name="Loc.PlaylistEditor.Status.Exported" xml:space="preserve"><value>Exportado para '{0}'.</value></data>
+  <data name="Loc.PlaylistEditor.Status.ExportM3uError" xml:space="preserve"><value>Erro de exportação M3U: {0}</value></data>
+  <data name="Loc.PlaylistEditor.Status.ExportPlsError" xml:space="preserve"><value>Erro de exportação do PLS: {0}</value></data>
+  <data name="Loc.TandaEditor.NewTanda" xml:space="preserve"><value>Nova Sequência</value></data>
+  <data name="Loc.TandaEditor.Status.Initial" xml:space="preserve"><value>Sequência pronta. Adicione faixas ou abra um arquivo .tnd.</value></data>
+  <data name="Loc.TandaEditor.Status.TrackAdded" xml:space="preserve"><value>Faixa adicionada. Configure o arquivo.</value></data>
+  <data name="Loc.TandaEditor.Status.TrackRemoved" xml:space="preserve"><value>Faixa removida.</value></data>
+  <data name="Loc.TandaEditor.Status.LoadFailed" xml:space="preserve"><value>Não foi possível carregar '{0}'.</value></data>
+  <data name="Loc.TandaEditor.Status.Loaded" xml:space="preserve"><value>Carregado '{0}' com {1} faixa( s).</value></data>
+  <data name="Loc.TandaEditor.Status.NoSavePath" xml:space="preserve"><value>Nenhum caminho de gravação está disponível. Use 'Salvar como...'.</value></data>
+  <data name="Loc.TandaEditor.Status.Saved" xml:space="preserve"><value>Salvo em '{0}'.</value></data>
+  <data name="Loc.TandaEditor.Status.SaveError" xml:space="preserve"><value>Erro de gravação: {0}</value></data>
+  <data name="Loc.TandaEditor.Status.NewTanda" xml:space="preserve"><value>Nova sequência criada.</value></data>
+  <data name="Loc.TandaEditor.Summary" xml:space="preserve"><value>{0} faixa( s) — {1} ativada, {2:F1} s de atrasos</value></data>
+  <data name="Loc.Chainers.DefaultName" xml:space="preserve"><value>Encadeadores</value></data>
+  <data name="Loc.Chainers.Status.Initial" xml:space="preserve"><value>Adicionar áudio para criar uma lista de encadeadores.</value></data>
+  <data name="Loc.Chainers.Status.NewSet" xml:space="preserve"><value>Nova lista de encadeadores.</value></data>
+  <data name="Loc.Chainers.Status.OpenError" xml:space="preserve"><value>Não foi possível abrir o arquivo .rme.</value></data>
+  <data name="Loc.Chainers.Status.Opened" xml:space="preserve"><value>Aberto: {0}</value></data>
+  <data name="Loc.Chainers.Status.Saved" xml:space="preserve"><value>Salvo: {0}</value></data>
+  <data name="Loc.Chainers.Status.SaveError" xml:space="preserve"><value>Erro de gravação: {0}</value></data>
+  <data name="Loc.Chainers.Order.Sequential" xml:space="preserve"><value>Ordem da lista</value></data>
+  <data name="Loc.Chainers.Order.Random" xml:space="preserve"><value>Aleatório</value></data>
+  <data name="Loc.Chainers.CounterReset.Continuous" xml:space="preserve"><value>Contínuo</value></data>
+  <data name="Loc.Chainers.CounterReset.OnSourceChange" xml:space="preserve"><value>Na alteração da fonte</value></data>
+  <data name="Loc.PlaylistEditor.Status.TagsSaved" xml:space="preserve"><value>Marcas salvas: {0}</value></data>
+  <data name="Loc.PlaylistEditor.Status.TagsError" xml:space="preserve"><value>Não foi possível editar tags: {0}</value></data>
+  <data name="Loc.PlaylistEditor.Status.RmWaveError" xml:space="preserve"><value>Não foi possível abrir em RMWave.</value></data>
+  <data name="Loc.PlaylistEditor.Status.OpeningRmWave" xml:space="preserve"><value>Abrindo {0} em RMWave...</value></data>
+  <data name="Loc.PlaylistEditor.Status.TrackUpdated" xml:space="preserve"><value>Faixa atualizada: {0}</value></data>
+  <data name="Loc.PlaylistEditor.Status.NoTracksToExport" xml:space="preserve"><value>Não há faixas para exportar.</value></data>
+  <data name="Loc.PlaylistEditor.Status.FileNotFound" xml:space="preserve"><value>Arquivo não encontrado: {0}</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.FileType" xml:space="preserve"><value>Playlist .rmf</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.Open" xml:space="preserve"><value>Abrir a playlist (.rmf)</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.Save" xml:space="preserve"><value>Salvar a playlist (.rmf)</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.M3uType" xml:space="preserve"><value>Playlist M3U / M3U8</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.ImportM3u" xml:space="preserve"><value>Importar a playlist do M3U / M3U8</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.PlsType" xml:space="preserve"><value>Playlist PLS</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.ImportPls" xml:space="preserve"><value>Importar playlist de PLS</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.ExportM3u" xml:space="preserve"><value>Exportar a playlist para M3U / M3U8</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.M3u8Type" xml:space="preserve"><value>Playlist M3U8</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.M3uTypeShort" xml:space="preserve"><value>Playlist M3U</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.ExportPls" xml:space="preserve"><value>Exportar a playlist para PLS</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.PickMainAudio" xml:space="preserve"><value>Selecione o arquivo de áudio principal</value></data>
+  <data name="Loc.PlaylistEditor.Dialog.PickMixAudio" xml:space="preserve"><value>Selecionar o arquivo de áudio mix</value></data>
+  <data name="Loc.TandaEditor.Status.RmWaveError" xml:space="preserve"><value>Não foi possível abrir em RMWave.</value></data>
+  <data name="Loc.TandaEditor.Status.OpeningRmWave" xml:space="preserve"><value>Abrindo {0} em RMWave...</value></data>
+  <data name="Loc.TandaEditor.Dialog.FileType" xml:space="preserve"><value>Sequência</value></data>
+  <data name="Loc.TandaEditor.Dialog.Open" xml:space="preserve"><value>Abrir sequência (.tnd)</value></data>
+  <data name="Loc.TandaEditor.Dialog.Save" xml:space="preserve"><value>Gravar a sequência (.tnd)</value></data>
+  <data name="Loc.TandaEditor.Dialog.SelectAudio" xml:space="preserve"><value>Selecionar arquivo de áudio</value></data>
+  <data name="Loc.Chainers.Status.AudioUpdated" xml:space="preserve"><value>Áudio atualizado: {0}</value></data>
+  <data name="Loc.Chainers.Dialog.UseFileName" xml:space="preserve"><value>(usa o nome do arquivo)</value></data>
+  <data name="Loc.Chainers.Dialog.Browse" xml:space="preserve"><value>Procurar...</value></data>
+  <data name="Loc.Chainers.Dialog.SelectAudio" xml:space="preserve"><value>Selecionar o áudio do encadeador</value></data>
+  <data name="Loc.Chainers.Dialog.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.Chainers.Dialog.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Loc.Chainers.Dialog.AudioFile" xml:space="preserve"><value>Arquivo de áudio</value></data>
+  <data name="Loc.Chainers.Dialog.OptionalTitle" xml:space="preserve"><value>Título (opcional)</value></data>
+  <data name="Loc.Chainers.Dialog.EditAudio" xml:space="preserve"><value>Editar o áudio do encadeador</value></data>
+  <data name="Loc.Chainers.Dialog.Open" xml:space="preserve"><value>Abrir encadeadores (.rme)</value></data>
+  <data name="Loc.Chainers.Dialog.FileType" xml:space="preserve"><value>Encadeadores .rme</value></data>
+  <data name="Loc.Chainers.Dialog.SaveAs" xml:space="preserve"><value>Salvar os Encadeadores (.rme)</value></data>
+  <data name="Loc.PlaylistEditor.Summary" xml:space="preserve"><value>{0} faixa( s) — {1} ativada, {2} com mistura · Modo: {3}</value></data>
+  <data name="Loc.PlaylistEditor.Mode.Once" xml:space="preserve"><value>Uma vez</value></data>
+  <data name="Loc.PlaylistEditor.Mode.Loop" xml:space="preserve"><value>Repetir</value></data>
+  <data name="Loc.PlaylistEditor.Mode.Shuffle" xml:space="preserve"><value>Embaralhar</value></data>
+  <data name="Loc.PlaylistEditor.Duration.Unanalyzed" xml:space="preserve"><value>{0} (+{1} não analisado)</value></data>
+  <data name="Loc.PlaylistEditor.PlayerState.WaitingOnAir" xml:space="preserve"><value>À espera de ir para o ar</value></data>
+  <data name="Loc.PlaylistEditor.PlayerState.Stopped" xml:space="preserve"><value>Parado</value></data>
+  <data name="Loc.PlaylistEditor.PlayerState.Playing" xml:space="preserve"><value>Reproduzindo</value></data>
+  <data name="Loc.PlaylistEditor.PlayerState.Paused" xml:space="preserve"><value>Pausado</value></data>
+  <data name="Loc.PlaylistEditor.PlayerState.PausedByScheduler" xml:space="preserve"><value>Pausa (agendada)</value></data>
+  <data name="Loc.PlaylistEditor.PlayerState.Delaying" xml:space="preserve"><value>À espera</value></data>
+  <data name="Loc.PlaylistEditor.PlayerState.Error" xml:space="preserve"><value>Erro</value></data>
+  <data name="Loc.Chainers.Status.FileNotFound" xml:space="preserve"><value>Arquivo não encontrado: {0}</value></data>
+  <data name="Loc.Chainers.Status.TagsSaved" xml:space="preserve"><value>Marcas salvas: {0}</value></data>
+  <data name="Loc.Chainers.Status.TagsError" xml:space="preserve"><value>Não foi possível editar tags: {0}</value></data>
+  <data name="Loc.Scheduler.Registered" xml:space="preserve"><value>{0} lista( s) registada( s)</value></data>
+  <data name="Loc.Scheduler.Enabled" xml:space="preserve"><value>{0} ativado</value></data>
+  <data name="Loc.Scheduler.State.Active" xml:space="preserve"><value>ATIVO</value></data>
+  <data name="Loc.Scheduler.State.Stopped" xml:space="preserve"><value>Parado</value></data>
+  <data name="Loc.Scheduler.Playlist" xml:space="preserve"><value>Playlist</value></data>
+  <data name="Loc.Scheduler.TrackProgress" xml:space="preserve"><value>Faixa {0} de {1}</value></data>
+  <data name="Loc.Scheduler.PlaylistStatus.Stopped" xml:space="preserve"><value>Parado</value></data>
+  <data name="Loc.Scheduler.PlaylistStatus.Playing" xml:space="preserve"><value>Reproduzindo</value></data>
+  <data name="Loc.Scheduler.PlaylistStatus.Paused" xml:space="preserve"><value>Pausado</value></data>
+  <data name="Loc.Scheduler.PlaylistStatus.PausedByScheduler" xml:space="preserve"><value>Pausa (agendada)</value></data>
+  <data name="Loc.Scheduler.PlaylistStatus.Waiting" xml:space="preserve"><value>À espera</value></data>
+  <data name="Loc.Scheduler.PlaylistStatus.Error" xml:space="preserve"><value>Erro</value></data>
+  <data name="Loc.Scheduler.Status.Stopped" xml:space="preserve"><value>O agendador parou.</value></data>
+  <data name="Loc.Scheduler.Status.Running" xml:space="preserve"><value>Agendador ativo. {0} list(s), {1} ativado.</value></data>
+  <data name="Loc.Scheduler.Status.StartError" xml:space="preserve"><value>Não foi possível iniciar: {0}</value></data>
+  <data name="Loc.Scheduler.Status.StopError" xml:space="preserve"><value>Não foi possível parar: {0}</value></data>
+  <data name="Loc.Scheduler.Status.Reset" xml:space="preserve"><value>Reiniciar o estado do gatilho.</value></data>
+  <data name="Loc.Scheduler.Status.Error" xml:space="preserve"><value>Erro: {0}</value></data>
+  <data name="Loc.Scheduler.Status.StopPlaybackError" xml:space="preserve"><value>Não foi possível parar a reprodução: {0}</value></data>
+  <data name="Loc.Scheduler.Queue.Playlist" xml:space="preserve"><value>PLAYLIST</value></data>
+  <data name="Loc.Scheduler.Queue.High" xml:space="preserve"><value>ALTO</value></data>
+  <data name="Loc.Scheduler.Queue.Low" xml:space="preserve"><value>Baixo</value></data>
+  <data name="Loc.Scheduler.Queue.WillResume" xml:space="preserve"><value>será retomado</value></data>
+  <data name="Loc.Scheduler.Queue.Track" xml:space="preserve"><value>faixa: {0}</value></data>
+  <data name="Loc.Scheduler.Queue.Tanda" xml:space="preserve"><value>sequência, {0} faixa( s)</value></data>
+  <data name="Loc.Scheduler.Queue.From" xml:space="preserve"><value>de {0}</value></data>
+  <data name="Loc.ScheduledList.DefaultName" xml:space="preserve"><value>Programados</value></data>
+  <data name="Loc.ScheduledList.NewItem" xml:space="preserve"><value>Novo item</value></data>
+  <data name="Loc.ScheduledList.NewTanda" xml:space="preserve"><value>Nova Sequência</value></data>
+  <data name="Loc.ScheduledList.NewPlaylist" xml:space="preserve"><value>Nova Playlist</value></data>
+  <data name="Loc.ScheduledList.NewBlock" xml:space="preserve"><value>Novo Bloco</value></data>
+  <data name="Loc.ScheduledList.Summary" xml:space="preserve"><value>{0} item( s) — {1} ativado, {2} alta prioridade, {3} sequência( s), {4} playlist( s), {5} bloco( s)</value></data>
+  <data name="Loc.ScheduledList.Duration.Unanalyzed" xml:space="preserve"><value>{0} (+{1} não analisado)</value></data>
+  <data name="Loc.ScheduledList.Tooltip.Playing" xml:space="preserve"><value>A reproduzir esta lista...</value></data>
+  <data name="Loc.ScheduledList.Tooltip.PlayAll" xml:space="preserve"><value>Reproduzir a lista inteira (ignorar os horários)</value></data>
+  <data name="Loc.ScheduledList.Status.Initial" xml:space="preserve"><value>Lista pronta. Adicione itens ou abra um arquivo .rms.</value></data>
+  <data name="Loc.ScheduledList.Status.ItemAdded" xml:space="preserve"><value>Item adicionado. Configure o arquivo, dias e hora.</value></data>
+  <data name="Loc.ScheduledList.Status.TandaAdded" xml:space="preserve"><value>Sequência adicionada. Escolha o arquivo .tnd com 'Editar'.</value></data>
+  <data name="Loc.ScheduledList.Status.PlaylistAdded" xml:space="preserve"><value>Playlist adicionada. Escolha o arquivo .rmf com 'Editar'.</value></data>
+  <data name="Loc.ScheduledList.Status.BlockAdded" xml:space="preserve"><value>Bloco adicionado. Adicione playlists, sequências ou arquivos com 'Editar'.</value></data>
+  <data name="Loc.ScheduledList.Status.ItemRemoved" xml:space="preserve"><value>Item removido.</value></data>
+  <data name="Loc.ScheduledList.Status.NoEngine" xml:space="preserve"><value>Nenhum motor de reprodução está disponível.</value></data>
+  <data name="Loc.ScheduledList.Status.NoEnabledItems" xml:space="preserve"><value>Não existem itens habilitados para reproduzir.</value></data>
+  <data name="Loc.ScheduledList.Status.PlayFailed" xml:space="preserve"><value>Não foi possível iniciar a reprodução.</value></data>
+  <data name="Loc.ScheduledList.Status.ManualProgress" xml:space="preserve"><value>Jogando {0} de {1}</value></data>
+  <data name="Loc.ScheduledList.Status.ManualQueued" xml:space="preserve"><value>Jogo manual: {0} item(s) em fila.</value></data>
+  <data name="Loc.ScheduledList.Status.ManualPlayError" xml:space="preserve"><value>Não foi possível iniciar a reprodução manual: {0}</value></data>
+  <data name="Loc.ScheduledList.Status.ManualStopped" xml:space="preserve"><value>A jogada manual parou.</value></data>
+  <data name="Loc.ScheduledList.Status.StopError" xml:space="preserve"><value>Erro de parada: {0}</value></data>
+  <data name="Loc.ScheduledList.Status.TrackProgress" xml:space="preserve"><value>Via {0} de {1} — {2}</value></data>
+  <data name="Loc.ScheduledList.Status.PlayingItem" xml:space="preserve"><value>Reproduzindo: {0}</value></data>
+  <data name="Loc.ScheduledList.Status.ManualFinished" xml:space="preserve"><value>Jogo manual terminado.</value></data>
+  <data name="Loc.ScheduledList.Status.UnsupportedFile" xml:space="preserve"><value>O '{0}' não é um arquivo agendado suportado.</value></data>
+  <data name="Loc.ScheduledList.Status.AddedFromBrowser" xml:space="preserve"><value>Adicionado do navegador de arquivos: {0}</value></data>
+  <data name="Loc.ScheduledList.Status.Added" xml:space="preserve"><value>Adicionado: {0}</value></data>
+  <data name="Loc.ScheduledList.Status.LoadFailed" xml:space="preserve"><value>Não foi possível carregar '{0}'.</value></data>
+  <data name="Loc.ScheduledList.Status.Loaded" xml:space="preserve"><value>Carregado {0} item(s) de '{1}'.</value></data>
+  <data name="Loc.ScheduledList.Status.NoSavePath" xml:space="preserve"><value>Nenhum caminho de gravação está disponível. Use 'Salvar como...'.</value></data>
+  <data name="Loc.ScheduledList.Status.Saved" xml:space="preserve"><value>Salvo em '{0}'.</value></data>
+  <data name="Loc.ScheduledList.Status.SaveError" xml:space="preserve"><value>Erro de gravação: {0}</value></data>
+  <data name="Loc.ScheduledList.Status.NewList" xml:space="preserve"><value>Nova lista criada.</value></data>
+  <data name="Loc.Scheduler.QueueReason.OtherHigh" xml:space="preserve"><value>outro item de alta prioridade está sendo jogado</value></data>
+  <data name="Loc.Scheduler.QueueReason.High" xml:space="preserve"><value>um item de alta prioridade está sendo reproduzido</value></data>
+  <data name="Loc.Scheduler.QueueReason.OtherLow" xml:space="preserve"><value>outro item de prioridade LOW está em execução</value></data>
+  <data name="Loc.Scheduler.Log.Started" xml:space="preserve"><value>O agendador começou.</value></data>
+  <data name="Loc.Scheduler.Log.Stopped" xml:space="preserve"><value>O agendador parou.</value></data>
+  <data name="Loc.Scheduler.Log.Trigger" xml:space="preserve"><value>A ativar: {0} ({1}) de '{2}'</value></data>
+  <data name="Loc.Scheduler.Log.TickError" xml:space="preserve"><value>Erro de seleção do agendador: {0}</value></data>
+  <data name="Loc.Scheduler.Log.TriggerHandlerError" xml:space="preserve"><value>Erro do manipulador ItemTriggered: {0}</value></data>
+  <data name="Loc.Scheduler.Log.PauseDuringVoice" xml:space="preserve"><value>Pausa solicitada durante uma sequência de voz.</value></data>
+  <data name="Loc.Scheduler.Log.ScheduledPlayback" xml:space="preserve"><value>reprodução agendada</value></data>
+  <data name="Loc.Scheduler.Log.Pause" xml:space="preserve"><value>Pausa pedida: {0}.</value></data>
+  <data name="Loc.Scheduler.Log.Resume" xml:space="preserve"><value>Retomar solicitado: {0}.</value></data>
+  <data name="Loc.Scheduler.Log.Next" xml:space="preserve"><value>A seguir solicitado durante: {0}.</value></data>
+  <data name="Loc.Scheduler.Log.Previous" xml:space="preserve"><value>Pedido anterior durante: {0}.</value></data>
+  <data name="Loc.Scheduler.Log.StopAllRequested" xml:space="preserve"><value>Pare todos os pedidos para o Agendador.</value></data>
+  <data name="Loc.Scheduler.Log.ManualListEmpty" xml:space="preserve"><value>Jogo manual: a lista está vazia.</value></data>
+  <data name="Loc.Scheduler.Log.ManualNoEnabledItems" xml:space="preserve"><value>Jogo manual: não existem itens habilitados para reproduzir.</value></data>
+  <data name="Loc.Scheduler.Log.ManualStopRequested" xml:space="preserve"><value>A reprodução agendada parou manualmente.</value></data>
+  <data name="Loc.Scheduler.Log.ManualQueued" xml:space="preserve"><value>Jogo manual: '{0}' → {1} item(s) em fila ({2} ainda na fila após o primeiro início).</value></data>
+  <data name="Loc.Scheduler.Log.Duplicate" xml:space="preserve"><value>'{0}' já está em fila; o gatilho duplicado foi ignorado.</value></data>
+  <data name="Loc.Scheduler.Log.QueueFull" xml:space="preserve"><value>A fila completa ({0}); '{1}' foi retirada.</value></data>
+  <data name="Loc.Scheduler.Log.Enqueued" xml:space="preserve"><value>'{0}' em fila ({1}). Total: {2}.</value></data>
+  <data name="Loc.Scheduler.Log.Dequeued" xml:space="preserve"><value>Em espera: '{0}' ({1} restantes).</value></data>
+  <data name="Loc.Scheduler.Log.QueueCleared" xml:space="preserve"><value>A limpar a fila ({0} dos itens pendentes).</value></data>
+  <data name="Loc.Scheduler.Log.LoadSequenceError" xml:space="preserve"><value>Erro ao carregar a sequência '{0}': {1}</value></data>
+  <data name="Loc.Scheduler.Log.LegacySequence" xml:space="preserve"><value>'{0}': usando a sequência incorporada (formato legado). Salve-a novamente como um arquivo .tnd e refira-o em vez disso.</value></data>
+  <data name="Loc.Scheduler.Log.InvalidSequence" xml:space="preserve"><value>'{0}' não tem sequência válida (arquivo em falta ou vazio).</value></data>
+  <data name="Loc.Scheduler.Log.NoEnabledTracks" xml:space="preserve"><value>'{0}' não tem faixas habilitadas com arquivos.</value></data>
+  <data name="Loc.Scheduler.Log.PlayingSequence" xml:space="preserve"><value>A reproduzir a sequência '{0}' ({1} faixas) de '{2}' ({3}.</value></data>
+  <data name="Loc.Scheduler.Log.NoPlaylist" xml:space="preserve"><value>O '{0}' não tem playlist atribuída.</value></data>
+  <data name="Loc.Scheduler.Log.PlaylistFileMissing" xml:space="preserve"><value>O arquivo da playlist para '{0}' não foi encontrado: {1}</value></data>
+  <data name="Loc.Scheduler.Log.LoadPlaylistError" xml:space="preserve"><value>Erro ao carregar a playlist '{0}': {1}</value></data>
+  <data name="Loc.Scheduler.Log.EmptyPlaylist" xml:space="preserve"><value>'{0}' tem uma playlist vazia ou não pôde ser carregada.</value></data>
+  <data name="Loc.Scheduler.Log.NoPlayableTracks" xml:space="preserve"><value>O '{0}' não tem faixas jogáveis habilitadas.</value></data>
+  <data name="Loc.Scheduler.Log.PlayingPlaylist" xml:space="preserve"><value>A reproduzir a playlist '{0}' ({1} faixas) de '{2}' ({3}.</value></data>
+  <data name="Loc.Scheduler.Log.EmptyBlock" xml:space="preserve"><value>'{0}' é um bloco vazio.</value></data>
+  <data name="Loc.Scheduler.Log.UnplayableBlock" xml:space="preserve"><value>'{0}' não tem conteúdo jogável (todos os itens estão faltando ou vazios).</value></data>
+  <data name="Loc.Scheduler.Log.PlayingBlock" xml:space="preserve"><value>Jogando bloco '{0}' ({1} faixas totais de itens {2}) de '{3}' ({4}).</value></data>
+  <data name="Loc.Scheduler.Log.BlockAudioMissing" xml:space="preserve"><value>Bloquear '{0}': o arquivo de áudio '{1}' não foi encontrado. Pular.</value></data>
+  <data name="Loc.Scheduler.Log.BlockPlaylistMissing" xml:space="preserve"><value>Bloquear '{0}': a playlist '{1}' não foi encontrada. Pular.</value></data>
+  <data name="Loc.Scheduler.Log.BlockPlaylistUnreadable" xml:space="preserve"><value>Bloquear '{0}': a playlist '{1}' está vazia ou não legível. Pular.</value></data>
+  <data name="Loc.Scheduler.Log.BlockSequenceMissing" xml:space="preserve"><value>Bloquear '{0}': sequência '{1}' não encontrada. Saltado.</value></data>
+  <data name="Loc.Scheduler.Log.BlockSequenceUnreadable" xml:space="preserve"><value>Bloquear '{0}': a sequência '{1}' está vazia ou ilegível. Pular.</value></data>
+  <data name="Loc.Scheduler.Log.PlaybackError" xml:space="preserve"><value>Erro ao reproduzir '{0}': {1}</value></data>
+  <data name="Loc.Scheduler.Log.SequenceTrackMissing" xml:space="preserve"><value>A faixa {0} em '{1}' não tem nenhum arquivo válido. Saltou.</value></data>
+  <data name="Loc.Scheduler.Log.SequenceTrackPlaying" xml:space="preserve"><value>'{0}': faixa {1}/{2} — '{3}'.</value></data>
+  <data name="Loc.Scheduler.Log.SequenceTrackError" xml:space="preserve"><value>Erro ao reproduzir a faixa {0} em '{1}': {2}</value></data>
+  <data name="Loc.Scheduler.Log.DelayBeforeTrack" xml:space="preserve"><value>Esperando {0}s antes da faixa {1}...</value></data>
+  <data name="Loc.Scheduler.Log.ItemEnded" xml:space="preserve"><value>Terminou o '{0}'.</value></data>
+  <data name="Loc.Scheduler.Log.VoiceTrackPlaying" xml:space="preserve"><value>«{0}»: faixa {1}/{2} — VOZ: {3}.</value></data>
+  <data name="Loc.Scheduler.Log.Suspended" xml:space="preserve"><value>Suspenso '{0}'{1} em {2}s (continuará).</value></data>
+  <data name="Loc.Scheduler.Log.SuspendError" xml:space="preserve"><value>Não foi possível suspender o canal atual: {0}</value></data>
+  <data name="Loc.Scheduler.Log.ResumeSequenceFailed" xml:space="preserve"><value>Não foi possível retomar '{0}' (sequência indisponível).</value></data>
+  <data name="Loc.Scheduler.Log.ResumeSequence" xml:space="preserve"><value>Continuando '{0}' da faixa {1} em {2}s.</value></data>
+  <data name="Loc.Scheduler.Log.ResumeItem" xml:space="preserve"><value>Continuando '{0}' de {1}s.</value></data>
+  <data name="Loc.ScheduledItem.Kind.File" xml:space="preserve"><value>Arquivo</value></data>
+  <data name="Loc.Weekday.TueShort" xml:space="preserve"><value>Ter</value></data>
+  <data name="Loc.ScheduledItem.Schedule.Count" xml:space="preserve"><value>{0} vezes: {1}</value></data>
+  <data name="Loc.ScheduledItem.Block.NoName" xml:space="preserve"><value>(Bloqueio sem nome)</value></data>
+  <data name="Loc.Weekday.FriShort" xml:space="preserve"><value>Sex</value></data>
+  <data name="Loc.ScheduledItem.Kind.Playlist" xml:space="preserve"><value>PLAYLIST</value></data>
+  <data name="Loc.ScheduledItem.Empty.Block" xml:space="preserve"><value>Bloco vazio</value></data>
+  <data name="Loc.ScheduledItem.Priority.High" xml:space="preserve"><value>ALTO</value></data>
+  <data name="Loc.Weekday.SatShort" xml:space="preserve"><value>Sáb</value></data>
+  <data name="Loc.ScheduledItem.Block.Playlists" xml:space="preserve"><value>{0} playlist( s)</value></data>
+  <data name="Loc.ScheduledItem.Schedule.None" xml:space="preserve"><value>Sem horários agendados</value></data>
+  <data name="Loc.ScheduledItem.Sequence.TrackCount" xml:space="preserve"><value>{0} — {1} faixa( s)</value></data>
+  <data name="Loc.Weekday.ThuShort" xml:space="preserve"><value>Qui</value></data>
+  <data name="Loc.ScheduledItem.Tanda.NoFile" xml:space="preserve"><value>(Sequência sem um arquivo)</value></data>
+  <data name="Loc.ScheduledItem.Duration" xml:space="preserve"><value>Duração: {0}</value></data>
+  <data name="Loc.ScheduledItem.LoadFailed" xml:space="preserve"><value>{0} (não foi possível carregar)</value></data>
+  <data name="Loc.ScheduledItem.Block.NewName" xml:space="preserve"><value>Novo Bloco</value></data>
+  <data name="Loc.ScheduledItem.File.None" xml:space="preserve"><value>(sem arquivo)</value></data>
+  <data name="Loc.ScheduledItem.Empty.Playlist" xml:space="preserve"><value>Sem playlist</value></data>
+  <data name="Loc.ScheduledItem.Block.Sequences" xml:space="preserve"><value>Sequência( s) {0}</value></data>
+  <data name="Loc.ScheduledItem.Sequence.None" xml:space="preserve"><value>(sem sequência)</value></data>
+  <data name="Loc.ScheduledItem.FileType.RMWave" xml:space="preserve"><value>PROJETO RMWave</value></data>
+  <data name="Loc.ScheduledItem.Playlist.None" xml:space="preserve"><value>(sem playlist)</value></data>
+  <data name="Loc.ScheduledItem.Schedule.NoNext" xml:space="preserve"><value>Dias: {0} · Sem próxima hora de jogo</value></data>
+  <data name="Loc.Weekday.MonShort" xml:space="preserve"><value>Seg</value></data>
+  <data name="Loc.ScheduledItem.Priority.Low" xml:space="preserve"><value>Baixo</value></data>
+  <data name="Loc.ScheduledItem.Schedule.NoneActive" xml:space="preserve"><value>Sem agendamentos ativos</value></data>
+  <data name="Loc.ScheduledItem.Block.Files" xml:space="preserve"><value>{0} arquivos</value></data>
+  <data name="Loc.ScheduledItem.Kind.Block" xml:space="preserve"><value>BLOCO</value></data>
+  <data name="Loc.ScheduledItem.Schedule.Summary" xml:space="preserve"><value>Dias: {0} · Início: {1} · Fim: {2}</value></data>
+  <data name="Loc.ScheduledItem.Kind.Sequence" xml:space="preserve"><value>SEQUÊNCIA</value></data>
+  <data name="Loc.ScheduledItem.Empty.Sequence" xml:space="preserve"><value>Nenhuma sequência</value></data>
+  <data name="Loc.ScheduledItem.Playlist.TrackCount" xml:space="preserve"><value>{0} — {1} faixa( s)</value></data>
+  <data name="Loc.Weekday.WedShort" xml:space="preserve"><value>Qua</value></data>
+  <data name="Loc.Weekday.SunShort" xml:space="preserve"><value>Dom</value></data>
+  <data name="Loc.EqPreset.Tooltip" xml:space="preserve"><value>Preset do equalizador</value></data>
+  <data name="Loc.Tabs.NewNote" xml:space="preserve"><value>Nova Nota</value></data>
+  <data name="Loc.Tabs.AddMenu.Note" xml:space="preserve"><value>Nota</value></data>
+  <data name="Loc.BusSelector.Tooltip" xml:space="preserve"><value>Selecione o barramento de saída do módulo</value></data>
+  <data name="Loc.BusSelector.Description" xml:space="preserve"><value>Escolha qual dispositivo de saída carrega áudio deste módulo.</value></data>
+  <data name="Loc.Tabs.AddTooltip" xml:space="preserve"><value>Adicionar uma aba</value></data>
+  <data name="Loc.Common.SaveAs" xml:space="preserve"><value>Salvar como...</value></data>
+  <data name="Loc.Common.CloseTab" xml:space="preserve"><value>Fechar página</value></data>
+  <data name="Loc.Common.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.Tabs.ScrollLeft" xml:space="preserve"><value>Rolar as abas para a esquerda</value></data>
+  <data name="Loc.PlaylistMode.Title" xml:space="preserve"><value>Modo de reprodução</value></data>
+  <data name="Loc.Tabs.AddMenu.Sequence" xml:space="preserve"><value>Sequência</value></data>
+  <data name="Loc.Notes.NewTooltip" xml:space="preserve"><value>Novo documento</value></data>
+  <data name="Loc.PlaylistMode.Description" xml:space="preserve"><value>Escolha como a playlist se comporta quando atinge o fim.</value></data>
+  <data name="Loc.Tabs.NewScheduled" xml:space="preserve"><value>Novo Item Agendado</value></data>
+  <data name="Loc.Tabs.AddMenu.Cart" xml:space="preserve"><value>Cartucheira</value></data>
+  <data name="Loc.BusSelector.Footer" xml:space="preserve"><value>As alterações aplicam-se ao áudio que se aproxima. O áudio já está a reproduzir termina no barramento anterior.</value></data>
+  <data name="Loc.EqPreset.Title" xml:space="preserve"><value>Preset do equalizador</value></data>
+  <data name="Loc.Tabs.FavoriteFolders" xml:space="preserve"><value>Pastas favoritas</value></data>
+  <data name="Loc.Common.Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Loc.Tabs.RenameTooltip" xml:space="preserve"><value>Clique duas vezes para renomear</value></data>
+  <data name="Loc.EqPreset.Description" xml:space="preserve"><value>Escolha uma preset de fábrica ou uma que você salvou.</value></data>
+  <data name="Loc.Notes.Placeholder" xml:space="preserve"><value>Começar a escrever...</value></data>
+  <data name="Loc.Tabs.AddMenu.Chainer" xml:space="preserve"><value>Encadeador</value></data>
+  <data name="Loc.PlaylistMode.Tooltip" xml:space="preserve"><value>Modo de reprodução da playlist</value></data>
+  <data name="Loc.Tabs.ScrollRight" xml:space="preserve"><value>Rolar as abas para a direita</value></data>
+  <data name="Loc.Notes.OpenTooltip" xml:space="preserve"><value>Abrir arquivo .txt</value></data>
+  <data name="Loc.BusSelector.Title" xml:space="preserve"><value>Barramento de saída do módulo</value></data>
+  <data name="Loc.Tabs.NewPlaylist" xml:space="preserve"><value>Nova Playlist</value></data>
+  <data name="Loc.Window.AutoDjPlanner.Title" xml:space="preserve"><value>Planeador AutoDJ</value></data>
+  <data name="Loc.Window.About.Title" xml:space="preserve"><value>Sobre o RadioMaker</value></data>
+  <data name="Loc.Window.ScheduledItemEditor.Title" xml:space="preserve"><value>Editar o Item Agendado</value></data>
+  <data name="Loc.Window.LogExport.Title" xml:space="preserve"><value>Exportar o registro</value></data>
+  <data name="Loc.Window.PlaylistTrackEditor.Title" xml:space="preserve"><value>Editar faixa</value></data>
+  <data name="Loc.Window.CartButtonEditor.Title" xml:space="preserve"><value>Botão Editar o Cartucho</value></data>
+  <data name="Loc.Window.PlaylistGenerator.Title" xml:space="preserve"><value>Gerar playlist automaticamente</value></data>
+  <data name="Loc.Window.AudioBuses.Title" xml:space="preserve"><value>Dispositivos de áudio e barramento</value></data>
+  <data name="Loc.Window.AudioTags.Title" xml:space="preserve"><value>Editar tags</value></data>
+  <data name="Loc.Window.AddFavorite.Title" xml:space="preserve"><value>Adicionar aos Favoritos</value></data>
+  <data name="Loc.Dialog.SelectSequence.Title" xml:space="preserve"><value>Selecione Sequência (.tnd)</value></data>
+  <data name="Loc.Dialog.SavePlaylist.Title" xml:space="preserve"><value>Salvar a Playlist</value></data>
+  <data name="Loc.Dialog.SaveScheduledList.Title" xml:space="preserve"><value>Salvar a Lista Agendada</value></data>
+  <data name="Loc.Dialog.SelectCartAudio.Title" xml:space="preserve"><value>Selecionar arquivo de áudio para o cartucho</value></data>
+  <data name="Loc.Dialog.SelectAudio.Title" xml:space="preserve"><value>Selecionar arquivo de áudio</value></data>
+  <data name="Loc.Dialog.SaveCartBoard.Title" xml:space="preserve"><value>Gravar a Cartucheira</value></data>
+  <data name="Loc.Dialog.SelectPlaylist.Title" xml:space="preserve"><value>Selecionar a Playlist (.rmf)</value></data>
+  <data name="Loc.Dialog.FileType.CartBoard" xml:space="preserve"><value>Cartucheira</value></data>
+  <data name="Loc.Dialog.OpenNote.Title" xml:space="preserve"><value>Abrir nota</value></data>
+  <data name="Loc.Dialog.OpenCartBoard.Title" xml:space="preserve"><value>Abrir o Cartucheira (.rcb)</value></data>
+  <data name="Loc.Dialog.FileType.Sequence" xml:space="preserve"><value>Sequência</value></data>
+  <data name="Loc.Dialog.SelectEmergencyFolder.Title" xml:space="preserve"><value>Escolher pasta de emergência</value></data>
+  <data name="Loc.Dialog.SaveNote.Title" xml:space="preserve"><value>Gravar a Nota</value></data>
+  <data name="Loc.Dialog.FileType.Playlist" xml:space="preserve"><value>Playlist .rmf</value></data>
+  <data name="Loc.Dialog.OpenScheduledList.Title" xml:space="preserve"><value>Abrir a Lista Agendada</value></data>
+  <data name="Loc.Dialog.AudioFileType" xml:space="preserve"><value>Projetos de áudio (BASS e add-ons) e RMWave</value></data>
+  <data name="Loc.Dialog.SaveLog.Title" xml:space="preserve"><value>Salvar registro</value></data>
+  <data name="Loc.Dialog.SelectEmergencyPlaylist.Title" xml:space="preserve"><value>Escolha a Playlist de Emergência Pré- Configurada</value></data>
+  <data name="Loc.Dialog.PlainTextFileType" xml:space="preserve"><value>Texto Simples</value></data>
+  <data name="Loc.Dialog.FileType.ScheduledList" xml:space="preserve"><value>Lista Agendada</value></data>
+  <data name="Loc.Dialog.SaveSequence.Title" xml:space="preserve"><value>Salvar sequência</value></data>
+  <data name="Loc.FavoriteFolder.Status.ReadError" xml:space="preserve"><value>Erro ao ler a pasta: {0}</value></data>
+  <data name="Loc.FileBrowser.Status.NoOutputBus" xml:space="preserve"><value>Nenhum barramento de saída selecionado.</value></data>
+  <data name="Loc.FavoriteFolder.Status.PlayError" xml:space="preserve"><value>Erro de reprodução: {0}</value></data>
+  <data name="Loc.FavoriteFolder.Status.Stopped" xml:space="preserve"><value>Parei.</value></data>
+  <data name="Loc.FavoriteFolder.Status.Playing" xml:space="preserve"><value>Reproduzindo: {0}</value></data>
+  <data name="Loc.FileBrowser.Status.Stopped" xml:space="preserve"><value>Parei.</value></data>
+  <data name="Loc.FileBrowser.Status.ReadError" xml:space="preserve"><value>Erro ao ler a pasta: {0}</value></data>
+  <data name="Loc.FavoriteFolder.Status.NoOutputBus" xml:space="preserve"><value>Nenhum barramento de saída selecionado.</value></data>
+  <data name="Loc.FavoriteFolder.Status.Ready" xml:space="preserve"><value>Pronto. {0} arquivos.</value></data>
+  <data name="Loc.FavoriteFolder.Status.LoadingTags" xml:space="preserve"><value>A carregar as marcas dos arquivos {0}...</value></data>
+  <data name="Loc.FileBrowser.Status.LoadingInfo" xml:space="preserve"><value>A carregar informações para os arquivos {0}...</value></data>
+  <data name="Loc.FileBrowser.Status.Playing" xml:space="preserve"><value>Reproduzindo: {0}</value></data>
+  <data name="Loc.FileBrowser.Status.LoadingProgress" xml:space="preserve"><value>A carregar a informação... {0}/ {1}</value></data>
+  <data name="Loc.FileBrowser.Status.NoCompatibleFiles" xml:space="preserve"><value>Não existem arquivos compatíveis nesta pasta.</value></data>
+  <data name="Loc.FavoriteFolder.Status.Missing" xml:space="preserve"><value>A pasta já não existe: {0}</value></data>
+  <data name="Loc.FileBrowser.Status.Ready" xml:space="preserve"><value>Pronto. {0} arquivos lidos.</value></data>
+  <data name="Loc.FileBrowser.Status.NoFilesWithExtension" xml:space="preserve"><value>Não existem arquivos {0} nesta pasta.</value></data>
+  <data name="Loc.FavoriteFolder.Status.TagProgress" xml:space="preserve"><value>Carregando tags... {0}/ {1}</value></data>
+  <data name="Loc.FavoriteFolder.Status.Reading" xml:space="preserve"><value>Lendo pasta...</value></data>
+  <data name="Loc.FavoriteFolder.Status.Empty" xml:space="preserve"><value>Não existem arquivos de áudio nesta pasta.</value></data>
+  <data name="Loc.FileBrowser.Status.PlayError" xml:space="preserve"><value>Erro de reprodução: {0}</value></data>
+  <data name="Loc.FileBrowser.Status.ProjectHint" xml:space="preserve"><value>O '{0}' é um arquivo de projeto. Arraste- o para a página correspondente.</value></data>
+  <data name="Loc.FileBrowser.Status.ReadingFolder" xml:space="preserve"><value>A ler o '{0}'...</value></data>
+  <data name="Loc.Ducking.Status.MicsUpdated" xml:space="preserve"><value>Lista de microfones atualizada ({0} dispositivo(s)).</value></data>
+  <data name="Loc.Ducking.Status.Disabled" xml:space="preserve"><value>desativar o Ducking.</value></data>
+  <data name="Loc.Ducking.Status.ApplyError" xml:space="preserve"><value>Erro ao aplicar o pato: {0}</value></data>
+  <data name="Loc.Ducking.Status.ActiveConfigured" xml:space="preserve"><value>Pato ativo: - {0:F0} dB com um limiar {1:F0} dB.</value></data>
+  <data name="Loc.AudioTags.Status.Saved" xml:space="preserve"><value>Marcas salvas com sucesso.</value></data>
+  <data name="Loc.AudioTags.Status.SaveError" xml:space="preserve"><value>Erro ao salvar tags: {0}</value></data>
+  <data name="Loc.Ducking.Status.Active" xml:space="preserve"><value>Ducking ativo.</value></data>
+  <data name="Loc.Demo.ErrorTitle" xml:space="preserve"><value>Erro de apresentação</value></data>
+  <data name="Loc.Ducking.Status.EnumerateError" xml:space="preserve"><value>Erro ao enumerar microfones: {0}</value></data>
+  <data name="Loc.AudioTags.Status.UnexpectedError" xml:space="preserve"><value>Erro inesperado: {0}</value></data>
+  <data name="Loc.Main.Status.TabDoesNotAcceptFiles" xml:space="preserve"><value>A aba '{0}' não aceita arquivos.</value></data>
+  <data name="Loc.Main.Status.EmergencyDisabled" xml:space="preserve"><value>Reprodução de emergência desativada.</value></data>
+  <data name="Loc.Main.Status.EngineInitialized" xml:space="preserve"><value>Motor inicializado. {0} barra( s) ativa( s).</value></data>
+  <data name="Loc.Main.Status.PlaybackBusRemoved" xml:space="preserve"><value>O barramento de reprodução foi removido. Carregue um arquivo novamente.</value></data>
+  <data name="Loc.Main.Status.AddedToChainers" xml:space="preserve"><value>Adicionado aos Encadeadores: {0}</value></data>
+  <data name="Loc.Main.Status.ConfigureEmergencyFirst" xml:space="preserve"><value>Configure a reprodução de emergência antes de habilitá-la.</value></data>
+  <data name="Loc.Main.Status.DefaultPlaylistBus" xml:space="preserve"><value>Barramento padrão da playlist -&gt; {0}</value></data>
+  <data name="Loc.Main.Status.StopAll" xml:space="preserve"><value>A reprodução parou globalmente.</value></data>
+  <data name="Loc.Main.Status.AddedToPlaylist" xml:space="preserve"><value>Adicionado à Playlist: {0}</value></data>
+  <data name="Loc.Main.Status.OpenRMVoiceError" xml:space="preserve"><value>Erro ao abrir o RMVoice: {0}</value></data>
+  <data name="Loc.Main.Status.PerModuleRouting" xml:space="preserve"><value>O roteamento por módulo está ativo. Cada módulo pode escolher sua saída.</value></data>
+  <data name="Loc.Main.Status.AddedToSequence" xml:space="preserve"><value>Adicionado à sequência: {0}</value></data>
+  <data name="Loc.Main.Status.PlaybackFinished" xml:space="preserve"><value>Acabou-se.</value></data>
+  <data name="Loc.Main.Status.OpeningRMVoice" xml:space="preserve"><value>Abrindo RMVoice...</value></data>
+  <data name="Loc.Main.Status.AddFileError" xml:space="preserve"><value>Erro ao adicionar o arquivo: {0}</value></data>
+  <data name="Loc.Main.Status.RMVoiceNotFound" xml:space="preserve"><value>O executável RMVoice não foi encontrado. Verifique Addons/RMVoice/.</value></data>
+  <data name="Loc.Main.Status.EmergencyStopped" xml:space="preserve"><value>A reprodução de emergência parou e está desativada.</value></data>
+  <data name="Loc.Main.Status.ScheduledTriggered" xml:space="preserve"><value>{0} de '{1}'</value></data>
+  <data name="Loc.Main.Status.AddedToScheduled" xml:space="preserve"><value>Adicionado ao Agendado: {0}</value></data>
+  <data name="Loc.Main.Status.DefaultScheduledBus" xml:space="preserve"><value>Agendado -&gt; {0}</value></data>
+  <data name="Loc.Main.Status.Stopped" xml:space="preserve"><value>Parei.</value></data>
+  <data name="Loc.Main.Status.EngineInitializationFailed" xml:space="preserve"><value>A inicialização do motor de áudio falhou.</value></data>
+  <data name="Loc.Main.Status.NoActiveTab" xml:space="preserve"><value>Não existe nenhuma aba ativa.</value></data>
+  <data name="Loc.Main.Status.TriggersReset" xml:space="preserve"><value>Reiniciar o estado do gatilho.</value></data>
+  <data name="Loc.Main.Status.Paused" xml:space="preserve"><value>Pausa.</value></data>
+  <data name="Loc.Main.Status.EmergencyEnabled" xml:space="preserve"><value>Reprodução de emergência ativada. Watchdog monitorando o barramento no ar.</value></data>
+  <data name="Loc.Main.Status.Playing" xml:space="preserve"><value>A brincar.</value></data>
+  <data name="Loc.Main.Status.DefaultFileManagerBus" xml:space="preserve"><value>Gerenciador de arquivos -&gt; {0}</value></data>
+  <data name="Loc.Main.Status.DefaultCartBus" xml:space="preserve"><value>Barramento padrão da cartucheira → {0}</value></data>
+  <data name="Loc.Main.Status.GlobalBusApplied" xml:space="preserve"><value>Barramento global aplicado a todos os módulos: {0}</value></data>
+  <data name="Loc.Main.Status.StoppedByUser" xml:space="preserve"><value>Parado pelo usuário.</value></data>
+  <data name="Loc.Main.Status.FileLoaded" xml:space="preserve"><value>Carregado: {0}</value></data>
+  <data name="Loc.Main.Status.EmergencyConfigurationIncomplete" xml:space="preserve"><value>A configuração de reprodução de emergência ainda está incompleta.</value></data>
+  <data name="Loc.Main.Status.ChannelReleasedForBusChange" xml:space="preserve"><value>Canal liberado depois de mudar o barramento de saída.</value></data>
+  <data name="Loc.Main.Status.NotesTabCreated" xml:space="preserve"><value>A página Notas novas foi criada.</value></data>
+  <data name="Loc.Main.Status.CartBoardSaved" xml:space="preserve"><value>Cartucheira salva: {0}</value></data>
+  <data name="Loc.Main.Status.PlaylistTabCreated" xml:space="preserve"><value>Nova página da Playlist criada.</value></data>
+  <data name="Loc.Main.Status.StopAllError" xml:space="preserve"><value>Erro ao parar toda a reprodução: {0}</value></data>
+  <data name="Loc.Dialog.OpenPlaylist.Title" xml:space="preserve"><value>Abrir a Playlist</value></data>
+  <data name="Loc.Main.Status.TabDoesNotSupportSave" xml:space="preserve"><value>A aba '{0}' não suporta a gravação.</value></data>
+  <data name="Loc.Main.Status.TagsSaved" xml:space="preserve"><value>Marcas salvas: {0}</value></data>
+  <data name="Loc.Main.Status.AddonNotFound" xml:space="preserve"><value>Não foi possível encontrar o {0}. Verifique se ele está no Addons/ {1}/ ao lado do RadioMaker.exe.</value></data>
+  <data name="Loc.Main.Status.NoteOpened" xml:space="preserve"><value>Nota aberta: {0}</value></data>
+  <data name="Loc.Main.Status.CartBoardOpened" xml:space="preserve"><value>Cartucheira aberta: {0}</value></data>
+  <data name="Loc.Main.Status.ScheduledTabCreated" xml:space="preserve"><value>Nova página agendada criada.</value></data>
+  <data name="Loc.Main.Status.SequenceTabCreated" xml:space="preserve"><value>Nova página de Sequência criada.</value></data>
+  <data name="Loc.Main.Status.PlaylistGenerated" xml:space="preserve"><value>Playlist gerada: {0} faixa( s).</value></data>
+  <data name="Loc.Main.Status.NoActiveTabToSave" xml:space="preserve"><value>Não existe nenhuma página ativa para gravar.</value></data>
+  <data name="Loc.Main.Status.TagsEditError" xml:space="preserve"><value>Erro ao editar tags: {0}</value></data>
+  <data name="Loc.Main.Status.ScheduledListOpened" xml:space="preserve"><value>Lista agendada aberta: {0}</value></data>
+  <data name="Loc.Main.Status.PlaylistOpened" xml:space="preserve"><value>Playlist aberta: {0}</value></data>
+  <data name="Loc.Main.Status.CartTabCreated" xml:space="preserve"><value>Nova aba de cartucheira criada.</value></data>
+  <data name="Loc.Dialog.OpenSequence.Title" xml:space="preserve"><value>Abrir Sequência</value></data>
+  <data name="Loc.Main.Status.SequenceOpened" xml:space="preserve"><value>Sequência aberta: {0}</value></data>
+  <data name="Loc.Main.Status.ScheduledItemUpdated" xml:space="preserve"><value>Item programado atualizado: {0}</value></data>
+  <data name="Loc.Main.Status.LogReloaded" xml:space="preserve"><value>O registro foi recarregado.</value></data>
+  <data name="Loc.Main.Status.AddonStarting" xml:space="preserve"><value>Iniciando {0}...</value></data>
+  <data name="Loc.Main.Status.AddonRunning" xml:space="preserve"><value>{0} já está aberto.</value></data>
+  <data name="Loc.Main.Status.CannotCreatePlaylistTab" xml:space="preserve"><value>Não foi possível abrir uma página da Playlist.</value></data>
+  <data name="Loc.Main.Status.AddonStartError" xml:space="preserve"><value>Erro ao iniciar {0}: {1}</value></data>
+  <data name="Loc.FileBrowser.Status.FavoriteAdded" xml:space="preserve"><value>Adicionado aos favoritos: {0}</value></data>
+  <data name="Loc.Views.CartBoard.Status.OpeningRMWave" xml:space="preserve"><value>Abrindo {0} em RMWave...</value></data>
+  <data name="Loc.Views.Scheduled.Status.OpeningRMWave" xml:space="preserve"><value>Abrindo {0} em RMWave...</value></data>
+  <data name="Loc.Normalization.Status.ApplyError" xml:space="preserve"><value>Erro ao aplicar a normalização: {0}</value></data>
+  <data name="Loc.Views.Scheduled.Status.ItemUpdated" xml:space="preserve"><value>Item atualizado: {0}</value></data>
+  <data name="Loc.Notes.Status.OpenError" xml:space="preserve"><value>Erro ao abrir: {0}</value></data>
+  <data name="Loc.Notes.Status.SaveError" xml:space="preserve"><value>Erro ao gravar: {0}</value></data>
+  <data name="Loc.Notes.Status.NewDocument" xml:space="preserve"><value>Novo documento</value></data>
+  <data name="Loc.Notes.Status.Saved" xml:space="preserve"><value>Salvo: {0}</value></data>
+  <data name="Loc.Notes.Status.Opened" xml:space="preserve"><value>Aberto: {0}</value></data>
+  <data name="Loc.FavoriteFolder.Status.OpeningRMWave" xml:space="preserve"><value>Abrindo {0} em RMWave...</value></data>
+  <data name="Loc.Views.CartBoard.Status.FileNotFound" xml:space="preserve"><value>Arquivo não encontrado: {0}</value></data>
+  <data name="Loc.Views.CartBoard.Status.NotAudio" xml:space="preserve"><value>'{0}' não é um arquivo de áudio. O Cartucheira só aceita arquivos de áudio.</value></data>
+  <data name="Loc.Emergency.Status.Error" xml:space="preserve"><value>Erro: {0}</value></data>
+  <data name="Loc.FileBrowser.Status.OpeningRMWave" xml:space="preserve"><value>Abrindo {0} em RMWave...</value></data>
+  <data name="Loc.Views.CartBoard.Status.TagsError" xml:space="preserve"><value>Erro ao editar tags: {0}</value></data>
+  <data name="Loc.Views.CartBoard.Status.ButtonUpdated" xml:space="preserve"><value>Botão atualizado: {0}</value></data>
+  <data name="Loc.Views.CartBoard.Status.TagsSaved" xml:space="preserve"><value>Marcas salvas: {0}</value></data>
+  <data name="Loc.Normalization.Status.Error" xml:space="preserve"><value>Erro: {0}</value></data>
+  <data name="Loc.Tabs.FavoriteFolderMissing" xml:space="preserve"><value>A pasta já não existe: {0}</value></data>
+  <data name="Loc.FileBrowser.Status.FavoriteAddFailed" xml:space="preserve"><value>Não foi possível adicionar aos favoritos.</value></data>
+  <data name="Loc.Notes.Status.Unsaved" xml:space="preserve"><value>Por Gravar</value></data>
+  <data name="Loc.Tabs.Untitled" xml:space="preserve"><value>Sem título</value></data>
+  <data name="Loc.Main.Next.None" xml:space="preserve"><value>(nada que se aproxima)</value></data>
+  <data name="Loc.Main.AutoDj.Status.Disabled" xml:space="preserve"><value>AutoDJ desabilitado.</value></data>
+  <data name="Loc.Main.AutoDj.Status.NewClockWaitingForTrackEnd" xml:space="preserve"><value>O novo relógio AutoDJ assumirá quando a faixa atual terminar.</value></data>
+  <data name="Loc.Main.AutoDj.Status.BusChangeWaitingForTrackEnd" xml:space="preserve"><value>O AutoDJ irá mudar para o novo barramento quando a faixa atual terminar.</value></data>
+  <data name="Loc.Main.AutoDj.Status.WaitingForAirBus" xml:space="preserve"><value>AutoDJ está habilitado e esperando que o barramento no ar se torne disponível.</value></data>
+  <data name="Loc.Main.AutoDj.Status.WaitingSafePoint" xml:space="preserve"><value>O AutoDJ está habilitado e à espera de um ponto seguro para ir ao ar.</value></data>
+  <data name="Loc.Main.AutoDj.Status.OnAir" xml:space="preserve"><value>AutoDJ no ar: {0}.</value></data>
+  <data name="Loc.Main.AutoDj.Status.NoAirBus" xml:space="preserve"><value>Nenhum barramento no ar está disponível para AutoDJ.</value></data>
+  <data name="Loc.Main.AutoDj.Status.StartFailedRetrying" xml:space="preserve"><value>O AutoDJ está ativo mas não pôde iniciar. Irá tentar novamente quando o barramento estiver disponível.</value></data>
+  <data name="Loc.Main.AutoDj.Status.PausedByScheduled" xml:space="preserve"><value>O AutoDJ parou por um item agendado; ele irá retomar quando terminar.</value></data>
+  <data name="Loc.Main.AutoDj.Status.Paused" xml:space="preserve"><value>O AutoDJ parou.</value></data>
+  <data name="Loc.Main.AutoDj.Status.ClockHasNoPlayableTracks" xml:space="preserve"><value>O relógio não tem faixas jogáveis. Gere uma antevisão válida primeiro.</value></data>
+  <data name="Loc.Main.AutoDj.Status.ReadyToAir" xml:space="preserve"><value>O AutoDJ está pronto para entrar no ar.</value></data>
+  <data name="Loc.Main.Source.VoiceOver" xml:space="preserve"><value>Voz-over</value></data>
+  <data name="Loc.Main.Source.FromList" xml:space="preserve"><value>de {0}</value></data>
+  <data name="Loc.Main.Source.Sequence" xml:space="preserve"><value>Sequência</value></data>
+  <data name="Loc.Main.Source.ScheduledNamed" xml:space="preserve"><value>Programado: {0}</value></data>
+  <data name="Loc.Main.Source.SequenceInProgress" xml:space="preserve"><value>Sequência em curso</value></data>
+  <data name="Loc.Main.TrackPosition" xml:space="preserve"><value>Faixa {0} de {1}</value></data>
+  <data name="Loc.Main.Source.Chainer" xml:space="preserve"><value>Encadeador</value></data>
+  <data name="Loc.Main.Source.SequenceNamed" xml:space="preserve"><value>Sequência: {0}</value></data>
+  <data name="Loc.Main.Source.Scheduled" xml:space="preserve"><value>Programados</value></data>
+  <data name="Loc.Main.Source.SequenceQueue" xml:space="preserve"><value>Sequência, {0} faixa( s)</value></data>
+  <data name="Loc.Events.Status.NoScheduler" xml:space="preserve"><value>Não há agendador.</value></data>
+  <data name="Loc.Locution.NoData" xml:space="preserve"><value>Sem dados</value></data>
+  <data name="Loc.Plugins.Summary" xml:space="preserve"><value>{0} dos plugins {1} carregados com sucesso.</value></data>
+  <data name="Loc.Plugins.EmptySummary" xml:space="preserve"><value>0 de 0 plugins carregados.</value></data>
+  <data name="Loc.Plugins.NativeBass" xml:space="preserve"><value>BASE NATIVA</value></data>
+  <data name="Loc.Plugins.NoExtensions" xml:space="preserve"><value>(sem extensões)</value></data>
+  <data name="Loc.Plugins.Loaded" xml:space="preserve"><value>Carregado</value></data>
+  <data name="Loc.Plugins.Unavailable" xml:space="preserve"><value>Indisponível</value></data>
+  <data name="Loc.Splash.Starting" xml:space="preserve"><value>A começar...</value></data>
+  <data name="Loc.Splash.StartingRadioMaker" xml:space="preserve"><value>Iniciando o RadioMaker...</value></data>
+  <data name="Loc.Splash.InitializingAudioEngine" xml:space="preserve"><value>Inicializando o motor de áudio...</value></data>
+  <data name="Loc.Splash.InitializingBass" xml:space="preserve"><value>Inicializando BASS...</value></data>
+  <data name="Loc.Splash.LoadingFormatPlugins" xml:space="preserve"><value>A carregar os 'plugins' de formato...</value></data>
+  <data name="Loc.Splash.LoadingConfiguration" xml:space="preserve"><value>A carregar a configuração...</value></data>
+  <data name="Loc.Splash.RestoringWorkspace" xml:space="preserve"><value>Restaurando espaço de trabalho...</value></data>
+  <data name="Loc.Splash.PreparingInterface" xml:space="preserve"><value>Preparando interface...</value></data>
+  <data name="Loc.Splash.Ready" xml:space="preserve"><value>Pronto</value></data>
+  <data name="Loc.Splash.StartError" xml:space="preserve"><value>Erro de inicialização: {0}</value></data>
+  <data name="Loc.About.BuildDate.Unknown" xml:space="preserve"><value>desconhecido</value></data>
+  <data name="Loc.Main.Status.Ready" xml:space="preserve"><value>Pronto.</value></data>
+  <data name="Loc.Main.Confirm.StopEmergency.Title" xml:space="preserve"><value>Modo de parada de emergência</value></data>
+  <data name="Loc.Main.Confirm.StopEmergency.Message" xml:space="preserve"><value>O áudio de emergência está no ar. Deseja pará- lo? {0} {0} O cão de guarda ficará desativado e o operador terá de o ativar manualmente.</value></data>
+  <data name="Loc.Main.Confirm.Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Loc.Main.Confirm.Stop" xml:space="preserve"><value>Parar</value></data>
+  <data name="Loc.Locution.Status.NoData" xml:space="preserve"><value>Sem dados</value></data>
+  <data name="Loc.Locution.Tooltip.Unavailable" xml:space="preserve"><value>RMVoice não está disponível</value></data>
+  <data name="Loc.Locution.Tooltip.Playing" xml:space="preserve"><value>Reproduzindo locução...</value></data>
+  <data name="Loc.Locution.Tooltip.PlayClimate" xml:space="preserve"><value>Anunciar o clima</value></data>
+  <data name="Loc.Locution.Tooltip.PlayHour" xml:space="preserve"><value>Anunciar a hora</value></data>
+  <data name="Loc.Locution.Status.AlreadyPlaying" xml:space="preserve"><value>Já há uma locução em reprodução</value></data>
+  <data name="Loc.Demo.Header.Title" xml:space="preserve"><value>Visita de boas-vindas</value></data>
+  <data name="Loc.Demo.Header.Subtitle" xml:space="preserve"><value>Explore as funcionalidades do RadioMaker</value></data>
+  <data name="Loc.Demo.Playing" xml:space="preserve"><value>EM REPRODUÇÃO</value></data>
+  <data name="Loc.Demo.Counter.Audio" xml:space="preserve"><value>Faixa </value></data>
+  <data name="Loc.Demo.Counter.Of" xml:space="preserve"><value> de </value></data>
+  <data name="Loc.Demo.Button.Pause" xml:space="preserve"><value>Pausa</value></data>
+  <data name="Loc.Demo.Button.Resume" xml:space="preserve"><value>Continuar</value></data>
+  <data name="Loc.Demo.Button.Skip" xml:space="preserve"><value>Saltar</value></data>
+  <data name="Loc.Events.Status.Empty" xml:space="preserve"><value>Não há itens pendentes.</value></data>
+  <data name="Loc.Events.Status.Pending" xml:space="preserve"><value>{0} item(s) pendente(s) na(s) lista(s) ativa(s) {1}.</value></data>
+  <data name="Loc.Events.Status.DisabledLists" xml:space="preserve"><value> {0} lista( s) desativada( s).</value></data>
+  <data name="Loc.Carts.Status.Ready" xml:space="preserve"><value>O quadro do cartucho está pronto.</value></data>
+  <data name="Loc.FavoriteFolder.Status.Starting" xml:space="preserve"><value>Carregando...</value></data>
+  <data name="Loc.FavoriteFolder.Status.NoAudioFiles" xml:space="preserve"><value>Sem arquivos de áudio</value></data>
+  <data name="Loc.FileBrowser.Status.Starting" xml:space="preserve"><value>Navegue para uma pasta para ver seus arquivos.</value></data>
+  <data name="Loc.FileBrowser.Status.NoFiles" xml:space="preserve"><value>Nenhum arquivo</value></data>
+  <data name="Loc.Normalization.Status.Analyzing" xml:space="preserve"><value>Analisando os níveis...</value></data>
+  <data name="Loc.Normalization.Status.AnalysisComplete" xml:space="preserve"><value>Análise completa. Pico: {0:F2} dB, RMS: {1:F2} dB.</value></data>
+  <data name="Loc.Normalization.Status.AnalysisFailed" xml:space="preserve"><value>Não foi possível analisar o arquivo.</value></data>
+  <data name="Loc.Normalization.Description.Peak" xml:space="preserve"><value>Pico: traz o pico para o alvo enquanto preserva a dinâmica.</value></data>
+  <data name="Loc.Normalization.Description.Rms" xml:space="preserve"><value>RMS: corresponde ao ruído percebido entre os arquivos.</value></data>
+  <data name="Loc.Normalization.Status.Disabled" xml:space="preserve"><value>Normalização desativada.</value></data>
+  <data name="Loc.Normalization.Status.WaitingAnalysis" xml:space="preserve"><value>Normalização habilitada: espera pela análise.</value></data>
+  <data name="Loc.Normalization.Status.Active" xml:space="preserve"><value>Normalização habilitada: {0}.</value></data>
+  <data name="Loc.FileBrowser.Count.All" xml:space="preserve"><value>{0} arquivos</value></data>
+  <data name="Loc.FileBrowser.Count.Filtered" xml:space="preserve"><value>{0} de arquivos {1}</value></data>
+  <data name="Loc.FileBrowser.Filter.All" xml:space="preserve"><value>Todas as extensões</value></data>
+  <data name="Loc.FileBrowser.Filter.Playlists" xml:space="preserve"><value>.rmf — Playlists</value></data>
+  <data name="Loc.FileBrowser.Filter.Chainers" xml:space="preserve"><value>.rme — Encadeadores</value></data>
+  <data name="Loc.FileBrowser.Filter.Sequences" xml:space="preserve"><value>.tnd — Sequências</value></data>
+  <data name="Loc.FileBrowser.Filter.Scheduled" xml:space="preserve"><value>.rms — Programados</value></data>
+  <data name="Loc.FileBrowser.Filter.Carts" xml:space="preserve"><value>.rcb — Cartucheira</value></data>
+  <data name="Loc.Label.Locution.HourMinute" xml:space="preserve"><value>Hora e minutos</value></data>
+  <data name="Loc.Label.Locution.Climate" xml:space="preserve"><value>Temperatura e umidade</value></data>
+  <data name="Loc.Label.Locution.HourClimate" xml:space="preserve"><value>Hora, temperatura e umidade</value></data>
+  <data name="Loc.Label.PlaylistMode.Once" xml:space="preserve"><value>Uma vez</value></data>
+  <data name="Loc.Label.PlaylistMode.Loop" xml:space="preserve"><value>Repetir</value></data>
+  <data name="Loc.Label.PlaylistMode.Shuffle" xml:space="preserve"><value>Embaralhar</value></data>
+  <data name="Loc.Label.GeneratorOrder.Random" xml:space="preserve"><value>Aleatório</value></data>
+  <data name="Loc.Label.GeneratorOrder.Name" xml:space="preserve"><value>Alfabético pelo nome</value></data>
+  <data name="Loc.Label.GeneratorOrder.Path" xml:space="preserve"><value>Alfabético pelo caminho</value></data>
+  <data name="Loc.Label.EmergencySource.Prearmed" xml:space="preserve"><value>Playlist pré- carregada (.rmf)</value></data>
+  <data name="Loc.Label.EmergencySource.Folder" xml:space="preserve"><value>Pasta (embaralhamento)</value></data>
+  <data name="Loc.Label.EmergencySource.Hybrid" xml:space="preserve"><value>Híbrido (playlist e pasta)</value></data>
+  <data name="Loc.Label.Priority.Low" xml:space="preserve"><value>Baixo</value></data>
+  <data name="Loc.Label.Priority.Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Loc.Label.Priority.High" xml:space="preserve"><value>Alta</value></data>
+  <data name="Loc.Label.Priority.Air" xml:space="preserve"><value>AR</value></data>
+  <data name="Loc.Label.Spectrum.LogBands" xml:space="preserve"><value>Bandas</value></data>
+  <data name="Loc.Label.Spectrum.Waterfall" xml:space="preserve"><value>Cachoeira</value></data>
+  <data name="Loc.Label.Spectrum.Waveform" xml:space="preserve"><value>Forma de onda</value></data>
+  <data name="Loc.Main.Emergency.Tooltip.Active" xml:space="preserve"><value>EMERGÊNCIA ATIVA - Clique para parar</value></data>
+  <data name="Loc.Main.Emergency.Tooltip.Deactivate" xml:space="preserve"><value>desativar o modo de emergência</value></data>
+  <data name="Loc.Main.Emergency.Tooltip.Activate" xml:space="preserve"><value>Ativar o modo de emergência</value></data>
+  <data name="Loc.Main.Error.NoOutputBus" xml:space="preserve"><value>Nenhum barramento de saída está disponível.</value></data>
+  <data name="Loc.Notes.Untitled" xml:space="preserve"><value>Sem título</value></data>
+  <data name="Loc.PlaylistTrackEditor.Header" xml:space="preserve"><value>Editar a faixa da playlist</value></data>
+  <data name="Loc.Schedule.EveryDay" xml:space="preserve"><value>Todos os dias</value></data>
+  <data name="Loc.Label.Interruption.Stop" xml:space="preserve"><value>Parar</value></data>
+  <data name="Loc.Label.Interruption.Pause" xml:space="preserve"><value>Pausa</value></data>
+  <data name="Loc.Label.Interruption.AutoResume" xml:space="preserve"><value>Pausar e retomar</value></data>
+  <data name="Loc.Label.Module.Cart" xml:space="preserve"><value>Cartucheira</value></data>
+  <data name="Loc.Label.Module.Playlist" xml:space="preserve"><value>Playlists</value></data>
+  <data name="Loc.Label.Module.Scheduler" xml:space="preserve"><value>Programados</value></data>
+  <data name="Loc.Label.Module.FileManager" xml:space="preserve"><value>Gerenciador de arquivos</value></data>
+  <data name="Loc.Label.Module.FavoriteFolder" xml:space="preserve"><value>Pastas favoritas</value></data>
+  <data name="Loc.Label.Module.Manual" xml:space="preserve"><value>Reprodução manual</value></data>
+  <data name="Loc.Label.Module.AutoDj" xml:space="preserve"><value>AutoDJ</value></data>
+  <data name="Loc.Label.FileKind.CartBoard" xml:space="preserve"><value>CARTUCHEIRA</value></data>
+  <data name="Loc.Label.FileKind.ScheduledList" xml:space="preserve"><value>PROGRAMADOS</value></data>
+  <data name="Loc.Label.FileKind.Chainers" xml:space="preserve"><value>ENCADENADORES</value></data>
+  <data name="Loc.Label.PlaylistTrack.MixNone" xml:space="preserve"><value>(sem mistura)</value></data>
+  <data name="Loc.Label.Tanda.NoDelay" xml:space="preserve"><value>Sem atraso</value></data>
+  <data name="Loc.Label.Tanda.Delay" xml:space="preserve"><value>Atraso {0:F1} s</value></data>
+  <data name="Loc.Label.Tanda.Duration" xml:space="preserve"><value>Duração: {0}</value></data>
+  <data name="Loc.Label.Tanda.RmWaveProject" xml:space="preserve"><value>PROJETO RMWave</value></data>
+  <data name="Loc.Fade.Status.Disabled" xml:space="preserve"><value>Desapareça automaticamente desativado.</value></data>
+  <data name="Loc.Fade.Status.Waiting" xml:space="preserve"><value>Fade automático: {0} (aplica- se à próxima reprodução).</value></data>
+  <data name="Loc.Fade.Status.Applied" xml:space="preserve"><value>Fade automático: {0} aplicado ao canal atual.</value></data>
+  <data name="Loc.Fade.Crossfade.Active" xml:space="preserve"><value>Crossfade ativo: {0} entre cartuchos.</value></data>
+  <data name="Loc.Fade.Crossfade.Disabled" xml:space="preserve"><value>Crossfade desativado: os cartuchos sobrepõem- se.</value></data>
+  <data name="Loc.Label.Locution.DurationEstimated" xml:space="preserve"><value>Duração estimada: {0}</value></data>
+  <data name="Loc.Label.Locution.DurationUnknown" xml:space="preserve"><value>Anúncio de voz (duração desconhecida)</value></data>
+  <data name="Loc.Label.Audio.Duration" xml:space="preserve"><value>Duração: {0}</value></data>
+  <data name="Loc.Label.Locution.Prefix" xml:space="preserve"><value>Locução: {0}</value></data>
+  <data name="Loc.Label.Locution.Weather" xml:space="preserve"><value>Clima</value></data>
+  <data name="Loc.Label.Locution.TimeWeather" xml:space="preserve"><value>Hora e clima</value></data>
+  <data name="Loc.Label.PlaylistTrack.MixLocutionPrefix" xml:space="preserve"><value>Voz: </value></data>
+  <data name="Loc.Label.Locution.Default" xml:space="preserve"><value>Locução</value></data>
+  <data name="Loc.Main.Next.Resuming" xml:space="preserve"><value>será retomado</value></data>
+  <data name="Loc.Main.Source.Manual" xml:space="preserve"><value>MANUAL</value></data>
+  <data name="Loc.Main.Source.Scheduler" xml:space="preserve"><value>PROGRAMADOS</value></data>
+  <data name="Loc.Main.Source.Playlist" xml:space="preserve"><value>PLAYLIST</value></data>
+  <data name="Loc.Main.Source.AutoDj" xml:space="preserve"><value>AUTODJ</value></data>
+  <data name="Loc.Main.Source.Cart" xml:space="preserve"><value>CART BOARD</value></data>
+  <data name="Loc.Main.Source.Demo" xml:space="preserve"><value>DEMO</value></data>
+  <data name="Loc.Main.Source.Locution" xml:space="preserve"><value>VOZ</value></data>
+  <data name="Loc.Main.Source.HourWeather" xml:space="preserve"><value>Tempo / tempo</value></data>
+  <data name="Loc.Tabs.Default.Scheduled" xml:space="preserve"><value>Programados {0}</value></data>
+  <data name="Loc.Tabs.Default.Sequence" xml:space="preserve"><value>Sequência {0}</value></data>
+  <data name="Loc.Tabs.Default.Playlist" xml:space="preserve"><value>Playlist {0}</value></data>
+  <data name="Loc.About.Description" xml:space="preserve"><value>Software de automação de rádio multiplataforma. Reprodução agendada, placa de cartucho, sequências, playlists e análise de áudio em um ambiente profissional.</value></data>
+  <data name="Loc.About.Copyright" xml:space="preserve"><value>© {0} RadioMaker. Todos os direitos reservados.</value></data>
+  <data name="Loc.About.VersionPrefix" xml:space="preserve"><value>Versão {0}</value></data>
+  <data name="Loc.About.BuildPrefix" xml:space="preserve"><value>Compilar {0}</value></data>
+  <data name="Loc.About.Group.Framework" xml:space="preserve"><value>Quadro e IU</value></data>
+  <data name="Loc.About.Group.Mvvm" xml:space="preserve"><value>MVM e serviços públicos</value></data>
+  <data name="Loc.About.Group.Audio" xml:space="preserve"><value>Motor de áudio</value></data>
+  <data name="Loc.About.Group.Reports" xml:space="preserve"><value>Relatórios e exportação</value></data>
+  <data name="Loc.About.Dependency.Avalonia" xml:space="preserve"><value>Estrutura de interface multiplataforma para .NET.</value></data>
+  <data name="Loc.About.Dependency.AvaloniaDesktop" xml:space="preserve"><value>Infraestrutura de área de trabalho para Avalonia.</value></data>
+  <data name="Loc.About.Dependency.Fluent" xml:space="preserve"><value>Tema Fluente para Avalonia.</value></data>
+  <data name="Loc.About.Dependency.Inter" xml:space="preserve"><value>Inter font empacotado para Avalonia.</value></data>
+  <data name="Loc.About.Dependency.Diagnostics" xml:space="preserve"><value>Ferramentas de diagnóstico e DevTools para Avalonia.</value></data>
+  <data name="Loc.About.Dependency.Mvvm" xml:space="preserve"><value>Utilitários MVVM: ObservávelProperty, RelayCommand e muito mais.</value></data>
+  <data name="Loc.About.Dependency.MaterialIcons" xml:space="preserve"><value>Materiais Ícones de design para Avalonia.</value></data>
+  <data name="Loc.About.Dependency.Bass" xml:space="preserve"><value>Cross-platform motor de áudio nativo por Un4seen Developments. Livre para uso pessoal e educacional; uso comercial requer uma licença.</value></data>
+  <data name="Loc.About.Dependency.ManagedBass" xml:space="preserve"><value>Embalagem .NET cross-platform para a biblioteca BASS.</value></data>
+  <data name="Loc.About.Dependency.BassFx" xml:space="preserve"><value>Add-on de efeitos de áudio (EQ, reverb, e eco) para BASS.</value></data>
+  <data name="Loc.About.Dependency.Flac" xml:space="preserve"><value>FLAC descodificando add-on para BASS.</value></data>
+  <data name="Loc.About.Dependency.Aac" xml:space="preserve"><value>AAC / M4A decodificação add-on para BASS.</value></data>
+  <data name="Loc.About.Dependency.Opus" xml:space="preserve"><value>Opus decodificando add-on para BASS.</value></data>
+  <data name="Loc.About.Dependency.WavPack" xml:space="preserve"><value>Add-on de decodificação WavPack para BASS.</value></data>
+  <data name="Loc.About.Dependency.TagLib" xml:space="preserve"><value>Lê e escreve tags de áudio (ID3, Vorbis, FLAC, MP4, APE).</value></data>
+  <data name="Loc.About.Dependency.ClosedXml" xml:space="preserve"><value>Cria e edita arquivos Excel (.xlsx).</value></data>
+  <data name="Loc.About.Dependency.QuestPdf" xml:space="preserve"><value>Geração de documentos PDF. Licença Comunidade Livre para projetos com receita anual abaixo de USD 1 milhão.</value></data>
+  <data name="Loc.About.License.Bass" xml:space="preserve"><value>Livre (não comercial)</value></data>
+  <data name="Loc.About.License.QuestPdf" xml:space="preserve"><value>Licença Comunitária</value></data>
+  <data name="Loc.About.Link.Avalonia" xml:space="preserve"><value>Sítio Web da Avalonia</value></data>
+  <data name="Loc.About.Link.Bass" xml:space="preserve"><value>BASS (Un4seen)</value></data>
+  <data name="Loc.About.Link.DotNet" xml:space="preserve"><value>.NET 8</value></data>
+  <data name="Loc.FileBrowser.Status.FavoriteRemoved" xml:space="preserve"><value>Removido dos favoritos: {0}</value></data>
+  <data name="Loc.FileBrowser.Status.FavoriteRemoveFailed" xml:space="preserve"><value>Não foi possível remover dos favoritos.</value></data>
+  <data name="Loc.Main.Error.SchedulerStart" xml:space="preserve"><value>Não foi possível iniciar o agendamento: {0}</value></data>
+  <data name="Loc.Dialog.SelectAudioFile" xml:space="preserve"><value>Selecionar arquivo de áudio</value></data>
+  <data name="Loc.Dialog.SelectMixAudioFile" xml:space="preserve"><value>Selecionar o arquivo de áudio mix</value></data>
+  <data name="Loc.RMWaveLauncher.PathEmpty" xml:space="preserve"><value>O caminho está vazio.</value></data>
+  <data name="Loc.RMWaveLauncher.InvalidProject" xml:space="preserve"><value>Este não é um projeto RMW: {0}</value></data>
+  <data name="Loc.RMWaveLauncher.FileMissing" xml:space="preserve"><value>Arquivo não encontrado: {0}</value></data>
+  <data name="Loc.RMWaveLauncher.AddonMissing" xml:space="preserve"><value>O RMWave não foi encontrado. Verifique se está em Addons/RMWave/.</value></data>
+  <data name="Loc.RMWaveLauncher.OpenError" xml:space="preserve"><value>Erro ao abrir o RMWave: {0}</value></data>
+  <data name="Loc.Views.FavoriteDialog.DefaultNamePlaceholder" xml:space="preserve"><value>Deixe em branco para usar o nome da pasta</value></data>
+  <data name="Loc.Views.FavoriteDialog.SavedAs" xml:space="preserve"><value>Será salvo como: </value></data>
+  <data name="Loc.Views.FavoriteDialog.EmptyName" xml:space="preserve"><value>(sem nome)</value></data>
+  <data name="Loc.Controls.Scheduler.QueueCount" xml:space="preserve"><value>({0} item(s)</value></data>
+  <data name="Loc.Main.SelectedBus" xml:space="preserve"><value>Saída: {0}</value></data>
+  <data name="Loc.PlaylistGenerator.Warning.ReplaceExisting" xml:space="preserve"><value>A playlist atual tem as faixas {0}. Elas serão substituídas pelas faixas geradas.</value></data>
+  <data name="Loc.RMVoice.StatusIndicator.Playing" xml:space="preserve"><value>REPRODUZINDO</value></data>
+  <data name="Loc.ScheduledItem.Sequence.LegacySummary" xml:space="preserve"><value>(sequência incorporada legada) {0} faixa(s) — {1} ativa</value></data>
+  <data name="Loc.Main.Error.EngineInitialization" xml:space="preserve"><value>Não foi possível inicializar o motor de áudio: {0}</value></data>
+  <data name="Loc.Tabs.Events" xml:space="preserve"><value>Eventos</value></data>
+  <data name="Loc.Tabs.FileManager" xml:space="preserve"><value>Gerenciador de arquivos</value></data>
+  <data name="Loc.Carts.DefaultBoardName" xml:space="preserve"><value>Cartucheira</value></data>
+  <data name="Loc.Toolbar.AutoDJ.Disable" xml:space="preserve"><value>desativar o AutoDJ</value></data>
+  <data name="Loc.Toolbar.AutoDJ.ActivatePrepared" xml:space="preserve"><value>Iniciar a playlist AutoDJ preparada</value></data>
+  <data name="Loc.Toolbar.AutoDJ.Generate" xml:space="preserve"><value>Gerar uma playlist AutoDJ</value></data>
+  <data name="Loc.Toolbar.Ducking.Disable" xml:space="preserve"><value>desativar o desvio do microfone</value></data>
+  <data name="Loc.Toolbar.Ducking.Enable" xml:space="preserve"><value>Ativar o desvio do microfone</value></data>
+  <data name="Loc.Controls.Events.PendingToday" xml:space="preserve"><value>Até hoje ({0}, {1})</value></data>
+  <data name="Loc.Controls.Events.PendingTomorrow" xml:space="preserve"><value>Até amanhã ({0}, {1})</value></data>
+  <data name="Loc.Controls.Events.PendingDate" xml:space="preserve"><value>Na pendência de {0}, {1}</value></data>
+  <data name="Loc.Tips.RMVoice" xml:space="preserve"><value>Habilite o complemento RMVoice para configurar o tempo e os anúncios meteorológicos.</value></data>
+  <data name="Loc.Tips.RMWave" xml:space="preserve"><value>Crie projetos multitrack com o complemento RMWave e reproduza-os diretamente do RadioMaker.</value></data>
+  <data name="Loc.Tips.Crossfade" xml:space="preserve"><value>Ative o crossfade em Definições → Fade para transições suaves entre faixas da Playlist.</value></data>
+  <data name="Loc.Tips.DragDrop" xml:space="preserve"><value>Arraste arquivos do Gerenciador de arquivos para qualquer guia para adicioná-los rapidamente.</value></data>
+  <data name="Loc.Tips.ContextMenu" xml:space="preserve"><value>Clique com o botão direito de um item para editar suas propriedades e veja mais opções.</value></data>
+  <data name="Loc.Tips.FavoriteFolders" xml:space="preserve"><value>Salve pastas favoritas para acesso rápido do painel direito.</value></data>
+  <data name="Loc.Tips.Exclusivity" xml:space="preserve"><value>Configure as políticas de exclusividade para impedir que módulos no mesmo barramento sejam reproduzidos ao mesmo tempo.</value></data>
+  <data name="Loc.Tips.Emergency" xml:space="preserve"><value>Ative o modo de emergência nas Configurações para evitar silêncio no ar.</value></data>
+  <data name="Loc.Tips.AudioTags" xml:space="preserve"><value>Clique com o botão direito de um arquivo de áudio para editar suas tags (ID3, FLAC, M4A, OGG).</value></data>
+  <data name="Loc.Tips.PlaylistGenerator" xml:space="preserve"><value>Use Playlist Generator para construir listas automaticamente por duração ou contagem de faixas.</value></data>
+  <data name="Loc.Tips.Notes" xml:space="preserve"><value>Notas são salvas automaticamente para que você não perca suas ideias.</value></data>
+  <data name="Loc.Tips.OutputBuses" xml:space="preserve"><value>Crie vários barramentos de saída para usar a pré-escuta nos fones enquanto a transmissão continua no ar.</value></data>
+  <data name="Loc.Tips.AnalysisCache" xml:space="preserve"><value>A análise de aparamento e normalização é armazenada em cache por arquivo, então a segunda reprodução é instantânea.</value></data>
+  <data name="Loc.Tips.Equalizer" xml:space="preserve"><value>Configure o EQ de 10 bandas e salve suas próprias presets.</value></data>
+  <data name="Loc.Tips.CartBuses" xml:space="preserve"><value>Cada aba da Cartucheira tem seu próprio barramento de saída para separar o áudio no ar da pré-escuta.</value></data>
+  <data name="Loc.Tips.ScheduledLists" xml:space="preserve"><value>Use o interruptor na barra superior para ativar ou desativar cada lista agendada.</value></data>
+  <data name="Loc.Tips.PlaylistCrossfade" xml:space="preserve"><value>O crossfade da faixa da playlist usa a duração configurada nas configurações do Fade.</value></data>
+  <data name="Loc.Tips.DisableScheduledList" xml:space="preserve"><value>desativar uma lista agendada enquanto a prepara para impedir que ela dispare.</value></data>
+  <data name="Loc.Tips.EmergencyBeep" xml:space="preserve"><value>Defina um sinal de emergência em todas as faixas N para tornar o alerta fácil de notar.</value></data>
+  <data name="Loc.Tips.PlaylistInterrupt" xml:space="preserve"><value>Quando um item agendado interrompe uma Playlist, pule para a próxima faixa em vez de continuar.</value></data>
+  <data name="Loc.Vst3Air.Title" xml:space="preserve"><value>VST3 no ar</value></data>
+  <data name="Loc.Vst3Air.Description" xml:space="preserve"><value>Copiar plugins .vst3 para esta pasta. A cadeia é executada em ordem em tudo que o RadioMaker envia para o dispositivo físico no ar.</value></data>
+  <data name="Loc.Vst3Air.Add" xml:space="preserve"><value>Adicionar à cadeia</value></data>
+  <data name="Loc.Vst3Air.Scan" xml:space="preserve"><value>Analisar novamente</value></data>
+  <data name="Loc.Vst3Air.Apply" xml:space="preserve"><value>Salvar e aplicar</value></data>
+  <data name="Loc.Vst3Air.Scanning" xml:space="preserve"><value>Verificando plug- ins VST3...</value></data>
+  <data name="Loc.Vst3Air.CatalogReady" xml:space="preserve"><value>Disponível: {0} · Rejeitado: {1}</value></data>
+  <data name="Loc.Vst3Air.CatalogFailed" xml:space="preserve"><value>Não foi possível verificar a pasta VST3.</value></data>
+  <data name="Loc.Vst3Air.Inactive" xml:space="preserve"><value>Sem efeitos VST3 no ar.</value></data>
+  <data name="Loc.Vst3Air.Loading" xml:space="preserve"><value>Preparando a cadeia VST3 no ar...</value></data>
+  <data name="Loc.Vst3Air.Active" xml:space="preserve"><value>Cadeia VST3 aplicada ao dispositivo no ar.</value></data>
+  <data name="Loc.Vst3Air.Bypassed" xml:space="preserve"><value>O áudio original está a tocar.</value></data>
+  <data name="Loc.Vst3Air.WorkerFailed" xml:space="preserve"><value>O processo VST3 parou. O áudio original está a ser reproduzido. Use Salvar e aplique para tentar novamente.</value></data>
+  <data name="Loc.Vst3Air.Fallback" xml:space="preserve"><value>O processamento falhou o prazo. O áudio original está a ser reproduzido.</value></data>
+  <data name="Loc.Vst3Air.Unavailable" xml:space="preserve"><value>Não foi possível habilitar a cadeia VST3. O áudio original está sendo reproduzido.</value></data>
+  <data name="Loc.Vst3Air.NoDevice" xml:space="preserve"><value>O dispositivo no ar não está disponível.</value></data>
+  <data name="Loc.Vst3Air.SaveFailed" xml:space="preserve"><value>Não foi possível salvar a cadeia VST3.</value></data>
+  <data name="Loc.Vst3Air.Parameters" xml:space="preserve"><value>Parâmetros...</value></data>
+  <data name="Loc.Vst3Air.SaveParameters" xml:space="preserve"><value>Gravar parâmetros</value></data>
+  <data name="Loc.Vst3Air.Editing" xml:space="preserve"><value>O editor de parâmetros está aberto.</value></data>
+  <data name="Loc.Vst3Air.ParametersPending" xml:space="preserve"><value>Os parâmetros estão prontos. Use Salvar e aplicar para levá-los no ar.</value></data>
+  <data name="Loc.Vst3Air.EditFailed" xml:space="preserve"><value>Não foi possível abrir o editor VST3. Verifique se a ponte VST3 está atualizada.</value></data>
+  <data name="Loc.Vst3Air.EditSaveFailed" xml:space="preserve"><value>Não foi possível gravar os parâmetros deste plugin.</value></data>
+  <data name="Loc.Vst3Air.LiveTooltip" xml:space="preserve"><value>Abra os efeitos VST3 processando o sinal no ar</value></data>
+  <data name="Loc.Vst3Air.EditingLive" xml:space="preserve"><value>A editar o efeito no ar ao vivo.</value></data>
+  <data name="Loc.Vst3Air.CloseEditor" xml:space="preserve"><value>Fechar</value></data>
+</root>

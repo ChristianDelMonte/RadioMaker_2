@@ -49,10 +49,15 @@
                             <TextBlock Text="{DynamicResource Loc.Controls.VuMeter.Orientation}"
                                        FontSize="11"
                                        Foreground="{DynamicResource FgSecondary}" />
-                            <ComboBox SelectedItem="{Binding Settings.Orientation}"
-                                      ItemsSource="{Binding AvailableOrientations}"
+                            <ComboBox SelectedValueBinding="{ReflectionBinding Tag}"
+                                      SelectedValue="{Binding Settings.Orientation, Mode=TwoWay}"
                                       FontSize="11"
-                                      HorizontalAlignment="Stretch" />
+                                      HorizontalAlignment="Stretch">
+                                <ComboBoxItem Tag="{x:Static controls:VuMeterOrientation.Vertical}" Content="Vertical" />
+                                <ComboBoxItem Tag="{x:Static controls:VuMeterOrientation.Horizontal}" Content="Horizontal" />
+                                <ComboBoxItem Tag="{x:Static controls:VuMeterOrientation.Centered}"
+                                              Content="{DynamicResource Loc.Controls.VuMeter.Centered}" />
+                            </ComboBox>
                         </StackPanel>
 
                         <Separator />

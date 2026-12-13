@@ -1,5 +1,5 @@
 using System.Text.Json;
-using System.Globalization;
+using RadioMaker.Localization;
 
 namespace RMVoice.UI.Localization;
 
@@ -26,9 +26,8 @@ internal static class SharedLanguageSettings
             {
                 using var document = JsonDocument.Parse(File.ReadAllText(path));
                 if (document.RootElement.TryGetProperty("Language", out var language) &&
-                    language.ValueKind == JsonValueKind.String &&
-                    language.GetString() is "en" or "es")
-                    configured = language.GetString();
+                    language.ValueKind == JsonValueKind.String)
+                    configured = UiLanguages.Normalize(language.GetString());
             }
         }
         catch
@@ -38,20 +37,19 @@ internal static class SharedLanguageSettings
 
         if (configured is not null) return configured;
 
-        var detected = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        if (detected is not ("en" or "es")) detected = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
-        var initialLanguage = detected == "es" ? "es" : "en";
+        var initialLanguage = UiLanguages.DetectSystemLanguage();
         SaveLanguage(initialLanguage);
         return initialLanguage;
     }
 
     public static void SaveLanguage(string language)
     {
-        if (language is not ("en" or "es")) return;
+        var normalized = UiLanguages.Normalize(language);
+        if (normalized is null) return;
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
-            File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new { Language = language }));
+            File.WriteAllText(SettingsPath, JsonSerializer.Serialize(new { Language = normalized }));
         }
         catch { }
     }

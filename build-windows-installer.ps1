@@ -21,8 +21,14 @@ if (-not $MakeNsisPath) {
             Select-Object -First 1
     }
 }
+if ($MakeNsisPath -and (Test-Path -LiteralPath $MakeNsisPath -PathType Container)) {
+    $MakeNsisPath = @('makensis.exe', 'Bin/makensis.exe') |
+        ForEach-Object { Join-Path $MakeNsisPath $_ } |
+        Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+        Select-Object -First 1
+}
 if (-not $MakeNsisPath -or -not (Test-Path -LiteralPath $MakeNsisPath -PathType Leaf)) {
-    throw 'Instalá NSIS (https://nsis.sourceforge.io/Download) o indicá la ruta a makensis.exe con -MakeNsisPath.'
+    throw 'Instalá NSIS (https://nsis.sourceforge.io/Download) o indicá su carpeta o makensis.exe con -MakeNsisPath.'
 }
 $MakeNsisPath = (Resolve-Path -LiteralPath $MakeNsisPath).Path
 

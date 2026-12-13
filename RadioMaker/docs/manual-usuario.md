@@ -18,11 +18,15 @@ Los complementos incluidos en el paquete amplían sus funciones:
 
 ## 2. Primeros pasos
 
-En el primer inicio puede elegir español o inglés. Si cierra el selector sin
-elegir, RadioMaker usa español cuando detecta el sistema en español e inglés
-para los demás idiomas. La presentación inicial reproduce el audio del idioma
-elegido y se muestra una vez por perfil de usuario. Después puede cambiar el
-idioma desde **Configuración**.
+RadioMaker y sus tres complementos ofrecen **Español**, **English** y **Português (Brasil)**. RadioMaker solicita el idioma una sola vez, antes de mostrar la pantalla de inicio. Si cierra el selector, la aplicación usa el idioma del sistema cuando está disponible y, en los demás casos, inicia en inglés. Para cambiarlo después, abra **Configuración → Idioma de la interfaz**.
+
+Cada complemento recuerda su propia selección.
+
+- **RMVoice** inicia con el idioma del sistema. Use el selector situado junto al botón de tema, encima de los perfiles de voz.
+- **RMWave** inicia con el idioma del sistema. Abra el menú **Idioma** y elija **Português (Brasil)**, **English** o **Español**.
+- **RMCast** usa el idioma de RadioMaker al abrirse desde **Complementos** y el del sistema al ejecutarse por separado. El idioma que elija en la parte superior de RMCast tendrá prioridad en los próximos inicios.
+
+La presentación se reproduce una vez por perfil de usuario. Con la interfaz en portugués, la presentación y las locuciones predeterminadas de hora y clima de RMVoice se escuchan en español. Los perfiles personalizados usan sus propias grabaciones.
 
 ### 2.1 Revisar la salida de audio
 
@@ -157,12 +161,15 @@ Cart es una botonera para disparar audios directamente. Cada botón puede tener 
 
 ![RadioMaker Carts](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Carts.jpg)
 
-- Use **Editar** en un botón para asignar o cambiar el archivo y sus opciones.
-- Seleccione un botón y use **Reproducir** para lanzarlo.
-- Use **Detener todos** para detener los audios disparados desde la botonera.
-- Active o desactive el crossfade entre Carts desde la barra de herramientas o desde configuracion.
-- Elija la salida desde el selector de bus del Cart.
-- Haga clic derecho en un botón para editarlo, cambiar sus tags, abrir su proyecto en RMWave, reproducirlo, detenerlo o limpiar su asignación.
+El número de la esquina superior izquierda identifica cada botón. La numeración empieza en 1 y avanza de izquierda a derecha, fila por fila. Los botones vacíos muestran **+** y no tienen ayuda emergente.
+
+1. Arrastre un archivo desde el **Explorador de archivos** hasta un botón o haga clic derecho y elija **Editar**. Si arrastra otro archivo al mismo botón, reemplazará el audio.
+2. Consulte la duración en la esquina inferior izquierda, ahora con letra más grande. Pase el puntero sobre el botón para ver la ruta del archivo.
+3. Haga doble clic en el botón para reproducir o detener el audio. También puede seleccionarlo y usar **Reproducir el botón seleccionado**. Use **Detener todos los botones** para detener toda la botonera.
+4. Para limpiar un Cart, pulse la **X** de la esquina superior derecha o haga clic derecho y elija **Limpiar botón**. Se quitan la asignación y la etiqueta, y el archivo original se conserva en el disco. Vuelve a aparecer el **+** y desaparece la ayuda emergente.
+5. Guarde la botonera como archivo `.rcb` para conservar los cambios.
+
+El menú contextual también permite editar los tags del audio o abrir un proyecto `.rmw` en RMWave. Active o desactive el crossfade entre Carts desde la barra de herramientas o desde **Configuración**. Elija la salida con el selector de bus de la botonera.
 
 Puede mantener más de una botonera abierta en pestañas. Los Carts no reciben inserciones de Encadenadores.
 
@@ -180,6 +187,13 @@ En el panel central inferior:
 ![RadioMaker Spectrum Modo 4](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Spectrum_4.jpg)
 
 El panel superior muestra el audio actual y el siguiente. El mini visualizador y el VU siguen la fuente activa, incluidas las locuciones RMVoice cuando hay un stream disponible.
+
+Haga clic derecho sobre el **VU Meter** del panel superior para cambiar de vista. El menú marca la vista activa y RadioMaker la recuerda al reiniciar.
+
+- **Vista clásica** muestra dos barras, una encima de la otra. Ambas crecen de izquierda a derecha.
+- **Vista centrada** muestra ambos canales en una sola fila. Desde el centro, el izquierdo crece hacia la izquierda y el derecho hacia la derecha. Los niveles más altos quedan en los extremos.
+
+En **Configuración → VU Meter → Orientación**, seleccione **Vista centrada** para probarla con los estilos **Console**, **LedSegments** o **Minimal**. La opción **Vertical** se aplica a la vista previa. El panel superior muestra la vista clásica al elegir **Vertical** u **Horizontal**.
 
 Abra **Configuración** para ajustar:
 

@@ -32,6 +32,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\RMVoice.Core\RMVoice.Core.csproj" />
+    <Compile Include="../../../RadioMaker/src/RadioMaker.UI/Localization/UiLanguages.cs" Link="Localization/UiLanguages.cs" />
   </ItemGroup>
 
   <ItemGroup>

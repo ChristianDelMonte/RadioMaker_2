@@ -11,7 +11,7 @@
 
 Suite completa de automatización de radio multiplataforma, compuesta por
 **RadioMaker** como aplicación principal y los complementos **RMVoice** para
-locuciones y **RMWave** para edición multipista. Los tres proyectos se
+locuciones, **RMWave** para edición multipista y **RMCast** para transmisión. Se
 distribuyen juntos en un mismo paquete. Escrita en **C# / .NET 8** con
 **Avalonia UI** para Windows, Linux y macOS.
 
@@ -30,7 +30,8 @@ distribuyen juntos en un mismo paquete. Escrita en **C# / .NET 8** con
   - [RadioMaker (motor principal)](#radiomaker-motor-principal)
   - [RMVoice (addon de locuciones)](#rmvoice-addon-de-locuciones)
   - [RMWave (addon de edición multipista)](#rmwave-addon-de-edición-multipista)
-- [Manual de usuario](RadioMaker/docs/manual-usuario.md)
+  - [RMCast (addon de transmisión)](#rmcast-addon-de-transmisión)
+- [Manual de usuario](../RadioMaker/docs/manual-usuario.md)
 - [Arquitectura del proyecto](#-arquitectura-del-proyecto)
 - [Requisitos del sistema](#-requisitos-del-sistema)
 - [Compilación](#-compilación)
@@ -129,7 +130,7 @@ persistente.
   el procesamiento.
 - **Edición VST3 en vivo** desde el botón **VST3** junto al indicador **Aire**.
   Los ajustes se escuchan durante la reproducción y se guardan al cerrar el
-  editor. [Configurar y usar VST3](RadioMaker/docs/manual-usuario.md#efectos-vst3-en-aire)
+  editor. [Configurar y usar VST3](../RadioMaker/docs/manual-usuario.md#efectos-vst3-en-aire)
 
 #### 🎚️ Visualización
 
@@ -137,6 +138,8 @@ persistente.
   - **Console**: barra continua con degradé verde/ámbar/rojo.
   - **LED Segments**: LEDs discretos, estilo hardware de radio.
   - **Minimal**: barra redondeada compacta.
+  - Haga clic derecho sobre el VU del panel superior para elegir **Vista clásica** o **Vista centrada**. La clásica muestra dos barras, una encima de la otra. En la centrada, el canal izquierdo crece desde el centro hacia la izquierda y el derecho hacia la derecha. RadioMaker recuerda la vista elegida.
+  - Pruebe la orientación con cualquiera de los tres estilos en **Configuración → VU Meter → Orientación**.
 - **Analizador de espectro** con 4 modos:
   - **FFT**: espectro de frecuencia clásico.
   - **Log Bands**: 28 bandas logarítmicas estilo ecualizador.
@@ -161,7 +164,9 @@ persistente.
   - Botones con audio, label, color, hotkey, volumen, loop y notas.
   - Reproducción independiente y simultánea de varios botones.
   - Modo crossfade entre botones (fade-out del actual + fade-in del nuevo).
-  - Drag & drop de archivos sobre cualquier botón.
+  - Cada botón tiene su número arriba a la izquierda. La numeración empieza en 1 y avanza de izquierda a derecha por fila. Los botones vacíos muestran **+** y no tienen ayuda emergente.
+  - Arrastre un archivo a un botón para asignar o reemplazar el audio. La duración aparece con letra más grande y, al pasar el puntero, se muestra la ruta del archivo.
+  - Pulse la **X** de arriba a la derecha o use el clic derecho y elija **Limpiar botón**. Se quita la asignación y se conserva el archivo original.
   - Persistencia en `.rcb` (JSON).
 - **Editor de TAGs de audio** integrado:
   - Lectura y escritura de metadatos (ID3v1, ID3v2, Vorbis, FLAC, MP4, APE).
@@ -321,11 +326,15 @@ reproducen como archivos comunes en RadioMaker.
 
 ---
 
+### RMCast (addon de transmisión)
+
+- Transmite en MP3 a un servidor Icecast o SHOUTcast 2 con reconexión automática.
+- Desde **Complementos > RMCast** transmite la mezcla del dispositivo de Aire después de los efectos. Como aplicación independiente usa una entrada de audio del sistema.
+- Interfaz en español, inglés y portugués de Brasil con temas claro y oscuro. [Configuración y uso de RMCast](../RadioMaker/docs/manual-usuario.md#16-rmcast-transmisión).
+
 ## 🏗️ Arquitectura y estructura del repositorio
 
-Los tres proyectos viven en **un único repositorio**. RadioMaker es la
-aplicación principal; RMVoice y RMWave tienen motores Core referenciados por
-RadioMaker y aplicaciones UI propias que se empaquetan como complementos.
+Los cuatro proyectos viven en **un único repositorio**. RMVoice y RMWave tienen motores Core referenciados por RadioMaker. RMCast recibe la mezcla de Aire a través de una conexión local entre procesos.
 
 ```text
 RadioMaker_2/                              ← raíz del repositorio
@@ -371,6 +380,11 @@ RadioMaker_2/                              ← raíz del repositorio
 │   │   ├── RMWave.Core/                    ← timeline, mezcla y grabación
 │   │   └── RMWave.UI/                      ← editor y controles visuales
 │   └── RMWave.slnx
+├── RMCast/                                 ← addon de transmisión
+│   ├── src/
+│   │   ├── RMCast.Core/                    ← entrada, codificación y envío
+│   │   └── RMCast.UI/                      ← aplicación independiente
+│   └── RMCast.slnx
 ├── distribution/                           ← guías por plataforma
 ├── imagenes/                               ← imágenes del README y marca
 ├── build-windows.ps1                       ← empaquetado Windows
@@ -411,6 +425,8 @@ configuración.
 | `RMVoice.UI` | `RMVoice` | Ejecutable | `RMVoice.exe` (Win) / `RMVoice` (Linux/Mac) |
 | `RMWave.Core` | `RMWave.Core` | Biblioteca | `RMWave.Core.dll` |
 | `RMWave.UI` | `RMWave` | Ejecutable | `RMWave.exe` (Win) / `RMWave` (Linux/Mac) |
+| `RMCast.Core` | `RMCast.Core` | Biblioteca | `RMCast.Core.dll` |
+| `RMCast.UI` | `RMCast` | Ejecutable | `RMCast.exe` (Win) / `RMCast` (Linux/Mac) |
 
 ### Integración entre proyectos
 
@@ -421,6 +437,7 @@ configuración.
 - Los motores Core se incluyen como dependencias de RadioMaker. Las
   aplicaciones UI (`RMVoice.exe`, `RMWave.exe`) se publican en
   `Addons/RMVoice/` y `Addons/RMWave/` dentro del paquete distribuible.
+- RMCast se publica en `Addons/RMCast/` con BASS, BASSenc y BASSenc MP3.
 - El paquete mantiene los tres componentes juntos y agrega bibliotecas BASS
   nativas según la plataforma de destino.
 
@@ -449,6 +466,12 @@ configuración.
 Descargar las librerías nativas desde [un4seen.com](https://www.un4seen.com) y
 colocarlas en `RadioMaker/src/RadioMaker.UI/runtimes/{rid}/native/`.
 
+Cada complemento guarda sus propias bibliotecas nativas en
+`<addon>/src/<addon>.UI/runtimes/{rid}/native/`. Las publicaciones por RID
+copian las bibliotecas del destino elegido. RMCast usa BASS, BASSenc y
+BASSenc MP3. RMVoice usa BASS y BASSFLAC. RMWave usa BASS, BASSmix, BASS_FX,
+BASSenc y BASSenc MP3.
+
 ---
 
 ## 🔧 Compilación
@@ -460,13 +483,14 @@ git clone https://github.com/ChristianDelMonte/RadioMaker_2.git
 cd RadioMaker_2
 ```
 
-El repositorio incluye los tres proyectos como carpetas hermanas:
+El repositorio incluye los cuatro proyectos como carpetas hermanas:
 
 ```
 RadioMaker_2/
 ├── RadioMaker/
 ├── RMVoice/
-└── RMWave/
+├── RMWave/
+└── RMCast/
 ```
 
 Las referencias de proyecto y los scripts de empaquetado usan esta estructura;
@@ -502,31 +526,31 @@ Windows también reconoce `RadioMaker/native/vst3/obj/windows-ninja/installed`.
 Use `-Vst3BridgeDirectory "ruta-al-puente"` si lo instaló en otra carpeta.
 Para agregar el puente a una compilación directa con `dotnet build`, pase
 `-p:Vst3BridgeDirectory="ruta-al-puente"`.
-[Guía de compilación del puente](RadioMaker/native/vst3/README.md#compilar-el-puente)
+[Guía de compilación del puente](../RadioMaker/native/vst3/README.md#compilar-el-puente)
 
 Ejecute los scripts de PowerShell desde la raíz del repositorio (`RadioMaker_2`):
 
 ```
-# Windows → genera RadioMaker-windows-x64.zip
+# Windows → genera RadioMaker-<versión>-windows-x64.zip
 .\build-windows.ps1
 
-# Linux → genera RadioMaker-linux.tar.gz
+# Linux → genera RadioMaker-<versión>-linux.tar.gz
 .\build-linux.ps1
 
-# macOS (Apple Silicon) → genera RadioMaker-mac-arm64.tar.gz
+# macOS (Apple Silicon) → genera RadioMaker-<versión>-mac-arm64.tar.gz
 .\build-mac.ps1
 ```
 
 Cada script:
 
-1. Compila `RadioMaker.UI`, `RMVoice.UI` y `RMWave.UI` para el RID
+1. Compila `RadioMaker.UI`, `RMVoice.UI`, `RMWave.UI` y `RMCast.UI` para el RID
 correspondiente (self-contained).
-2. Copia los addons a `Addons/RMVoice/` y `Addons/RMWave/`.
+2. Copia los addons a `Addons/RMVoice/`, `Addons/RMWave/` y `Addons/RMCast/`.
 3. Si el puente VST3 y su aviso de licencia están disponibles, los copia junto al ejecutable y verifica ambos archivos.
 4. Incluye el `README-{PLATAFORMA}.md` correspondiente.
 5. Genera el `.zip` / `.tar.gz` final.
 
-**Salida**: `publish/RadioMaker-{plataforma}.[zip|tar.gz]`
+**Archivos portables** en `publish/` con formato `RadioMaker-<versión>-<plataforma>.zip` o `RadioMaker-<versión>-<plataforma>.tar.gz`.
 
 Se verificaron la edición VST3 en vivo con MP3 y la publicación del puente en
 Windows x64. Las pruebas de ejecución en macOS y Linux siguen pendientes.
@@ -545,10 +569,11 @@ perdieron al pasar por el pendrive).
 4. **macOS**: ejecutar **una vez** `bash first-run.sh` (hace `chmod +x` +
 `codesign --force --sign -` + limpia cuarentena) y luego `./run.sh`.
 
-En el primer inicio, elija español o inglés. Si cierra el selector, RadioMaker
-usa español cuando detecta el sistema en español e inglés para los demás
-idiomas. La presentación inicial reproduce el audio del idioma elegido y se
-muestra una vez por perfil de usuario.
+RadioMaker, RMVoice, RMWave y RMCast permiten elegir **Español**, **English** o **Português (Brasil)**. El selector aparece una sola vez, antes de la pantalla de inicio de RadioMaker. Si lo cierra, la aplicación usa el idioma del sistema cuando está disponible y, en los demás casos, inicia en inglés. Puede cambiarlo en **Configuración → Idioma de la interfaz**.
+
+Cada complemento guarda su propio idioma. RMVoice y RMWave toman inicialmente el del sistema. Hasta que elija un idioma en RMCast, este usa el de RadioMaker si se abre desde **Complementos** y el del sistema si se ejecuta por separado.
+
+La presentación se reproduce una vez por perfil de usuario. Con la interfaz en portugués, la presentación y las locuciones predeterminadas de RMVoice se escuchan en español. Los perfiles personalizados usan sus propias grabaciones.
 
 ### Ver READMEs específicos por plataforma
 
@@ -571,7 +596,7 @@ para guías detalladas de instalación y troubleshooting.
    desde allí puede exportar los registros.
 
 Para instrucciones paso a paso de todos los módulos, consulte el
-[Manual de usuario](RadioMaker/docs/manual-usuario.md).
+[Manual de usuario](../RadioMaker/docs/manual-usuario.md).
 
 ---
 
@@ -644,7 +669,7 @@ Para instrucciones paso a paso de todos los módulos, consulte el
 
 ### ⚠️ Notas importantes sobre licenciamiento
 
-RadioMaker, RMVoice y RMWave son gratuitos para descargar y usar. Las
+RadioMaker, RMVoice, RMWave y RMCast son gratuitos para descargar y usar. Las
 dependencias de terceros conservan sus propios términos: si un usuario final
 elige un uso comercial que requiera una licencia o suscripción, deberá
 obtenerla por su cuenta. Esta política no convierte las dependencias de
@@ -693,7 +718,7 @@ lo es**. La licencia de BASS prevalece sobre el wrapper.
 - □ **Transparencia de licencias**: mantener un inventario de dependencias, codecs, servicios y términos por plataforma; informar qué incluye RadioMaker gratis y qué licencias/suscripciones debe gestionar el usuario para su caso de uso.
 - □ **Validación del motor de audio multiplataforma**: probar BASS y sus addons en Windows, macOS y Linux, cubrir formatos/dispositivos y documentar los requisitos de licencia aplicables al usuario final. Evaluar otro backend solo si aporta una ventaja técnica concreta o mejora compatibilidad, no como requisito de gratuidad.
 - □ **Proveedores externos configurables**: permitir elegir/configurar servicios de clima y otros datos; mostrar sus requisitos y degradar con seguridad si el servicio no está disponible.
-- □ **Emisión de streaming**: codificar y enviar la salida a Icecast/SHOUTcast con reconexión, metadatos “now playing” y varios perfiles de calidad; RadioMaker no dependerá de vender un servicio de hosting propio.
+- □ **Perfiles de transmisión en RMCast** para guardar varias configuraciones de servidor y calidad.
 - □ **Biblioteca musical y reglas anti-repetición**: catálogo central con metadatos, intro/outro/cues, búsqueda avanzada y separación por artista, título, género y período.
 - □ **Voice tracking**: grabar, preescuchar y ubicar enlaces de locutor entre la salida de una pista y la entrada de la siguiente.
 - □ **Auditoría de emisión y aircheck**: historial real de lo emitido con hora/duración y grabación continua o segmentada del bus de aire, con retención configurable.
@@ -718,12 +743,11 @@ Estas funciones son propuestas para evaluar; no implican que estén implementada
 
 ### Empaquetado
 
-- □  
-**Instaladores nativos**:
-
-- Windows: Inno Setup / MSIX.
-- macOS: `.dmg` firmado con Developer ID + notarización.
-- Linux: AppImage / Flatpak / Snap.
+- ✓ **Instaladores nativos**
+  - Instalador para Windows x64 generado con NSIS.
+  - Imágenes `.dmg` separadas para Mac Intel y Apple Silicon, sin Developer ID.
+  - Paquete `.deb` para Linux x64.
+- □ AppImage para Linux.
 - □  
 **Firma de código** en Windows (certificado EV) y macOS (Apple Developer).
 - □  
@@ -747,7 +771,7 @@ audio multiplataforma.
 
 > **RadioMaker — Forever FREE Radio Automation Software**
 
-Los tres proyectos (RadioMaker, RMVoice, RMWave) se distribuyen bajo la
+Los cuatro proyectos (RadioMaker, RMVoice, RMWave y RMCast) se distribuyen bajo la
 licencia **MIT** para el código propio.
 
 **Las librerías de terceros mantienen sus propias licencias** (ver
@@ -777,7 +801,7 @@ issue para discutir qué te gustaría cambiar.
 ### Cómo compilar y probar
 
 1. Fork del repositorio `RadioMaker_2`.
-2. Clonar ese fork; RadioMaker, RMVoice y RMWave ya están organizados como
+2. Clonar ese fork. RadioMaker, RMVoice, RMWave y RMCast ya están organizados como
    carpetas dentro del repositorio.
 3. Instalar .NET 8 SDK y las librerías nativas de BASS para tu plataforma.
 4. `dotnet build RadioMaker/RadioMaker.sln` (o abrir la solución en VS / Rider).

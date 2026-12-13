@@ -49,10 +49,10 @@ The command builds once and writes the TAR.GZ and DEB to `publish/`. Pass `-Publ
 
 ## Install and launch the portable package
 
-Copy `RadioMaker-linux.tar.gz` to a local disk, then extract it:
+Copy `RadioMaker-<version>-linux.tar.gz` to a local disk. Replace `<version>` with the number in the filename:
 
 ```bash
-tar -xzf RadioMaker-linux.tar.gz
+tar -xzf "RadioMaker-<version>-linux.tar.gz"
 cd RadioMaker-linux
 ./run.sh
 ```
@@ -60,11 +60,16 @@ cd RadioMaker-linux
 The `run.sh` script sets executable permissions, which may be lost when copying files through FAT32/exFAT media. You can also set permissions manually:
 
 ```bash
-chmod +x RadioMaker Addons/RMVoice/RMVoice Addons/RMWave/RMWave
+chmod +x RadioMaker Addons/RMVoice/RMVoice Addons/RMWave/RMWave Addons/RMCast/RMCast
 ./RadioMaker
 ```
 
-On the first RadioMaker launch, choose English or Spanish in the language window. Closing it without a choice uses the system language (Spanish if the system is Spanish, English otherwise). The prompt appears only once; change the language later in Settings.
+## Language and playback controls
+
+On first launch, choose **English**, **Español**, or **Português (Brasil)**. If you close the picker, RadioMaker uses the system language when supported and defaults to English otherwise. To change it later, open **Settings → Interface language**. RMVoice, RMWave, and RMCast each save their own language preference. With Portuguese selected, the welcome recording and the default RMVoice announcements play in Spanish.
+
+- **Carts** are numbered from 1, starting at the top left. Drag audio onto a **+** to assign it. The button shows the duration in larger text. Hover over it to see the file path. Click **X** in the upper right or right-click and choose **Clear cart** to remove the assignment. Empty carts have no tooltip.
+- Right-click the **VU meter** in the top panel to choose **Classic view** or **Centered view**. In centered view, both channels start in the middle and extend toward their respective edges. RadioMaker remembers the view.
 
 ## Expected package layout
 
@@ -78,6 +83,7 @@ RadioMaker-linux/
 │   └── libbass_fx.so
 ├── Addons/RMVoice/RMVoice
 ├── Addons/RMWave/RMWave
+├── Addons/RMCast/RMCast
 └── README-LINUX.md
 ```
 
@@ -154,13 +160,14 @@ GDK_BACKEND=x11 ./run.sh
 
 If your user lacks audio-device permissions, review your distribution's audio group and device policy. A group change may require signing out and back in.
 
-## Add-ons (RMVoice / RMWave)
+## Add-ons (RMVoice / RMWave / RMCast)
 
 Open them from RadioMaker's **Add-ons** menu or run:
 
 ```bash
 ./Addons/RMVoice/RMVoice
 ./Addons/RMWave/RMWave
+./Addons/RMCast/RMCast
 ```
 
 ## BASS licensing

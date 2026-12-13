@@ -171,8 +171,9 @@
             </MenuItem>
 
             <MenuItem Header="{DynamicResource Loc.RMWave.Main.Language}">
-                <MenuItem Header="Español" Click="SpanishLanguage_Click" />
-                <MenuItem Header="English" Click="EnglishLanguage_Click" />
+                <MenuItem Header="Español" Tag="es" Click="Language_Click" />
+                <MenuItem Header="English" Tag="en" Click="Language_Click" />
+                <MenuItem Header="Português (Brasil)" Tag="pt-BR" Click="Language_Click" />
             </MenuItem>
 
             <MenuItem Header="{DynamicResource Loc.RMWave.Main.Edit}">

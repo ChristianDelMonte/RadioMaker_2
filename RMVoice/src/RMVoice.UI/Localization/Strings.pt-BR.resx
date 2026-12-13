@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Loc.RMVoice.Main.ProfileTitle" xml:space="preserve"><value>Perfil de voz</value></data>
+  <data name="Loc.RMVoice.Main.ThemeTooltip" xml:space="preserve"><value>Alternar entre temas claros e escuros</value></data>
+  <data name="Loc.RMVoice.Main.Add" xml:space="preserve"><value>Adicionar</value></data>
+  <data name="Loc.RMVoice.Main.Duplicate" xml:space="preserve"><value>Duplicar</value></data>
+  <data name="Loc.RMVoice.Main.Delete" xml:space="preserve"><value>Apagar</value></data>
+  <data name="Loc.RMVoice.Main.Playback" xml:space="preserve"><value>Reprodução</value></data>
+  <data name="Loc.RMVoice.Main.ProfileFiles" xml:space="preserve"><value>Arquivos de perfil</value></data>
+  <data name="Loc.RMVoice.Main.HourAudio" xml:space="preserve"><value>Áudio de horas</value></data>
+  <data name="Loc.RMVoice.Main.HourTable" xml:space="preserve"><value>Tabela de horas</value></data>
+  <data name="Loc.RMVoice.Main.MinuteAudio" xml:space="preserve"><value>Áudio de minutos</value></data>
+  <data name="Loc.RMVoice.Main.MinuteTable" xml:space="preserve"><value>Tabela de minutos</value></data>
+  <data name="Loc.RMVoice.Main.TemperatureAudio" xml:space="preserve"><value>Áudio de temperatura</value></data>
+  <data name="Loc.RMVoice.Main.TemperatureTable" xml:space="preserve"><value>Tabela de temperatura</value></data>
+  <data name="Loc.RMVoice.Main.HumidityAudio" xml:space="preserve"><value>Áudio de umidade</value></data>
+  <data name="Loc.RMVoice.Main.HumidityTable" xml:space="preserve"><value>Tabela de umidade</value></data>
+  <data name="Loc.RMVoice.Main.ReloadProfile" xml:space="preserve"><value>Recarregar o perfil</value></data>
+  <data name="Loc.RMVoice.Main.SaveProfiles" xml:space="preserve"><value>Salvar perfis</value></data>
+  <data name="Loc.RMVoice.Main.ManualTest" xml:space="preserve"><value>Teste manual</value></data>
+  <data name="Loc.RMVoice.Main.Hour" xml:space="preserve"><value>Hora</value></data>
+  <data name="Loc.RMVoice.Main.Minute" xml:space="preserve"><value>Minuto</value></data>
+  <data name="Loc.RMVoice.Main.Temperature" xml:space="preserve"><value>Temperatura (°C)</value></data>
+  <data name="Loc.RMVoice.Main.Humidity" xml:space="preserve"><value>Umidade (%)</value></data>
+  <data name="Loc.RMVoice.Main.Mode" xml:space="preserve"><value>Modo:</value></data>
+  <data name="Loc.RMVoice.Main.PlaySelection" xml:space="preserve"><value>▶ Reproduzir seleção</value></data>
+  <data name="Loc.RMVoice.Main.Stop" xml:space="preserve"><value>■ Parar</value></data>
+  <data name="Loc.RMVoice.Main.QuickAnnouncement" xml:space="preserve"><value>Locução rápida</value></data>
+  <data name="Loc.RMVoice.Main.CurrentTime" xml:space="preserve"><value>▶ Hora atual</value></data>
+  <data name="Loc.RMVoice.Main.WeatherOnly" xml:space="preserve"><value>Somente clima</value></data>
+  <data name="Loc.RMVoice.Main.TimeAndWeather" xml:space="preserve"><value>Hora e clima</value></data>
+  <data name="Loc.RMVoice.Main.EveryMinute" xml:space="preserve"><value>Anunciar automaticamente a cada minuto</value></data>
+  <data name="Loc.RMVoice.Main.AutomaticMode" xml:space="preserve"><value>Modo automático:</value></data>
+  <data name="Loc.RMVoice.Main.Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Loc.RMVoice.Main.Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="Loc.RMVoice.Main.ModeHelp" xml:space="preserve"><value>Modos disponíveis: hora e minutos, clima (temperatura e umidade) ou ambos. Os dados podem ser obtidos automaticamente do Open-Meteo na aba Clima.</value></data>
+  <data name="Loc.RMVoice.Main.WeatherTab" xml:space="preserve"><value>Clima</value></data>
+  <data name="Loc.RMVoice.Main.SearchLocation" xml:space="preserve"><value>Procurar localização</value></data>
+  <data name="Loc.RMVoice.Main.LocationHint" xml:space="preserve"><value>Cidade, região ou país...</value></data>
+  <data name="Loc.RMVoice.Main.Search" xml:space="preserve"><value>Pesquisar</value></data>
+  <data name="Loc.RMVoice.Main.Searching" xml:space="preserve"><value>Pesquisando...</value></data>
+  <data name="Loc.RMVoice.Main.UseLocation" xml:space="preserve"><value>Usar este local</value></data>
+  <data name="Loc.RMVoice.Main.ActiveLocation" xml:space="preserve"><value>Localização ativa</value></data>
+  <data name="Loc.RMVoice.Main.GetNow" xml:space="preserve"><value>Consultar agora</value></data>
+  <data name="Loc.RMVoice.Main.Clear" xml:space="preserve"><value>Limpar</value></data>
+  <data name="Loc.RMVoice.Main.Fetching" xml:space="preserve"><value>Consultando os dados...</value></data>
+  <data name="Loc.RMVoice.Main.WeatherUpdate" xml:space="preserve"><value>Atualizações automáticas</value></data>
+  <data name="Loc.RMVoice.Main.AutoUpdateWeather" xml:space="preserve"><value>Atualizar o clima automaticamente</value></data>
+  <data name="Loc.RMVoice.Main.Every" xml:space="preserve"><value>Cada</value></data>
+  <data name="Loc.RMVoice.Main.Minutes" xml:space="preserve"><value>minutos</value></data>
+  <data name="Loc.RMVoice.Main.AnnounceAfterUpdate" xml:space="preserve"><value>Anunciar após cada atualização</value></data>
+  <data name="Loc.RMVoice.Main.WeatherStatus" xml:space="preserve"><value>Status do clima</value></data>
+  <data name="Loc.RMVoice.Main.OpenMeteoHelp" xml:space="preserve"><value>O Open-Meteo dispensa chave de API. Com a atualização automática e as locuções ativadas, o aplicativo anuncia o clima após cada atualização.</value></data>
+  <data name="Loc.RMVoice.Main.Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Loc.RMVoice.Main.SaveAs" xml:space="preserve"><value>Salvar como...</value></data>
+  <data name="Loc.RMVoice.Main.ReloadFromFile" xml:space="preserve"><value>Recarregar do arquivo</value></data>
+  <data name="Loc.RMVoice.Main.Index" xml:space="preserve"><value>Índice</value></data>
+  <data name="Loc.RMVoice.Main.Start" xml:space="preserve"><value>Início (HH:MM:SS.f)</value></data>
+  <data name="Loc.RMVoice.Main.End" xml:space="preserve"><value>Fim (HH:MM:SS.f)</value></data>
+  <data name="Loc.RMVoice.Main.Duration" xml:space="preserve"><value>Duração (s)</value></data>
+  <data name="Loc.RMVoice.Main.VoiceUnavailable" xml:space="preserve"><value>Indisponível</value></data>
+  <data name="Loc.RMVoice.Chrome.Minimize" xml:space="preserve"><value>Minimizar</value></data>
+  <data name="Loc.RMVoice.Chrome.Maximize" xml:space="preserve"><value>Maximizar</value></data>
+  <data name="Loc.RMVoice.Chrome.Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Loc.RMVoice.Status.Starting" xml:space="preserve"><value>Iniciando...</value></data>
+  <data name="Loc.RMVoice.Status.BassReady" xml:space="preserve"><value>BASS inicializado com sucesso.</value></data>
+  <data name="Loc.RMVoice.Status.BassUnavailable" xml:space="preserve"><value>O BASS não está inicializado. Verifique o dispositivo de áudio.</value></data>
+  <data name="Loc.RMVoice.Status.EngineUnavailable" xml:space="preserve"><value>O motor de áudio não é inicializado.</value></data>
+  <data name="Loc.RMVoice.Status.PlayError" xml:space="preserve"><value>Erro de reprodução: {0}</value></data>
+  <data name="Loc.RMVoice.Status.Playing" xml:space="preserve"><value>Reproduzindo: {0}</value></data>
+  <data name="Loc.RMVoice.Status.PlaybackFinished" xml:space="preserve"><value>Locução concluída.</value></data>
+  <data name="Loc.RMVoice.Status.PlaybackError" xml:space="preserve"><value>Erro de reprodução: {0}</value></data>
+  <data name="Loc.RMVoice.Status.Stopped" xml:space="preserve"><value>Reprodução parada.</value></data>
+  <data name="Loc.RMVoice.Status.WeatherUpdated" xml:space="preserve"><value>Clima atualizado: {0:0.#} °C, {1:0} % ({2})</value></data>
+  <data name="Loc.RMVoice.Status.WeatherError" xml:space="preserve"><value>Erro ao consultar o clima: {0}</value></data>
+  <data name="Loc.RMVoice.Profile.New" xml:space="preserve"><value>Novo perfil</value></data>
+  <data name="Loc.RMVoice.Status.ProfilesSaved" xml:space="preserve"><value>Perfis salvos em {0}</value></data>
+  <data name="Loc.RMVoice.Status.NoProfile" xml:space="preserve"><value>Nenhum perfil selecionado.</value></data>
+  <data name="Loc.RMVoice.Status.ProfileLoaded" xml:space="preserve"><value>Perfil “{0}” → Regiões: horas {1}, minutos {2}, temperatura {3}, umidade {4}.</value></data>
+  <data name="Loc.RMVoice.Dialog.SaveTable" xml:space="preserve"><value>Salvar {0}</value></data>
+  <data name="Loc.RMVoice.Dialog.SaveTableAs" xml:space="preserve"><value>Salvar {0} como...</value></data>
+  <data name="Loc.RMVoice.Status.TableSaved" xml:space="preserve"><value>Tabela salva em {0}</value></data>
+  <data name="Loc.RMVoice.Status.TableSaveError" xml:space="preserve"><value>Não foi possível salvar a tabela: {0}</value></data>
+  <data name="Loc.RMVoice.Status.NoTableToReload" xml:space="preserve"><value>Nenhum arquivo de tabela para recarregar.</value></data>
+  <data name="Loc.RMVoice.Status.TableReloaded" xml:space="preserve"><value>Tabela recarregada (regiões {0}).</value></data>
+  <data name="Loc.RMVoice.Status.TableReloadError" xml:space="preserve"><value>Não foi possível recarregar a tabela: {0}</value></data>
+  <data name="Loc.RMVoice.Weather.Status.NoActiveLocation" xml:space="preserve"><value>Pesquise e selecione um local primeiro.</value></data>
+  <data name="Loc.RMVoice.Weather.LastUpdate.NoData" xml:space="preserve"><value>Ainda não há dados.</value></data>
+  <data name="Loc.RMVoice.Weather.Status.SearchError" xml:space="preserve"><value>Erro de pesquisa: {0}</value></data>
+  <data name="Loc.RMVoice.Weather.Status.Cleared" xml:space="preserve"><value>Localização e dados limpos.</value></data>
+  <data name="Loc.RMVoice.Weather.Status.SelectResult" xml:space="preserve"><value>Selecione um resultado da lista primeiro.</value></data>
+  <data name="Loc.RMVoice.Weather.Status.QueryRequired" xml:space="preserve"><value>Digite uma cidade para pesquisar.</value></data>
+  <data name="Loc.RMVoice.Weather.Status.SearchTimeout" xml:space="preserve"><value>A pesquisa demorou demais.</value></data>
+  <data name="Loc.RMVoice.Weather.Status.Error" xml:space="preserve"><value>Erro: {0}</value></data>
+  <data name="Loc.RMVoice.Weather.Status.Fetched" xml:space="preserve"><value>Dados meteorológicos recebidos para {0}.</value></data>
+  <data name="Loc.RMVoice.Weather.Status.Fetching" xml:space="preserve"><value>Consultando o clima para {0}...</value></data>
+  <data name="Loc.RMVoice.Weather.Status.FetchTimeout" xml:space="preserve"><value>A consulta do clima demorou demais.</value></data>
+  <data name="Loc.RMVoice.Weather.Status.LocationApplied" xml:space="preserve"><value>Localização aplicada: {0}</value></data>
+  <data name="Loc.RMVoice.Weather.LastUpdate.Summary" xml:space="preserve"><value>Última atualização: {0} · {1:0.#} °C · {2:0} %</value></data>
+  <data name="Loc.RMVoice.Weather.Status.Searching" xml:space="preserve"><value>Pesquisando "{0}"...</value></data>
+  <data name="Loc.RMVoice.Weather.Status.SearchPrompt" xml:space="preserve"><value>Digite uma cidade e clique em Pesquisar.</value></data>
+  <data name="Loc.RMVoice.Main.Title" xml:space="preserve"><value>RMVoice — Locuções do RadioMaker</value></data>
+  <data name="Loc.RMVoice.Weather.Status.NoResults" xml:space="preserve"><value>Não foram encontrados resultados para essa pesquisa.</value></data>
+  <data name="Loc.RMVoice.Weather.Status.ResultCount" xml:space="preserve"><value>{0} resultado(s). Selecione um e clique em "Usar este local".</value></data>
+  <data name="Loc.RMVoice.Dialog.SelectAudio" xml:space="preserve"><value>Selecione o áudio para {0}</value></data>
+  <data name="Loc.RMVoice.Dialog.SelectTable" xml:space="preserve"><value>Selecionar tabela para {0}</value></data>
+  <data name="Loc.RMVoice.Unit.Hours" xml:space="preserve"><value>horas</value></data>
+  <data name="Loc.RMVoice.Unit.Minutes" xml:space="preserve"><value>minutos</value></data>
+  <data name="Loc.RMVoice.Unit.Temperature" xml:space="preserve"><value>temperatura</value></data>
+  <data name="Loc.RMVoice.Unit.Humidity" xml:space="preserve"><value>Umidade</value></data>
+  <data name="Loc.RMVoice.StatusIndicator.Playing" xml:space="preserve"><value>REPRODUZINDO</value></data>
+</root>

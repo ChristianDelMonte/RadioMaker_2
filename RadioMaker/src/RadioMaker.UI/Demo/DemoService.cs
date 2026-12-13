@@ -21,6 +21,7 @@ public sealed class DemoService : IDisposable
     private const string DemoFolderRelative = "Assets/demo";
     private const string ManifestFileName = "manifest.json";
     private const string EnglishManifestFileName = "manifest.en.json";
+    private const string PortugueseManifestFileName = "manifest.pt-BR.json";
 
     private readonly IAudioEngine _engine;
     private readonly List<DemoAudioEntry> _audios = new();
@@ -50,7 +51,12 @@ public sealed class DemoService : IDisposable
         {
             var baseDir = AppContext.BaseDirectory;
             var demoDir = Path.Combine(baseDir, "Assets", "demo");
-            var manifestFile = language == "en" ? EnglishManifestFileName : ManifestFileName;
+            var manifestFile = language switch
+            {
+                "en" => EnglishManifestFileName,
+                "pt-BR" => PortugueseManifestFileName,
+                _ => ManifestFileName
+            };
             var manifestPath = Path.Combine(demoDir, manifestFile);
 
             if (!File.Exists(manifestPath))

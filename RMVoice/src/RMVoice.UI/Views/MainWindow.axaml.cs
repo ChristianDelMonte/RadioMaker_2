@@ -14,14 +14,16 @@ public partial class MainWindow : RMVoice.UI.Controls.CustomChromeWindow
     {
         InitializeComponent();
         InitializeCustomChrome();
-        this.FindControl<ComboBox>("LanguageSelector")!.SelectedIndex =
-            VoiceLocalizationService.CurrentLanguage == "en" ? 1 : 0;
+        var selector = this.FindControl<ComboBox>("LanguageSelector")!;
+        selector.SelectedItem = selector.Items.OfType<ComboBoxItem>()
+            .FirstOrDefault(item => Equals(item.Tag, VoiceLocalizationService.CurrentLanguage));
     }
 
     private void LanguageSelector_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        if (sender is not ComboBox selector || selector.SelectedIndex < 0) return;
-        VoiceLocalizationService.SetLanguage(selector.SelectedIndex == 1 ? "en" : "es");
+        if (sender is ComboBox { SelectedItem: ComboBoxItem { Tag: string language } } &&
+            language != VoiceLocalizationService.CurrentLanguage)
+            VoiceLocalizationService.SetLanguage(language);
     }
 
     private void InitializeCustomChrome()

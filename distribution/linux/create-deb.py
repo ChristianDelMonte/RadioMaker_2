@@ -132,12 +132,20 @@ def build_deb(published, version, output):
                 archive.addfile(entry)
             for name, (source, mode) in sorted(files.items()):
                 add_tar_file(archive, name, source, mode)
-        temporary = work / final.name
-        with temporary.open("wb") as archive:
-            archive.write(b"!<arch>\n")
-            for name in ("debian-binary", "control.tar.gz", "data.tar.gz"):
-                add_ar_member(archive, name, work / name)
-        temporary.replace(final)
+        # Inherit permissions from the output directory. On Windows, a file
+        # moved out of the private TemporaryDirectory can retain its restricted ACL.
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(mode="wb", prefix=".radiomaker-deb-", suffix=".tmp",
+                                             dir=output, delete=False) as archive:
+                temporary = Path(archive.name)
+                archive.write(b"!<arch>\n")
+                for name in ("debian-binary", "control.tar.gz", "data.tar.gz"):
+                    add_ar_member(archive, name, work / name)
+            temporary.replace(final)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
     print(f"Paquete listo: {final.resolve()}")
 
 

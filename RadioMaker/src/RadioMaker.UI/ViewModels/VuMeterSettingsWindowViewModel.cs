@@ -34,9 +34,6 @@ public sealed partial class VuMeterSettingsWindowViewModel : ViewModelBase
     public VuMeterStyle[] AvailableStyles { get; } =
         { VuMeterStyle.Console, VuMeterStyle.LedSegments, VuMeterStyle.Minimal };
 
-    public VuMeterOrientation[] AvailableOrientations { get; } =
-        { VuMeterOrientation.Vertical, VuMeterOrientation.Horizontal };
-
     public VuMeterSettingsWindowViewModel(VuMeterSettings settings)
     {
         Settings = settings;

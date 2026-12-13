@@ -1,5 +1,5 @@
-using System.Globalization;
 using System.Text.Json;
+using RadioMaker.Localization;
 
 namespace RadioMaker.UI.Configuration;
 
@@ -26,8 +26,8 @@ public static class LanguageSettingsStore
         {
             if (!File.Exists(ConfigPath)) return false;
             var settings = JsonSerializer.Deserialize<LanguageSettings>(File.ReadAllText(ConfigPath), JsonOptions);
-            if (settings?.Language is not ("en" or "es")) return false;
-            language = settings.Language;
+            if (UiLanguages.Normalize(settings?.Language) is not { } configured) return false;
+            language = configured;
             return true;
         }
         catch
@@ -37,24 +37,16 @@ public static class LanguageSettingsStore
         }
     }
 
-    public static string DetectSystemLanguage()
-    {
-        // .NET gets the current UI culture from the host OS on Windows, macOS, and Linux.
-        var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        if (language is not ("en" or "es"))
-            language = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
-
-        return language == "es" ? "es" : "en";
-    }
+    public static string DetectSystemLanguage() => UiLanguages.DetectSystemLanguage();
 
     public static void Save(string language)
     {
-        if (language is not ("en" or "es")) return;
+        if (UiLanguages.Normalize(language) is not { } supported) return;
         try
         {
             var directory = Path.GetDirectoryName(ConfigPath);
             if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
-            File.WriteAllText(ConfigPath, JsonSerializer.Serialize(new LanguageSettings { Language = language }, JsonOptions));
+            File.WriteAllText(ConfigPath, JsonSerializer.Serialize(new LanguageSettings { Language = supported }, JsonOptions));
         }
         catch { }
     }

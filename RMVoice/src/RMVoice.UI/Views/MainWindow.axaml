@@ -189,13 +189,13 @@
                        VerticalAlignment="Center" />
             <ComboBox Grid.Column="1"
                       Name="LanguageSelector"
-                      Width="100"
-                      SelectedIndex="0"
+                      Width="136"
                       SelectionChanged="LanguageSelector_SelectionChanged"
                       FontSize="11"
                       Margin="0,0,6,0">
-              <ComboBoxItem Content="Español" />
-              <ComboBoxItem Content="English" />
+              <ComboBoxItem Content="Español" Tag="es" />
+              <ComboBoxItem Content="English" Tag="en" />
+              <ComboBoxItem Content="Português (Brasil)" Tag="pt-BR" />
             </ComboBox>
             <Button Grid.Column="2"
                     Command="{Binding ToggleThemeCommand}"

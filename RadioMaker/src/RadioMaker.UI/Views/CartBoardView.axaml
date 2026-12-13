@@ -126,10 +126,10 @@
                                     BorderBrush="{Binding EffectiveBorderColor, Converter={x:Static vm:ThemeColorConverter.Instance}}"
                                     BorderThickness="{Binding EffectiveBorderThickness}"
                                     CornerRadius="5"
-                                    Padding="5"
+                                    Padding="4,2"
                                     Cursor="Hand"
                                     Opacity="{Binding EffectiveOpacity}"
-                                    ToolTip.Tip="{Binding FilePath}">
+                                    ToolTip.Tip="{Binding FileTooltip}">
                                 <Border.ContextMenu>
                                     <ContextMenu>
                                         <MenuItem Header="{DynamicResource Loc.Views.CartBoard.Edit}" Click="OnContextEditClick" />
@@ -146,24 +146,37 @@
                                         <MenuItem Header="{DynamicResource Loc.Views.CartBoard.Play}" Click="OnContextPlayClick" />
                                         <MenuItem Header="{DynamicResource Loc.Views.CartBoard.Stop}" Click="OnContextStopClick" />
                                         <Separator />
-                                        <MenuItem Header="{DynamicResource Loc.Views.CartBoard.Clear}" Click="OnContextClearClick" />
+                                        <MenuItem Header="{DynamicResource Loc.Views.CartBoard.Clear}" Click="OnClearClick" />
                                     </ContextMenu>
                                 </Border.ContextMenu>
 
                                 <Grid RowDefinitions="Auto,*,Auto">
 
-                                    <Border Grid.Row="0"
-                                            HorizontalAlignment="Right"
-                                            Background="#00000040"
-                                            CornerRadius="3"
-                                            Padding="3,1"
-                                            IsVisible="{Binding HasHotkey}">
-                                        <TextBlock Text="{Binding Hotkey}"
-                                                   FontSize="8"
-                                                   FontFamily="Consolas"
-                                                   FontWeight="Bold"
-                                                   Foreground="#C9B3FF" />
-                                    </Border>
+                                    <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
+                                        <TextBlock Text="{Binding ButtonNumber}"
+                                                   FontSize="10" FontWeight="SemiBold"
+                                                   Foreground="#D9FFFFFF"
+                                                   VerticalAlignment="Center" />
+                                        <Border Grid.Column="1" Margin="3,0"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                Background="#40000000" CornerRadius="3" Padding="3,1"
+                                                IsVisible="{Binding HasHotkey}">
+                                            <TextBlock Text="{Binding Hotkey}"
+                                                       FontSize="8" FontFamily="Consolas"
+                                                       FontWeight="Bold" Foreground="#C9B3FF"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </Border>
+                                        <Button Grid.Column="2" Click="OnClearClick"
+                                                IsVisible="{Binding HasFile}"
+                                                Width="18" Height="18" Padding="0" BorderThickness="0"
+                                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                                Background="Transparent" Cursor="Hand"
+                                                AutomationProperties.Name="{DynamicResource Loc.Views.CartBoard.Clear}"
+                                                ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.Clear}">
+                                            <materialIcons:MaterialIcon Kind="Close" Width="14" Height="14"
+                                                                        Foreground="White" />
+                                        </Button>
+                                    </Grid>
 
                                     <!-- Fila central: badge REPRODUCIENDO arriba + texto del boton abajo -->
                                     <StackPanel Grid.Row="1"
@@ -187,19 +200,28 @@
 
                                         <!-- Texto del boton: siempre visible -->
                                         <TextBlock Text="{Binding ButtonText}"
-                                                   FontSize="11"
+                                                   Classes.empty="{Binding HasNoFile}"
                                                    FontWeight="SemiBold"
                                                    Foreground="White"
                                                    HorizontalAlignment="Center"
                                                    VerticalAlignment="Center"
                                                    TextAlignment="Center"
                                                    TextWrapping="Wrap"
-                                                   TextTrimming="CharacterEllipsis" />
+                                                   TextTrimming="CharacterEllipsis">
+                                            <TextBlock.Styles>
+                                                <Style Selector="TextBlock">
+                                                    <Setter Property="FontSize" Value="11" />
+                                                </Style>
+                                                <Style Selector="TextBlock.empty">
+                                                    <Setter Property="FontSize" Value="22" />
+                                                </Style>
+                                            </TextBlock.Styles>
+                                        </TextBlock>
                                     </StackPanel>
 
                                     <TextBlock Grid.Row="2"
                                                Text="{Binding DurationText}"
-                                               FontSize="8"
+                                               FontSize="10"
                                                FontFamily="Consolas"
                                                Foreground="#FFFFFF80"
                                                HorizontalAlignment="Left"

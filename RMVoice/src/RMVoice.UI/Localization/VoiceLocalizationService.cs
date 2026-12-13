@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Resources;
 using Avalonia;
 using Avalonia.Controls;
+using RadioMaker.Localization;
 
 namespace RMVoice.UI.Localization;
 
@@ -16,7 +17,7 @@ internal static class VoiceLocalizationService
     private static ResourceDictionary? _activeDictionary;
 
     public static CultureInfo CurrentCulture => _culture;
-    public static string CurrentLanguage => _culture.TwoLetterISOLanguageName;
+    public static string CurrentLanguage => _culture.Name;
     public static event EventHandler? LanguageChanged;
 
     public static string GetString(string key) => ResourceManager.GetString(key, _culture) ?? key;
@@ -35,7 +36,7 @@ internal static class VoiceLocalizationService
     {
         try
         {
-            if (language is not ("en" or "es")) language = "en";
+            language = UiLanguages.Normalize(language) ?? "en";
             var culture = CultureInfo.GetCultureInfo(language);
             var set = ResourceManager.GetResourceSet(culture, createIfNotExists: true, tryParents: true);
             var application = Application.Current;

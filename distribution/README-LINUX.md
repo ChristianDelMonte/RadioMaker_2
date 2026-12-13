@@ -50,13 +50,13 @@ El comando compila una vez y deja el TAR.GZ y el DEB en `publish/`. Pasá `-Publ
 
 ## Instalación portable
 
-Copiar `RadioMaker-linux.tar.gz` al disco local
+Copiar `RadioMaker-<versión>-linux.tar.gz` al disco local
 (no ejecutar directamente desde el pendrive).
 
-## Extraer:
+Reemplazá `<versión>` por el número que aparece en el nombre del archivo:
 
 ```bash
-tar -xzf RadioMaker-linux.tar.gz
+tar -xzf "RadioMaker-<versión>-linux.tar.gz"
 cd RadioMaker-linux
 ```
 
@@ -79,8 +79,16 @@ Puedes ejecutar RadioMaker utilizando `run.sh` para setear / restaurar los permi
 chmod +x RadioMaker
 chmod +x Addons/RMVoice/RMVoice
 chmod +x Addons/RMWave/RMWave
+chmod +x Addons/RMCast/RMCast
 ./RadioMaker
 ```
+
+## Idioma y controles de reproducción
+
+En el primer inicio, elegí **Español**, **English** o **Português (Brasil)**. Si cerrás el selector, RadioMaker usa el idioma del sistema cuando está disponible y, en los demás casos, inicia en inglés. Podés cambiarlo en **Configuración → Idioma de la interfaz**. RMVoice, RMWave y RMCast guardan su propia preferencia. Con la interfaz en portugués, la presentación y las locuciones predeterminadas de RMVoice se escuchan en español.
+
+- En **Carts**, los botones se numeran desde el 1, empezando arriba a la izquierda. Arrastrá un audio sobre el **+** para asignarlo. La duración se muestra con letra más grande y al pasar el puntero aparece la ruta. Para quitar la asignación, pulsá la **X** de arriba a la derecha o hacé clic derecho y elegí **Limpiar botón**. Los botones vacíos no muestran ayuda emergente.
+- Hacé clic derecho sobre el **VU Meter** del panel superior y elegí **Vista clásica** o **Vista centrada**. En la centrada, los canales parten del medio y crecen hacia la izquierda y la derecha, respectivamente. RadioMaker recuerda la vista elegida.
 
 ## Estructura esperada del paquete
 
@@ -96,8 +104,10 @@ RadioMaker-linux/
 ├── Addons/
 │   ├── RMVoice/
 │   │   └── RMVoice
-│   └── RMWave/
-│       └── RMWave
+│   ├── RMWave/
+│   │   └── RMWave
+│   └── RMCast/
+│       └── RMCast
 └── README-LINUX.md               ← este archivo
 
 ## Si algo no funciona
@@ -196,12 +206,13 @@ sudo usermod -a -G audio $USER
 # cerrar sesión y volver a entrar
 ```
 
-## Complementos (RMVoice / RMWave)
+## Complementos (RMVoice / RMWave / RMCast)
 Se abren desde el menú Complementos de RadioMaker (recomendado), o directamente:
 
 ```bash
 ./Addons/RMVoice/RMVoice
 ./Addons/RMWave/RMWave
+./Addons/RMCast/RMCast
 ```
 
 Sobre BASS y licencia

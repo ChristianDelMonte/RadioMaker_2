@@ -226,6 +226,8 @@
   <data name="Loc.Controls.VuMeter.StyleOrientation" xml:space="preserve"><value>Style and orientation</value></data>
   <data name="Loc.Controls.VuMeter.Style" xml:space="preserve"><value>Style</value></data>
   <data name="Loc.Controls.VuMeter.Orientation" xml:space="preserve"><value>Orientation</value></data>
+  <data name="Loc.Controls.VuMeter.Classic" xml:space="preserve"><value>Classic view</value></data>
+  <data name="Loc.Controls.VuMeter.Centered" xml:space="preserve"><value>Centered view</value></data>
   <data name="Loc.Controls.VuMeter.Structure" xml:space="preserve"><value>Layout</value></data>
   <data name="Loc.Controls.VuMeter.ShowDbScale" xml:space="preserve"><value>Show dB scale</value></data>
   <data name="Loc.Controls.VuMeter.PeakHold" xml:space="preserve"><value>Peak hold marker</value></data>
@@ -1514,4 +1516,7 @@ cover</value></data>
   <data name="Loc.Vst3Air.LiveTooltip" xml:space="preserve"><value>Open the VST3 effects processing the on-air signal</value></data>
   <data name="Loc.Vst3Air.EditingLive" xml:space="preserve"><value>Editing the on-air effect live.</value></data>
   <data name="Loc.Vst3Air.CloseEditor" xml:space="preserve"><value>Close</value></data>
+  <data name="Loc.FirstRun.Title" xml:space="preserve"><value>RadioMaker — Language</value></data>
+  <data name="Loc.FirstRun.Prompt" xml:space="preserve"><value>Select the interface language</value></data>
+  <data name="Loc.FirstRun.ChangeLater" xml:space="preserve"><value>You can change it later in Settings</value></data>
 </root>

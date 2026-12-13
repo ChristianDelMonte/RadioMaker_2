@@ -228,7 +228,10 @@ Copy-Item (Join-Path $root "RadioMaker\docs\user-manual.en.md") (Join-Path $manu
 # --- 8. Empaquetar como .tar.gz ---
 Write-Host "`n[8/8] Empaquetando como .tar.gz..." -ForegroundColor Cyan
 
-$tarPath = Join-Path $publishRoot "RadioMaker-linux.tar.gz"
+$productVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $radioMakerOut 'RadioMaker.dll')).ProductVersion
+if ($productVersion -notmatch '^\d+(\.\d+){3}$') { throw "No se pudo leer la versión de RadioMaker.dll para $rid." }
+$tarName = "RadioMaker-$productVersion-linux.tar.gz"
+$tarPath = Join-Path $publishRoot $tarName
 $tarSuccess = $false
 
 $tarCommand = (Get-Command tar -CommandType Application | Select-Object -First 1).Source
@@ -278,7 +281,7 @@ Write-Host ("Tamaño de la carpeta descomprimida: {0:N0} MB" -f ($totalSize / 1M
 if ($allOk -and $tarSuccess) {
     Write-Host "`nTodo listo. Copiá el .tar.gz al pendrive." -ForegroundColor Green
     Write-Host "En Linux:" -ForegroundColor Green
-    Write-Host "  tar -xzf RadioMaker-linux.tar.gz" -ForegroundColor White
+    Write-Host "  tar -xzf $tarName" -ForegroundColor White
     Write-Host "  cd RadioMaker-linux" -ForegroundColor White
     Write-Host "  bash run.sh" -ForegroundColor White
 } else {

@@ -17,23 +17,31 @@ To update, close RadioMaker and its add-ons, then replace `RadioMaker.app` in Ap
 
 ## Build the DMGs
 
-Run these commands from the repository root on macOS with PowerShell 7, the Xcode Command Line Tools, and the .NET SDK.
+Run this command from the repository root with PowerShell 7 and the .NET SDK:
 
 ```powershell
 pwsh -File ./build-mac-installer.ps1
 ```
 
-The command writes a TAR.GZ and a DMG per architecture to `publish/`. Pass `-RuntimeIdentifier osx-x64` or `-RuntimeIdentifier osx-arm64` to select one target. If you already have a publish output, combine the target with `-PublishedDirectory` to generate only the DMG using the packaging tools. Use `-OutputDirectory` to save the DMGs elsewhere. The VST3 bridge is included when the publication also contains its license notice.
+On Windows, the command writes both publish directories and TAR.GZ archives to `publish/`. On macOS, it also creates the two DMGs using the Xcode Command Line Tools and the macOS packaging tools. Pass `-RuntimeIdentifier osx-x64` or `-RuntimeIdentifier osx-arm64` to select one target. On macOS, combine that option with `-PublishedDirectory` to package an existing publish output. The VST3 bridge is included when the publication also contains its license notice.
 
-If you already have the published files, you can also build the DMG in Terminal using the macOS tools without PowerShell. Pass the actual version of your publish:
+To finish on a Mac after publishing on Windows, open Terminal in the repository root and run the following. The packager reads the version from each publish directory and writes the DMGs to Downloads:
 
 ```bash
-bash ./distribution/macos/create-dmg.sh osx-arm64 ./publish/RadioMaker-mac-arm64 2.01.261209.2330 "$HOME/Downloads"
+bash ./distribution/macos/create-dmg.sh osx-x64 ./publish/RadioMaker-mac-x64 "" "$HOME/Downloads"
+bash ./distribution/macos/create-dmg.sh osx-arm64 ./publish/RadioMaker-mac-arm64 "" "$HOME/Downloads"
 ```
 
 ## Portable package
 
 If you downloaded the `.tar.gz`, extract it to a local folder. From that folder, run `bash first-run.sh` once, then use `./run.sh` to start RadioMaker.
+
+## Language and playback controls
+
+On first launch, choose **English**, **Español**, or **Português (Brasil)**. If you close the picker, RadioMaker uses the system language when supported and defaults to English otherwise. To change it later, open **Settings → Interface language**. RMVoice, RMWave, and RMCast each save their own language preference. With Portuguese selected, the welcome recording and the default RMVoice announcements play in Spanish.
+
+- **Carts** are numbered from 1, starting at the top left. Drag audio onto a **+** to assign it. The button shows the duration in larger text. Hover over it to see the file path. Click **X** in the upper right or right-click and choose **Clear cart** to remove the assignment. Empty carts have no tooltip.
+- Right-click the **VU meter** in the top panel to choose **Classic view** or **Centered view**. In centered view, both channels start in the middle and extend toward their respective edges. RadioMaker remembers the view.
 
 ## Troubleshooting
 

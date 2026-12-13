@@ -48,9 +48,9 @@ public sealed partial class MainWindow : Window
         InitializeTitleBar();
         _meterTimer.Tick += (_, _) => RefreshMeter();
 
-        string language = _preferences.Language ?? Option(args, "--language") ??
-            CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        Language.SelectedIndex = language == "es" ? 0 : 1;
+        var language = _preferences.Language ?? Option(args, "--language") ?? CultureInfo.CurrentUICulture.Name;
+        Language.ItemsSource = CastStrings.Languages;
+        Language.SelectedItem = CastStrings.ResolveLanguage(language);
         Populate(_preferences.Settings);
         AirSourceLabel.IsVisible = _hosted;
         StandaloneSource.IsVisible = !_hosted;
@@ -79,7 +79,8 @@ public sealed partial class MainWindow : Window
 
         Language.SelectionChanged += (_, _) =>
         {
-            _preferences = _preferences with { Language = IsSpanish ? "es" : "en" };
+            if (Language.SelectedItem is not CastLanguage selected) return;
+            _preferences = _preferences with { Language = selected.Culture.Name };
             SavePreferences();
             Render();
         };
@@ -109,10 +110,9 @@ public sealed partial class MainWindow : Window
         return index >= 0 && index + 1 < args.Length ? args[index + 1] : null;
     }
 
-    private bool IsSpanish => Language.SelectedIndex == 0;
     private bool IsIcecast => Protocol.SelectedIndex != 1;
     private bool IsLightTheme => _preferences.Theme == "light";
-    private string T(string key) => CastStrings.Get(key, IsSpanish);
+    private string T(string key) => CastStrings.Get(key, Language.SelectedItem as CastLanguage);
 
     private void InitializeTitleBar()
     {
@@ -314,6 +314,7 @@ public sealed partial class MainWindow : Window
     {
         RenderThemeButton();
         RenderWindowButtons();
+        Title = TitleLabel.Text = T("WindowTitle");
         AutomationProperties.SetName(Language, T("Language"));
         SourceLabel.Text = T("Source");
         AirSourceLabel.Text = T("Air");

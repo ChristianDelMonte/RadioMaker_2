@@ -18,11 +18,15 @@ The add-ons included in the package extend its features:
 
 ## 2. Getting started
 
-At first launch, you can choose English or Spanish. If you close the language
-picker, RadioMaker uses Spanish on systems it detects as Spanish and English
-for other languages. The welcome presentation plays in the selected language
-and appears once per user profile. You can change the language later in
-**Settings**.
+RadioMaker and all three add-ons support **English**, **Español**, and **Português (Brasil)**. RadioMaker asks once before the splash screen. Closing the picker selects the system language when supported and English otherwise. To switch later, go to **Settings → Interface language**.
+
+Each add-on remembers its own language.
+
+- **RMVoice** starts in the system language. Use the selector next to the theme button above the voice profiles.
+- **RMWave** starts in the system language. Open **Language** and choose **Português (Brasil)**, **English**, or **Español**.
+- **RMCast** uses RadioMaker’s language when opened from **Add-ons** and the system language when run separately. The language you choose at the top of the RMCast window takes precedence on subsequent launches.
+
+The welcome presentation plays once per user profile. With Portuguese selected, the welcome recording and the default RMVoice time and weather announcements play in Spanish. Custom profiles use their own recordings.
 
 ### 2.1 Check the audio output
 
@@ -157,12 +161,15 @@ Cart is a soundboard for triggering audio directly. Each button can have an assi
 
 ![RadioMaker Carts](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Carts.jpg)
 
-- Choose **Edit** on a button to assign or change its file and options.
-- Select a button and choose **Play** to trigger it.
-- Use **Stop All** to stop audio started from the board.
-- Enable or disable crossfade between Carts from the toolbar or Settings.
-- Choose the output using the Cart bus selector.
-- Right-click a button to edit it, edit its tags, open its project in RMWave, play it, stop it, or clear its assignment.
+The number in the upper-left corner identifies the button. Numbers start at 1 and increase from left to right, row by row. Empty carts show **+** and have no tooltip.
+
+1. Drag a file from **File Manager** onto a button, or right-click and choose **Edit**. Dropping another file on the same button replaces its audio.
+2. Check the duration in the lower-left corner. It now uses larger text. Hover over the button to see the file path.
+3. Double-click the button to play or stop its audio. You can also select it and choose **Play selected cart**. Use **Stop all carts** to stop the entire board.
+4. To clear a cart, click **X** in the upper-right corner or right-click and choose **Clear cart**. This removes the audio assignment and label, leaving the original file on disk. The **+** returns and the tooltip disappears.
+5. Save the board as a `.rcb` file to keep your changes.
+
+The context menu also lets you edit audio tags or open an assigned `.rmw` project in RMWave. Use the toolbar or **Settings** to toggle crossfade between carts. Choose the output with the board’s bus selector.
 
 You can keep more than one Cart board open in tabs. Chainers are not inserted into Cart playback.
 
@@ -180,6 +187,13 @@ In the lower center panel:
 ![RadioMaker Spectrum Mode 4](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Spectrum_4.jpg)
 
 The top panel shows the current and next audio. The mini visualizer and VU meter follow the active source, including RMVoice announcements when a stream is available.
+
+Right-click the **VU meter** in the top panel to select a view. A check mark identifies the active view. RadioMaker remembers it between sessions.
+
+- **Classic view** shows two rows. Both channels grow from left to right.
+- **Centered view** shows both channels on one row. From the center, the left channel grows to the left and the right channel to the right. The loudest levels are at the outer edges.
+
+Under **Settings → VU meter → Orientation**, select **Centered view** to preview it with **Console**, **LedSegments**, or **Minimal**. The **Vertical** option applies to the preview. The top panel uses the classic view when you select **Vertical** or **Horizontal**.
 
 Open **Settings** to adjust:
 

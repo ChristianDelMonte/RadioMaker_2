@@ -7,17 +7,22 @@ fail() {
 }
 
 [[ "$(uname -s)" == Darwin ]] || fail "Generá el DMG en macOS."
-[[ $# -ge 3 && $# -le 4 ]] || fail "Uso: bash create-dmg.sh <osx-x64|osx-arm64> <publicación> <versión> [salida]"
+[[ $# -ge 2 && $# -le 4 ]] || fail "Uso: bash create-dmg.sh <osx-x64|osx-arm64> <publicación> [versión] [salida]"
 
 rid=$1
 published=$2
-version=$3
+version=${3:-}
 output=${4:-"$PWD"}
 case "$rid" in
     osx-x64) architecture=x86_64; label=Intel ;;
     osx-arm64) architecture=arm64; label="Apple Silicon" ;;
     *) fail "Arquitectura macOS no válida: $rid" ;;
 esac
+[[ -d "$published" ]] || fail "No se encontró la publicación: $published"
+if [[ -z "$version" ]]; then
+    [[ -r "$published/radiomaker-version.txt" ]] || fail "La publicación no contiene radiomaker-version.txt. Pasá la versión como tercer argumento."
+    version=$(cat "$published/radiomaker-version.txt")
+fi
 if [[ "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]{4})([0-9]{2})\.([0-9]{2})[0-9]{2}$ ]]; then
     short_version="$((10#${BASH_REMATCH[1]})).$((10#${BASH_REMATCH[2]})).0"
     build_version="$((10#${BASH_REMATCH[3]})).$((10#${BASH_REMATCH[4]})).$((10#${BASH_REMATCH[5]}))"
@@ -25,7 +30,6 @@ else
     fail "La versión debe tener el formato de RadioMaker: mayor.menor.AAMMDD.HHmm."
 fi
 
-[[ -d "$published" ]] || fail "No se encontró la publicación: $published"
 published=$(cd "$published" && pwd -P)
 mac_files=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 repository=$(cd "$mac_files/../.." && pwd -P)

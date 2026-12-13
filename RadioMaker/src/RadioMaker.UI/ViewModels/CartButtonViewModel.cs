@@ -32,6 +32,7 @@ public sealed partial class CartButtonViewModel : ViewModelBase, IDisposable
     private const string DragOverBackgroundHex = "#3300E5FF";
 
     public CartButton Source => _button;
+    public int ButtonNumber { get; }
 
     public event EventHandler? Changed;
 
@@ -68,6 +69,7 @@ public sealed partial class CartButtonViewModel : ViewModelBase, IDisposable
                 : string.Empty);
 
     public bool HasFile => !string.IsNullOrWhiteSpace(FilePath);
+    public string? FileTooltip => HasFile ? FilePath : null;
     public bool HasNoFile => !HasFile;
     public bool HasHotkey => !string.IsNullOrWhiteSpace(Hotkey);
 
@@ -169,13 +171,14 @@ public sealed partial class CartButtonViewModel : ViewModelBase, IDisposable
     public double EffectiveOpacity => IsEnabled ? 1.0 : 0.4;
 
     /// -------------Muestra la etiqueta o un placeholder si no hay nada.</summary>
-    public string ButtonText => HasFile ? DisplayLabel : "(vacio)";
+    public string ButtonText => HasFile ? DisplayLabel : "+";
 
     // ───── Constructor ───────────────────────────────────────────────────
 
-    public CartButtonViewModel(CartButton button)
+    public CartButtonViewModel(CartButton button, int buttonNumber)
     {
         _button = button;
+        ButtonNumber = buttonNumber;
 
         _filePath = button.FilePath;
         _label = button.Label;
@@ -320,6 +323,7 @@ public sealed partial class CartButtonViewModel : ViewModelBase, IDisposable
         ApplyToModel();
         OnPropertyChanged(nameof(DisplayLabel));
         OnPropertyChanged(nameof(HasFile));
+        OnPropertyChanged(nameof(FileTooltip));
         OnPropertyChanged(nameof(HasNoFile));
         OnPropertyChanged(nameof(ButtonText));
 

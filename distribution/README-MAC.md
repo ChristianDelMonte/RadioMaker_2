@@ -17,23 +17,31 @@ Para actualizar, cerrá RadioMaker y sus complementos antes de reemplazar `Radio
 
 ## Generar los DMG
 
-Ejecutá estos comandos en macOS desde la raíz del repositorio, con PowerShell 7, las herramientas de línea de comandos de Xcode y el SDK de .NET.
+Ejecutá este comando desde la raíz del repositorio, con PowerShell 7 y el SDK de .NET:
 
 ```powershell
 pwsh -File ./build-mac-installer.ps1
 ```
 
-El comando genera un TAR.GZ y un DMG por arquitectura en `publish/`. Usá `-RuntimeIdentifier osx-x64` o `-RuntimeIdentifier osx-arm64` para limitarlo a un destino. Si ya tenés una publicación, combiná ese parámetro con `-PublishedDirectory` para generar solo el DMG. Ese modo precisa las herramientas de empaquetado. Podés usar `-OutputDirectory` para guardar los DMG en otra carpeta. El puente VST3 se incluye cuando la publicación también contiene su aviso de licencia.
+En Windows, el comando deja las dos carpetas publicadas y sus TAR.GZ en `publish/`. En macOS, también genera los dos DMG con las herramientas de línea de comandos de Xcode y macOS. Usá `-RuntimeIdentifier osx-x64` o `-RuntimeIdentifier osx-arm64` para elegir un solo destino. En macOS, podés combinar ese parámetro con `-PublishedDirectory` para empaquetar una publicación existente. El puente VST3 se incluye si está presente junto a su aviso de licencia.
 
-Si la publicación ya está lista, también podés armar el DMG desde Terminal con las herramientas de macOS, sin PowerShell. Pasá la versión real de esa publicación:
+Para terminar en la Mac una publicación preparada en Windows, abrí una Terminal en la raíz del repositorio y ejecutá lo siguiente. El empaquetador lee la versión de cada carpeta y escribe los DMG en Descargas:
 
 ```bash
-bash ./distribution/macos/create-dmg.sh osx-arm64 ./publish/RadioMaker-mac-arm64 2.01.261209.2330 "$HOME/Downloads"
+bash ./distribution/macos/create-dmg.sh osx-x64 ./publish/RadioMaker-mac-x64 "" "$HOME/Downloads"
+bash ./distribution/macos/create-dmg.sh osx-arm64 ./publish/RadioMaker-mac-arm64 "" "$HOME/Downloads"
 ```
 
 ## Paquete portable
 
 Si elegiste el `.tar.gz`, extraelo en una carpeta local. Desde esa carpeta, ejecutá `bash first-run.sh` una vez y luego `./run.sh` para iniciar RadioMaker.
+
+## Idioma y controles de reproducción
+
+En el primer inicio, elegí **Español**, **English** o **Português (Brasil)**. Si cerrás el selector, RadioMaker usa el idioma del sistema cuando está disponible y, en los demás casos, inicia en inglés. Podés cambiarlo en **Configuración → Idioma de la interfaz**. RMVoice, RMWave y RMCast guardan su propia preferencia. Con la interfaz en portugués, la presentación y las locuciones predeterminadas de RMVoice se escuchan en español.
+
+- En **Carts**, los botones se numeran desde el 1, empezando arriba a la izquierda. Arrastrá un audio sobre el **+** para asignarlo. La duración se muestra con letra más grande y al pasar el puntero aparece la ruta. Para quitar la asignación, pulsá la **X** de arriba a la derecha o hacé clic derecho y elegí **Limpiar botón**. Los botones vacíos no muestran ayuda emergente.
+- Hacé clic derecho sobre el **VU Meter** del panel superior y elegí **Vista clásica** o **Vista centrada**. En la centrada, los canales parten del medio y crecen hacia la izquierda y la derecha, respectivamente. RadioMaker recuerda la vista elegida.
 
 ## Si algo no funciona
 

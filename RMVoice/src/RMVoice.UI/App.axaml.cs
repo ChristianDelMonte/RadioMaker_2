@@ -27,7 +27,7 @@ public partial class App : Application
             {
                 OwnsBass = true,
                 UserAgent = "RMVoice.App/1.0",
-                InterfaceLanguage = VoiceLocalizationService.CurrentCulture.TwoLetterISOLanguageName
+                InterfaceLanguage = VoiceLocalizationService.CurrentLanguage
             });
 
             try

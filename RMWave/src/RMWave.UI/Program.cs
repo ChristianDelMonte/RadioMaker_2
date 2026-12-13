@@ -134,7 +134,7 @@ class Program
 
             Console.WriteLine("***************************************************");
             Console.WriteLine("** RadioMaker Wave Editor.");
-            Console.WriteLine(CliFormat("** Versión {0} - Última compilación: {1:yyyy-MM-dd}", "** Version {0} - Last build: {1:yyyy-MM-dd}", versionStr, buildDate));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.Version", versionStr, buildDate));
             Console.WriteLine("---------------------------------------------------");
             Console.WriteLine();
         }
@@ -147,14 +147,8 @@ class Program
         }
     }
 
-    private static string Cli(string spanish, string english) =>
-        WaveLocalizationService.CurrentCulture.TwoLetterISOLanguageName == "en" ? english : spanish;
-
-    private static string CliFormat(string spanish, string english, params object?[] args) =>
-        string.Format(WaveLocalizationService.CurrentCulture, Cli(spanish, english), args);
-
     private static string BoolLabel(bool value) =>
-        value ? Cli("Sí", "Yes") : Cli("No", "No");
+        value ? WaveLocalizationService.GetString("Loc.RMWave.Cli.Yes") : WaveLocalizationService.GetString("Loc.RMWave.Cli.No");
 
     // ==========================================
     // MODO CLI
@@ -178,8 +172,8 @@ class Program
                 {
                     if (args.Length < 2)
                     {
-                        Console.WriteLine(Cli("Error: Debes especificar el archivo del proyecto.", "Error: You must specify the project file."));
-                        Console.WriteLine(Cli("Uso: RMWave -reproducir <proyecto.rmw>", "Usage: RMWave play <project.rmw>"));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ProjectRequired"));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.PlayUsage"));
                         return;
                     }
 
@@ -206,8 +200,8 @@ class Program
                             }
                             else
                             {
-                                Console.WriteLine(Cli("Error: Debes especificar el nombre del dispositivo.", "Error: You must specify the device name."));
-                                Console.WriteLine(Cli("Uso: RMWave -reproducir <proyecto.rmw> -dispositivo <nombre>", "Usage: RMWave play <project.rmw> -device <name>"));
+                                Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.DeviceRequired"));
+                                Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.DeviceUsage"));
                                 return;
                             }
                         }
@@ -222,8 +216,8 @@ class Program
                 {
                     if (args.Length < 3)
                     {
-                        Console.WriteLine(Cli("Error: Debes especificar el archivo de entrada y salida.", "Error: You must specify the input and output files."));
-                        Console.WriteLine(Cli("Uso: RMWave -exportar <proyecto.rmw> <salida.wav|mp3>", "Usage: RMWave export <project.rmw> <output.wav|mp3>"));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ExportFilesRequired"));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ExportUsage"));
                         return;
                     }
 
@@ -235,8 +229,8 @@ class Program
                 {
                     if (args.Length < 2)
                     {
-                        Console.WriteLine(Cli("Error: Debes especificar el archivo del proyecto.", "Error: You must specify the project file."));
-                        Console.WriteLine(Cli("Uso: RMWave -info <proyecto.rmw>", "Usage: RMWave info <project.rmw>"));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ProjectRequired"));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.InfoUsage"));
                         return;
                     }
 
@@ -249,7 +243,7 @@ class Program
                 {
                     if (args.Length < 2)
                     {
-                        Console.WriteLine(Cli("Uso: RMWave -listarmarcadores <proyecto.rmw>", "Usage: RMWave listmarkers <project.rmw>"));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ListMarkersUsage"));
                         return;
                     }
                     ListMarkers(args[1]);
@@ -261,7 +255,7 @@ class Program
                 {
                     if (args.Length < 3)
                     {
-                        Console.WriteLine(Cli("Uso: RMWave -reproducirmarcador <proyecto.rmw> <nombre_marcador> [-dispositivo X] [-silent]", "Usage: RMWave playmarker <project.rmw> <marker_name> [-device X] [-silent]"));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.PlayMarkerUsage"));
                         return;
                     }
                     var (devName, isSilent) = ParsePlaybackFlags(args, 3);
@@ -274,12 +268,12 @@ class Program
                 {
                     if (args.Length < 4)
                     {
-                        Console.WriteLine(Cli("Uso: RMWave -reproducirrango <proyecto.rmw> <inicio> <fin> [-dispositivo X] [-silent]", "Usage: RMWave playrange <project.rmw> <start> <end> [-device X] [-silent]"));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.PlayRangeUsage"));
                         return;
                     }
                     if (!ParseCliTime(args[2], out double rangeStart) || !ParseCliTime(args[3], out double rangeEnd))
                     {
-                        Console.WriteLine(Cli("Error: Formato de tiempo inválido. Use segundos (90) o hh:mm:ss (0:01:30).", "Error: Invalid time format. Use seconds (90) or hh:mm:ss (0:01:30)."));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.InvalidTime"));
                         return;
                     }
                     var (devName, isSilent) = ParsePlaybackFlags(args, 4);
@@ -292,7 +286,7 @@ class Program
                 {
                     if (args.Length < 3)
                     {
-                        Console.WriteLine(Cli("Uso: RMWave -importarmarcadores <proyecto.rmw> <regiones.txt> [salida.rmw]", "Usage: RMWave importmarkers <project.rmw> <regions.txt> [output.rmw]"));
+                        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ImportMarkersUsage"));
                         return;
                     }
                     string outputPath = args.Length >= 4 ? args[3] : args[1];
@@ -301,7 +295,7 @@ class Program
                 }
 
             default:
-                Console.WriteLine(CliFormat("Comando desconocido: {0}", "Unknown command: {0}", args[0]));
+                Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.UnknownCommand", args[0]));
                 Console.WriteLine();
                 PrintUsage();
                 break;
@@ -312,30 +306,30 @@ class Program
     {
         Console.WriteLine("RMWave - RadioMaker Wave Editor");
         Console.WriteLine();
-        Console.WriteLine(Cli("Uso general:", "General usage:"));
-        Console.WriteLine(Cli("  RMWave                                                    Abre la interfaz gráfica", "  RMWave                                                    Opens the graphical interface"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.GeneralUsage"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.OpenGui"));
         Console.WriteLine();
-        Console.WriteLine(Cli("Reproducción:", "Playback:"));
-        Console.WriteLine(Cli("  RMWave -reproducir <proyecto.rmw> [-dispositivo X] [-silent]", "  RMWave play <project.rmw> [-device X] [-silent]"));
-        Console.WriteLine(Cli("  RMWave -reproducirmarcador <proyecto.rmw> <nombre> [-dispositivo X] [-silent]", "  RMWave playmarker <project.rmw> <name> [-device X] [-silent]"));
-        Console.WriteLine(Cli("  RMWave -reproducirrango <proyecto.rmw> <inicio> <fin> [-dispositivo X] [-silent]", "  RMWave playrange <project.rmw> <start> <end> [-device X] [-silent]"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.Playback"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.PlayHelp"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.PlayMarkerHelp"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.PlayRangeHelp"));
         Console.WriteLine();
-        Console.WriteLine(Cli("Marcadores:", "Markers:"));
-        Console.WriteLine(Cli("  RMWave -listarmarcadores <proyecto.rmw>", "  RMWave listmarkers <project.rmw>"));
-        Console.WriteLine(Cli("  RMWave -importarmarcadores <proyecto.rmw> <regiones.txt> [salida.rmw]", "  RMWave importmarkers <project.rmw> <regions.txt> [output.rmw]"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.Markers"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ListMarkersHelp"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ImportMarkersHelp"));
         Console.WriteLine();
-        Console.WriteLine(Cli("Exportación:", "Export:"));
-        Console.WriteLine(Cli("  RMWave -exportar <proyecto.rmw> <salida.wav|mp3>", "  RMWave export <project.rmw> <output.wav|mp3>"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.Export"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ExportHelp"));
         Console.WriteLine();
-        Console.WriteLine(Cli("Información:", "Information:"));
-        Console.WriteLine(Cli("  RMWave -info <proyecto.rmw>", "  RMWave info <project.rmw>"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.Info"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.InfoHelp"));
         Console.WriteLine();
-        Console.WriteLine(Cli("Opciones:", "Options:"));
-        Console.WriteLine(Cli("  -dispositivo <nombre> / -device <name>   Selecciona el dispositivo de salida de audio", "  -device <name>          Selects the audio output device (-dispositivo is also accepted)"));
-        Console.WriteLine(Cli("  -silent                 No muestra información en la consola", "  -silent                 Hides console output"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.Options"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.DeviceHelp"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.SilentHelp"));
         Console.WriteLine();
-        Console.WriteLine(Cli("Formatos de tiempo: segundos (90), mm:ss (1:30), hh:mm:ss (0:01:30)", "Time formats: seconds (90), mm:ss (1:30), hh:mm:ss (0:01:30)"));
-        Console.WriteLine(Cli("Durante la reproducción: ESC cancela", "During playback: ESC cancels"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.TimeFormats"));
+        Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.CancelPlayback"));
     }
 
     // ==========================================
@@ -346,7 +340,7 @@ class Program
     {
         if (!System.IO.File.Exists(filePath))
         {
-            Console.WriteLine(CliFormat("Error: El archivo no existe: {0}", "Error: File does not exist: {0}", filePath));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.FileMissing", filePath));
             return;
         }
 
@@ -355,8 +349,8 @@ class Program
 
         if (!silent)
         {
-            Console.WriteLine(CliFormat("Reproduciendo: {0}", "Playing: {0}", System.IO.Path.GetFileName(filePath)));
-            Console.WriteLine(CliFormat("Duración: {0}", "Duration: {0}", FormatDuration(project.Duration)));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.Playing", System.IO.Path.GetFileName(filePath)));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.Duration", FormatDuration(project.Duration)));
         }
 
         await PlaySegmentAsync(project, 0, project.Duration, deviceName, silent);
@@ -370,7 +364,7 @@ class Program
     {
         if (!System.IO.File.Exists(filePath))
         {
-            Console.WriteLine(CliFormat("Error: El archivo no existe: {0}", "Error: File does not exist: {0}", filePath));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.FileMissing", filePath));
             return;
         }
 
@@ -379,14 +373,14 @@ class Program
             var project = LoadProjectFromFile(filePath);
             if (project == null) return;
 
-            Console.WriteLine(CliFormat("Proyecto cargado: {0} pista(s), duración: {1}", "Project loaded: {0} track(s), duration: {1}", project.Tracks.Count, FormatDuration(project.Duration)));
-            Console.WriteLine(CliFormat("Exportando a: {0}", "Exporting to: {0}", outputPath));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.ProjectLoaded", project.Tracks.Count, FormatDuration(project.Duration)));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.ExportDestination", outputPath));
 
             using var engine = new TimelinePlayer(ownsBass: true);
 
             if (!engine.Init())
             {
-                Console.WriteLine(Cli("Error: No se pudo inicializar el motor de audio.", "Error: Could not initialize the audio engine."));
+                Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.EngineError"));
                 return;
             }
 
@@ -398,19 +392,19 @@ class Program
             {
                 await engine.RenderToMp3Async(
                     outputPath,
-                    progress => Console.Write(CliFormat("\r  Exportando MP3: {0:F0}%", "\r  Exporting MP3: {0:F0}%", progress * 100)),
+                    progress => Console.Write(WaveLocalizationService.Format("Loc.RMWave.Cli.ExportMp3Progress", progress * 100)),
                     status => Console.WriteLine($"\n  {WaveLocalizationService.TranslateExportStatus(status)}"));
             }
             else
             {
                 await engine.RenderToFileAsync(
                     outputPath,
-                    progress => Console.Write(CliFormat("\r  Exportando WAV: {0:F0}%", "\r  Exporting WAV: {0:F0}%", progress * 100)),
+                    progress => Console.Write(WaveLocalizationService.Format("Loc.RMWave.Cli.ExportWavProgress", progress * 100)),
                     status => Console.WriteLine($"\n  {WaveLocalizationService.TranslateExportStatus(status)}"));
             }
 
             Console.WriteLine();
-            Console.WriteLine(Cli("Exportación completada.", "Export completed."));
+            Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ExportCompleted"));
         }
         catch (Exception ex)
         {
@@ -426,7 +420,7 @@ class Program
     {
         if (!System.IO.File.Exists(filePath))
         {
-            Console.WriteLine(CliFormat("Error: El archivo no existe: {0}", "Error: File does not exist: {0}", filePath));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.FileMissing", filePath));
             return;
         }
 
@@ -435,10 +429,10 @@ class Program
             var project = LoadProjectFromFile(filePath);
             if (project == null) return;
 
-            Console.WriteLine(Cli("Información del proyecto:", "Project information:"));
-            Console.WriteLine(CliFormat("  Pistas:       {0}", "  Tracks:       {0}", project.Tracks.Count));
-            Console.WriteLine(CliFormat("  Duración:     {0}", "  Duration:     {0}", FormatDuration(project.Duration)));
-            Console.WriteLine(CliFormat("  Frecuencia de muestreo: {0} Hz", "  Sample rate:              {0} Hz", project.SampleRate));
+            Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.ProjectInfo"));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.TrackCount", project.Tracks.Count));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.ProjectDuration", FormatDuration(project.Duration)));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.SampleRate", project.SampleRate));
             Console.WriteLine();
 
             int totalClips = 0;
@@ -447,21 +441,21 @@ class Program
             {
                 totalClips += track.Clips.Count;
 
-                Console.WriteLine(CliFormat("  Pista: {0}", "  Track: {0}", track.Name));
-                Console.WriteLine(CliFormat("    Volumen: {0:F2}  |  Pan: {1:F2}  |  Silencio: {2}  |  Solo: {3}", "    Volume: {0:F2}  |  Pan: {1:F2}  |  Mute: {2}  |  Solo: {3}", track.Volume, track.Pan, BoolLabel(track.Mute), BoolLabel(track.Solo)));
-                Console.WriteLine(CliFormat("    Filas: {0}  |  Clips: {1}", "    Rows: {0}  |  Clips: {1}", track.RowCount, track.Clips.Count));
+                Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.Track", track.Name));
+                Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.TrackControls", track.Volume, track.Pan, BoolLabel(track.Mute), BoolLabel(track.Solo)));
+                Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.TrackRows", track.RowCount, track.Clips.Count));
 
                 foreach (var clip in track.Clips)
                 {
                     Console.WriteLine($"      [{clip.Row}] {clip.Name}");
-                    Console.WriteLine(CliFormat("          Inicio: {0:F2}s  |  Duración: {1:F2}s  |  Desplazamiento: {2:F2}s", "          Start: {0:F2}s  |  Duration: {1:F2}s  |  Offset: {2:F2}s", clip.StartTime, clip.Duration, clip.SourceOffset));
+                    Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.ClipTimes", clip.StartTime, clip.Duration, clip.SourceOffset));
                     Console.WriteLine($"          Gain: {clip.Gain:F2}  |  Fade In: {clip.FadeIn:F2}s  |  Fade Out: {clip.FadeOut:F2}s");
                 }
 
                 Console.WriteLine();
             }
 
-            Console.WriteLine(CliFormat("  Total de clips: {0}", "  Total clips: {0}", totalClips));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.TotalClips", totalClips));
         }
         catch (Exception ex)
         {
@@ -482,7 +476,7 @@ class Program
 
             if (project == null)
             {
-                Console.WriteLine(Cli("Error: No se pudo deserializar el proyecto.", "Error: Could not deserialize the project."));
+                Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.DeserializeError"));
                 return null;
             }
 
@@ -493,7 +487,7 @@ class Program
                 {
                     if (!System.IO.File.Exists(clip.FilePath))
                     {
-                        Console.WriteLine(CliFormat("  Advertencia: Archivo no encontrado: {0}", "  Warning: File not found: {0}", clip.FilePath));
+                        Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.FileMissingWarning", clip.FilePath));
                         missingFiles++;
                     }
                 }
@@ -501,14 +495,14 @@ class Program
 
             if (missingFiles > 0)
             {
-                Console.WriteLine(CliFormat("  {0} archivo(s) de audio no encontrado(s).", "  {0} audio file(s) not found.", missingFiles));
+                Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.MissingAudioCount", missingFiles));
             }
 
             return project;
         }
         catch (Exception ex)
         {
-            Console.WriteLine(CliFormat("Error cargando proyecto: {0}", "Error loading project: {0}", ex.Message));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.LoadError", ex.Message));
             return null;
         }
     }
@@ -524,11 +518,11 @@ class Program
 
         if (project.Markers.Count == 0)
         {
-            Console.WriteLine(Cli("El proyecto no tiene marcadores.", "The project has no markers."));
+            Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.NoMarkers"));
             return;
         }
 
-        Console.WriteLine(CliFormat("Marcadores del proyecto ({0}):", "Project markers ({0}):", project.Markers.Count));
+        Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.ProjectMarkers", project.Markers.Count));
         Console.WriteLine();
 
         var ordered = project.Markers.OrderBy(m => m.Time).ToList();
@@ -538,7 +532,7 @@ class Program
             double nextTime = (i + 1 < ordered.Count) ? ordered[i + 1].Time : project.Duration;
             double segDuration = Math.Max(0, nextTime - m.Time);
 
-            Console.WriteLine(CliFormat("  {0,3}. {1,-20}  Inicio: {2}   Duración: {3}", "  {0,3}. {1,-20}  Start: {2}   Duration: {3}", i + 1, m.Name, FormatDuration(m.Time), FormatDuration(segDuration)));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.MarkerRow", i + 1, m.Name, FormatDuration(m.Time), FormatDuration(segDuration)));
         }
     }
 
@@ -557,11 +551,11 @@ class Program
 
         if (marker == null)
         {
-            Console.WriteLine(CliFormat("Error: No se encontró el marcador '{0}'.", "Error: Marker '{0}' was not found.", markerName));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.MarkerMissing", markerName));
             if (project.Markers.Count > 0)
             {
                 Console.WriteLine();
-                Console.WriteLine(Cli("Marcadores disponibles:", "Available markers:"));
+                Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.AvailableMarkers"));
                 foreach (var m in project.Markers.OrderBy(x => x.Time))
                     Console.WriteLine($"  {m.Name}  ({FormatDuration(m.Time)})");
             }
@@ -579,8 +573,8 @@ class Program
 
         if (!silent)
         {
-            Console.WriteLine(CliFormat("Reproduciendo marcador: '{0}'", "Playing marker: '{0}'", marker.Name));
-            Console.WriteLine(CliFormat("Desde {0} hasta {1}", "From {0} to {1}", FormatDuration(startTime), FormatDuration(endTime)));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.PlayingMarker", marker.Name));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.FromTo", FormatDuration(startTime), FormatDuration(endTime)));
         }
 
         await PlaySegmentAsync(project, startTime, endTime, deviceName, silent);
@@ -597,13 +591,13 @@ class Program
 
         if (endTime <= startTime)
         {
-            Console.WriteLine(Cli("Error: El fin del rango debe ser mayor que el inicio.", "Error: The range end must be later than its start."));
+            Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.InvalidRange"));
             return;
         }
 
         if (!silent)
         {
-            Console.WriteLine(CliFormat("Reproduciendo rango: {0} a {1}", "Playing range: {0} to {1}", FormatDuration(startTime), FormatDuration(endTime)));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.PlayingRange", FormatDuration(startTime), FormatDuration(endTime)));
         }
 
         await PlaySegmentAsync(project, startTime, endTime, deviceName, silent);
@@ -619,7 +613,7 @@ class Program
 
         if (!engine.Init())
         {
-            Console.WriteLine(Cli("Error: No se pudo inicializar el motor de audio.", "Error: Could not initialize the audio engine."));
+            Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.EngineError"));
             return;
         }
 
@@ -629,7 +623,7 @@ class Program
             if (deviceId >= 0)
                 engine.SetDevice(deviceId);
             else if (!silent)
-                Console.WriteLine(CliFormat("Advertencia: Dispositivo '{0}' no encontrado. Usando dispositivo por defecto.", "Warning: Device '{0}' not found. Using the default device.", deviceName));
+                Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.DeviceFallback", deviceName));
         }
 
         engine.LoadProject(project);
@@ -644,7 +638,7 @@ class Program
 
         if (!engine.Play())
         {
-            Console.WriteLine(Cli("Error: No se pudo iniciar la reproducción.", "Error: Could not start playback."));
+            Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.PlaybackError"));
             return;
         }
 
@@ -660,7 +654,7 @@ class Program
             }
 
             if (!silent)
-                Console.Write(CliFormat("\rTranscurrido: {0}   ", "\rElapsed: {0}   ", FormatDuration(position)));
+                Console.Write(WaveLocalizationService.Format("Loc.RMWave.Cli.Elapsed", FormatDuration(position)));
 
             if (Console.KeyAvailable)
             {
@@ -668,7 +662,7 @@ class Program
                 if (key.Key == ConsoleKey.Escape)
                 {
                     engine.Stop();
-                    if (!silent) Console.WriteLine(Cli("\nReproducción cancelada.", "\nPlayback cancelled."));
+                    if (!silent) Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.Cancelled"));
                     return;
                 }
             }
@@ -677,7 +671,7 @@ class Program
         }
 
         if (!silent)
-            Console.WriteLine(Cli("\nReproducción finalizada.", "\nPlayback finished."));
+            Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.PlaybackFinished"));
     }
 
     // ==========================================
@@ -688,12 +682,12 @@ class Program
     {
         if (!System.IO.File.Exists(projectPath))
         {
-            Console.WriteLine(CliFormat("Error: El proyecto no existe: {0}", "Error: Project does not exist: {0}", projectPath));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.ProjectMissing", projectPath));
             return;
         }
         if (!System.IO.File.Exists(regionFilePath))
         {
-            Console.WriteLine(CliFormat("Error: El archivo de regiones no existe: {0}", "Error: Region file does not exist: {0}", regionFilePath));
+            Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.RegionFileMissing", regionFilePath));
             return;
         }
 
@@ -703,7 +697,7 @@ class Program
         var regions = ParseRegionFileCli(regionFilePath);
         if (regions.Count == 0)
         {
-            Console.WriteLine(Cli("No se encontraron regiones válidas en el archivo.", "No valid regions were found in the file."));
+            Console.WriteLine(WaveLocalizationService.GetString("Loc.RMWave.Cli.NoValidRegions"));
             return;
         }
 
@@ -727,8 +721,8 @@ class Program
         var json = System.Text.Json.JsonSerializer.Serialize(project, options);
         System.IO.File.WriteAllText(outputPath, json);
 
-        Console.WriteLine(CliFormat("{0} marcador(es) importados desde {1}.", "Imported {0} marker(s) from {1}.", added, System.IO.Path.GetFileName(regionFilePath)));
-        Console.WriteLine(CliFormat("Proyecto guardado en: {0}", "Project saved to: {0}", outputPath));
+        Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.MarkersImported", added, System.IO.Path.GetFileName(regionFilePath)));
+        Console.WriteLine(WaveLocalizationService.Format("Loc.RMWave.Cli.ProjectSaved", outputPath));
     }
 
     // ==========================================

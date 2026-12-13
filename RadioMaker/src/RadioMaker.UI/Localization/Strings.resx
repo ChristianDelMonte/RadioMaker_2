@@ -226,6 +226,8 @@
   <data name="Loc.Controls.VuMeter.StyleOrientation" xml:space="preserve"><value>Estilo y orientación</value></data>
   <data name="Loc.Controls.VuMeter.Style" xml:space="preserve"><value>Estilo</value></data>
   <data name="Loc.Controls.VuMeter.Orientation" xml:space="preserve"><value>Orientación</value></data>
+  <data name="Loc.Controls.VuMeter.Classic" xml:space="preserve"><value>Vista clásica</value></data>
+  <data name="Loc.Controls.VuMeter.Centered" xml:space="preserve"><value>Vista centrada</value></data>
   <data name="Loc.Controls.VuMeter.Structure" xml:space="preserve"><value>Estructura</value></data>
   <data name="Loc.Controls.VuMeter.ShowDbScale" xml:space="preserve"><value>Mostrar escala en dB</value></data>
   <data name="Loc.Controls.VuMeter.PeakHold" xml:space="preserve"><value>Marcador de peak hold</value></data>
@@ -1514,4 +1516,7 @@ caratula</value></data>
   <data name="Loc.Vst3Air.LiveTooltip" xml:space="preserve"><value>Abrir los efectos VST3 que están procesando Aire</value></data>
   <data name="Loc.Vst3Air.EditingLive" xml:space="preserve"><value>Editando el efecto de Aire en tiempo real.</value></data>
   <data name="Loc.Vst3Air.CloseEditor" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Loc.FirstRun.Title" xml:space="preserve"><value>RadioMaker — Idioma</value></data>
+  <data name="Loc.FirstRun.Prompt" xml:space="preserve"><value>Selecciona el idioma de la interfaz</value></data>
+  <data name="Loc.FirstRun.ChangeLater" xml:space="preserve"><value>Podrás cambiarlo luego en Configuración</value></data>
 </root>

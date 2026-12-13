@@ -7,10 +7,10 @@ using System.Globalization;
 namespace RadioMaker.UI.Controls;
 
 public enum VuMeterStyle { Console, LedSegments, Minimal }
-public enum VuMeterOrientation { Vertical, Horizontal }
+public enum VuMeterOrientation { Vertical, Horizontal, Centered }
 
 /// -------------
-/// Control de VU meter personalizable: 3 estilos, 2 orientaciones, todo bindable.
+/// Control de VU meter personalizable con tres estilos y tres orientaciones.
 ///
 /// El color de fondo (BackgroundColor) es theme-aware cuando NO se setea
 /// explicitamente:
@@ -203,33 +203,48 @@ public sealed class VuMeter : Control
     {
         double scaleHeight = ShowDbScale ? 20 : 0;
         double barAreaHeight = bounds.Height - scaleHeight - (ShowClipIndicator ? 18 : 0);
-        double barGap = 4;
-        double barHeight = (barAreaHeight - barGap) / 2;
-        if (barHeight < 8) barHeight = 8;
-
-        var barRectL = new Rect(bounds.X, bounds.Y, bounds.Width, barHeight);
-        var barRectR = new Rect(bounds.X, bounds.Y + barHeight + barGap, bounds.Width, barHeight);
-
-        if (ShowDbScale) DrawScaleHorizontal(ctx, barRectR.Bottom + 4, bounds.X, bounds.Width);
-
-        switch (Style)
+        const double barGap = 4;
+        bool centered = Orientation == VuMeterOrientation.Centered;
+        if (centered)
         {
-            case VuMeterStyle.Console:
-                DrawBarConsoleHorizontal(ctx, barRectL, LeftLevel, LeftPeak);
-                DrawBarConsoleHorizontal(ctx, barRectR, RightLevel, RightPeak);
-                break;
-            case VuMeterStyle.LedSegments:
-                DrawBarLedsHorizontal(ctx, barRectL, LeftLevel, LeftPeak);
-                DrawBarLedsHorizontal(ctx, barRectR, RightLevel, RightPeak);
-                break;
-            case VuMeterStyle.Minimal:
-                DrawBarMinimalHorizontal(ctx, barRectL, LeftLevel);
-                DrawBarMinimalHorizontal(ctx, barRectR, RightLevel);
-                break;
+            double halfWidth = (bounds.Width - barGap) / 2;
+            var half = new Rect(bounds.Center.X + barGap / 2, bounds.Y, halfWidth, Math.Max(1, barAreaHeight));
+
+            // Reflejar solo la barra conserva el sentido de los colores y del pico izquierdo.
+            using (ctx.PushTransform(new Matrix(-1, 0, 0, 1, 2 * bounds.Center.X, 0)))
+                DrawHorizontalBar(ctx, half, LeftLevel, LeftPeak);
+            DrawHorizontalBar(ctx, half, RightLevel, RightPeak);
+
+            if (ShowDbScale) DrawCenteredScale(ctx, half.Bottom + 4, bounds, halfWidth);
+        }
+        else
+        {
+            double barHeight = Math.Max(8, (barAreaHeight - barGap) / 2);
+            var barRectL = new Rect(bounds.X, bounds.Y, bounds.Width, barHeight);
+            var barRectR = new Rect(bounds.X, bounds.Y + barHeight + barGap, bounds.Width, barHeight);
+            DrawHorizontalBar(ctx, barRectL, LeftLevel, LeftPeak);
+            DrawHorizontalBar(ctx, barRectR, RightLevel, RightPeak);
+            if (ShowDbScale) DrawScaleHorizontal(ctx, barRectR.Bottom + 4, bounds.X, bounds.Width);
         }
 
         if (ShowClipIndicator && ShowClip)
-            DrawClipBadge(ctx, bounds.Right - 62, bounds.Bottom - 16);
+            DrawClipBadge(ctx, centered ? bounds.Center.X - 30 : bounds.Right - 62, bounds.Bottom - 16);
+    }
+
+    private void DrawHorizontalBar(DrawingContext ctx, Rect bar, double level, double peak)
+    {
+        switch (Style)
+        {
+            case VuMeterStyle.Console:
+                DrawBarConsoleHorizontal(ctx, bar, level, peak);
+                break;
+            case VuMeterStyle.LedSegments:
+                DrawBarLedsHorizontal(ctx, bar, level, peak);
+                break;
+            case VuMeterStyle.Minimal:
+                DrawBarMinimalHorizontal(ctx, bar, level);
+                break;
+        }
     }
 
     private void DrawBarConsoleVertical(DrawingContext ctx, Rect barRect, double level, double peak)
@@ -414,6 +429,31 @@ public sealed class VuMeter : Control
             var ft = new FormattedText(db.ToString(), CultureInfo.InvariantCulture,
                 FlowDirection.LeftToRight, typeface, 9, brush);
             ctx.DrawText(ft, new Point(px - ft.Width / 2, y));
+        }
+    }
+
+    private void DrawCenteredScale(DrawingContext ctx, double y, Rect bounds, double halfWidth)
+    {
+        var brush = new SolidColorBrush(GetEffectiveScaleText());
+        var typeface = new Typeface(FontFamily.Default);
+        double nextEdge = bounds.Right;
+        foreach (var db in ScaleMarks)
+        {
+            var label = new FormattedText(db.ToString(), CultureInfo.InvariantCulture,
+                FlowDirection.LeftToRight, typeface, 9, brush);
+            if (db == MinDb)
+            {
+                if (bounds.Center.X + label.Width / 2 <= nextEdge)
+                    ctx.DrawText(label, new Point(bounds.Center.X - label.Width / 2, y));
+                break;
+            }
+
+            double x = bounds.Right - halfWidth * (1 - DbToPercent(db));
+            double left = Math.Min(x - label.Width / 2, bounds.Right - label.Width);
+            if (left < bounds.Center.X + 1 || left + label.Width > nextEdge) continue;
+            ctx.DrawText(label, new Point(left, y));
+            ctx.DrawText(label, new Point(2 * bounds.Center.X - left - label.Width, y));
+            nextEdge = left - 2;
         }
     }
 

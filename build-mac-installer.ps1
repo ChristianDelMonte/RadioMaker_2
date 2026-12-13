@@ -10,7 +10,6 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if (-not $IsMacOS) { throw 'Generá el DMG en macOS. Podés publicar los binarios en Windows y reutilizarlos con -PublishedDirectory.' }
 
 if ($PublishedDirectory -and $Vst3BridgeDirectory) {
     throw '-Vst3BridgeDirectory se usa al publicar. El DMG toma el puente de la publicación ya generada.'
@@ -33,6 +32,12 @@ foreach ($rid in $targets) {
     $source = (Resolve-Path -LiteralPath $source).Path
     $productVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $source 'RadioMaker.dll')).ProductVersion
     if (-not $productVersion) { throw "No se pudo leer la versión de RadioMaker.dll para $rid." }
+
+    if (-not $IsMacOS) {
+        Write-Host "Publicación lista para generar el DMG de $rid ($productVersion): $source" -ForegroundColor Green
+        Write-Host 'En macOS, ejecutá distribution/macos/create-dmg.sh con esta publicación.'
+        continue
+    }
 
     & /bin/bash $packager $rid $source $productVersion $OutputDirectory
     if ($LASTEXITCODE -ne 0) { throw "No se pudo generar el DMG para $rid." }

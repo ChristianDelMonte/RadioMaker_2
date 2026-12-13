@@ -209,7 +209,9 @@ Copy-Item (Join-Path $root "RadioMaker\docs\user-manual.en.md") (Join-Path $manu
 # --- 8. Empaquetar como .zip ---
 Write-Host "`n[8/8] Empaquetando como .zip..." -ForegroundColor Cyan
 
-$zipPath = Join-Path $publishRoot "$outputFolder.zip"
+$productVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $radioMakerOut 'RadioMaker.dll')).ProductVersion
+if ($productVersion -notmatch '^\d+(\.\d+){3}$') { throw "No se pudo leer la versión de RadioMaker.dll para $rid." }
+$zipPath = Join-Path $publishRoot "RadioMaker-$productVersion-windows-x64.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
 try {

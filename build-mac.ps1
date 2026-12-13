@@ -287,11 +287,15 @@ $manualOut = Join-Path $radioMakerOut "docs"
 New-Item -ItemType Directory -Path $manualOut -Force | Out-Null
 Copy-Item (Join-Path $root "RadioMaker\docs\manual-usuario.md") (Join-Path $manualOut "manual-usuario.md") -Force
 Copy-Item (Join-Path $root "RadioMaker\docs\user-manual.en.md") (Join-Path $manualOut "user-manual.en.md") -Force
+$productVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $radioMakerOut 'RadioMaker.dll')).ProductVersion
+if ($productVersion -notmatch '^\d+(\.\d+){3}$') { throw "No se pudo leer la versión de RadioMaker.dll para $rid." }
+Set-Content -LiteralPath (Join-Path $radioMakerOut 'radiomaker-version.txt') -Value $productVersion -Encoding ascii -NoNewline
 
 # --- 8. Empaquetar como .tar.gz ---
 Write-Host "`n[8/8] Empaquetando como .tar.gz..." -ForegroundColor Cyan
 
-$tarPath = Join-Path $publishRoot "$outputFolder.tar.gz"
+$tarName = "RadioMaker-$productVersion-mac-$($rid.Substring(4)).tar.gz"
+$tarPath = Join-Path $publishRoot $tarName
 $tarSuccess = $false
 
 $tarCommand = (Get-Command tar -CommandType Application | Select-Object -First 1).Source
@@ -328,7 +332,7 @@ if ($allOk -and $tarSuccess) {
     Write-Host "`nTodo listo. Copiá el .tar.gz al pendrive." -ForegroundColor Green
     Write-Host ""
     Write-Host "Flujo en el Mac:" -ForegroundColor Green
-    Write-Host "  tar -xzf $outputFolder.tar.gz" -ForegroundColor White
+    Write-Host "  tar -xzf $tarName" -ForegroundColor White
     Write-Host "  cd $outputFolder" -ForegroundColor White
     Write-Host "  bash first-run.sh      # SOLO LA PRIMERA VEZ" -ForegroundColor White
     Write-Host "  ./run.sh               # lanzar la app" -ForegroundColor White

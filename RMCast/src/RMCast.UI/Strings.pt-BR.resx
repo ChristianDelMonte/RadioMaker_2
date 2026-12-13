@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Complemento RMCast do RadioMaker</value></data>
+  <data name="Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="SwitchToLight" xml:space="preserve"><value>Mudar para o tema claro</value></data>
+  <data name="SwitchToDark" xml:space="preserve"><value>Mudar para o tema escuro</value></data>
+  <data name="MinimizeWindow" xml:space="preserve"><value>Minimizar</value></data>
+  <data name="MaximizeWindow" xml:space="preserve"><value>Maximizar</value></data>
+  <data name="RestoreWindow" xml:space="preserve"><value>Restaurar tamanho</value></data>
+  <data name="CloseWindow" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Source" xml:space="preserve"><value>Fonte de áudio</value></data>
+  <data name="Air" xml:space="preserve"><value>Áudio no ar do RadioMaker · mixagem do dispositivo</value></data>
+  <data name="DefaultInput" xml:space="preserve"><value>Entrada padrão do sistema</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="Server" xml:space="preserve"><value>Servidor de transmissão</value></data>
+  <data name="Protocol" xml:space="preserve"><value>Protocolo</value></data>
+  <data name="Host" xml:space="preserve"><value>Servidor</value></data>
+  <data name="Port" xml:space="preserve"><value>Porta</value></data>
+  <data name="Mount" xml:space="preserve"><value>Ponto de montagem</value></data>
+  <data name="StreamId" xml:space="preserve"><value>ID da transmissão</value></data>
+  <data name="User" xml:space="preserve"><value>Usuário</value></data>
+  <data name="Optional" xml:space="preserve"><value>Opcional</value></data>
+  <data name="Password" xml:space="preserve"><value>Senha</value></data>
+  <data name="StreamName" xml:space="preserve"><value>Nome da rádio</value></data>
+  <data name="Bitrate" xml:space="preserve"><value>MP3 · taxa de bits</value></data>
+  <data name="StreamLevel" xml:space="preserve"><value>Nível de transmissão</value></data>
+  <data name="LeftChannelInitial" xml:space="preserve"><value>E</value></data>
+  <data name="RightChannelInitial" xml:space="preserve"><value>D</value></data>
+  <data name="Connect" xml:space="preserve"><value>Conectar</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Desconectar</value></data>
+  <data name="Idle" xml:space="preserve"><value>Desconectado</value></data>
+  <data name="Connecting" xml:space="preserve"><value>Conectando…</value></data>
+  <data name="Streaming" xml:space="preserve"><value>Transmitindo</value></data>
+  <data name="WaitingForAudio" xml:space="preserve"><value>Conexão estabelecida. Iniciando o envio de áudio…</value></data>
+  <data name="NoCastData" xml:space="preserve"><value>O envio de áudio ao servidor foi interrompido.</value></data>
+  <data name="NoAirSignal" xml:space="preserve"><value>Sem sinal na saída de transmissão. Verifique o roteamento do áudio em reprodução.</value></data>
+  <data name="NoInputSignal" xml:space="preserve"><value>Sem sinal na entrada selecionada.</value></data>
+  <data name="Stopping" xml:space="preserve"><value>Desconectando…</value></data>
+  <data name="Retrying" xml:space="preserve"><value>Reconectando…</value></data>
+  <data name="AirUnavailable" xml:space="preserve"><value>A mixagem da saída de transmissão está indisponível.</value></data>
+  <data name="ParentExited" xml:space="preserve"><value>O RadioMaker foi fechado. Abra o complemento novamente pelo RadioMaker.</value></data>
+  <data name="NativeUnavailable" xml:space="preserve"><value>As bibliotecas de áudio estão ausentes ou não puderam ser carregadas.</value></data>
+  <data name="InputUnavailable" xml:space="preserve"><value>A entrada de áudio está indisponível.</value></data>
+  <data name="EncoderUnavailable" xml:space="preserve"><value>Não foi possível iniciar o codificador MP3.</value></data>
+  <data name="ServerUnavailable" xml:space="preserve"><value>O servidor está indisponível ou encerrou a conexão.</value></data>
+  <data name="Denied" xml:space="preserve"><value>O servidor rejeitou as credenciais da fonte.</value></data>
+  <data name="InvalidServer" xml:space="preserve"><value>Informe um servidor válido e uma porta entre 1 e 65535.</value></data>
+  <data name="InvalidMount" xml:space="preserve"><value>Informe um ponto de montagem que comece com /.</value></data>
+  <data name="InvalidStreamId" xml:space="preserve"><value>Informe um ID de transmissão maior que zero.</value></data>
+  <data name="InvalidDetails" xml:space="preserve"><value>Verifique o usuário e o nome da rádio.</value></data>
+  <data name="InvalidBitrate" xml:space="preserve"><value>Selecione uma taxa de bits válida.</value></data>
+  <data name="InvalidPassword" xml:space="preserve"><value>Informe uma senha de fonte válida.</value></data>
+  <data name="Unexpected" xml:space="preserve"><value>Ocorreu um erro durante a transmissão.</value></data>
+  <data name="SettingsNotSaved" xml:space="preserve"><value>Não foi possível salvar as preferências.</value></data>
+</root>

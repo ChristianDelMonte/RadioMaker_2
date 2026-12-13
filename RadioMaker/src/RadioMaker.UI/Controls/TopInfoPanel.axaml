@@ -185,7 +185,21 @@
                     CornerRadius="4"
                     Padding="8,5"
                     ClipToBounds="True">
-                <controls:VuMeter Orientation="Horizontal"
+                <Border.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="{DynamicResource Loc.Controls.VuMeter.Classic}"
+                                  ToggleType="Radio" GroupName="VuLayout"
+                                  IsChecked="{Binding !VuSettings.IsCentered, Mode=OneWay}"
+                                  Tag="{x:Static controls:VuMeterOrientation.Horizontal}"
+                                  Click="OnVuLayoutClick" />
+                        <MenuItem Header="{DynamicResource Loc.Controls.VuMeter.Centered}"
+                                  ToggleType="Radio" GroupName="VuLayout"
+                                  IsChecked="{Binding VuSettings.IsCentered, Mode=OneWay}"
+                                  Tag="{x:Static controls:VuMeterOrientation.Centered}"
+                                  Click="OnVuLayoutClick" />
+                    </ContextMenu>
+                </Border.ContextMenu>
+                <controls:VuMeter Orientation="{Binding VuSettings.PanelOrientation}"
                                   Style="{Binding VuSettings.Style}"
                                   ShowDbScale="False"
                                   SegmentCount="{Binding VuSettings.SegmentCount}"

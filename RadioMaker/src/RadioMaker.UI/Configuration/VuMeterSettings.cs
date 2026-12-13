@@ -9,7 +9,15 @@ namespace RadioMaker.UI.Configuration;
 public sealed partial class VuMeterSettings : ObservableObject
 {
     [ObservableProperty] private VuMeterStyle _style = VuMeterStyle.LedSegments;
-    [ObservableProperty] private VuMeterOrientation _orientation = VuMeterOrientation.Vertical;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsCentered), nameof(PanelOrientation))]
+    private VuMeterOrientation _orientation = VuMeterOrientation.Vertical;
+
+    // El panel superior siempre se dibuja en horizontal, incluso con la vista previa vertical.
+    [JsonIgnore] public bool IsCentered => Orientation == VuMeterOrientation.Centered;
+    [JsonIgnore] public VuMeterOrientation PanelOrientation =>
+        IsCentered ? VuMeterOrientation.Centered : VuMeterOrientation.Horizontal;
+
     [ObservableProperty] private bool _showDbScale = true;
     [ObservableProperty] private int _segmentCount = 24;
     [ObservableProperty] private bool _showPeakHold = true;

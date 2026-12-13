@@ -138,6 +138,8 @@ persistente.
   - **Console**: barra continua con degradé verde/ámbar/rojo.
   - **LED Segments**: LEDs discretos, estilo hardware de radio.
   - **Minimal**: barra redondeada compacta.
+  - Haga clic derecho sobre el VU del panel superior para elegir **Vista clásica** o **Vista centrada**. La clásica muestra dos barras, una encima de la otra. En la centrada, el canal izquierdo crece desde el centro hacia la izquierda y el derecho hacia la derecha. RadioMaker recuerda la vista elegida.
+  - Pruebe la orientación con cualquiera de los tres estilos en **Configuración → VU Meter → Orientación**.
 - **Analizador de espectro** con 4 modos:
   - **FFT**: espectro de frecuencia clásico.
   - **Log Bands**: 28 bandas logarítmicas estilo ecualizador.
@@ -162,7 +164,9 @@ persistente.
   - Botones con audio, label, color, hotkey, volumen, loop y notas.
   - Reproducción independiente y simultánea de varios botones.
   - Modo crossfade entre botones (fade-out del actual + fade-in del nuevo).
-  - Drag & drop de archivos sobre cualquier botón.
+  - Cada botón tiene su número arriba a la izquierda. La numeración empieza en 1 y avanza de izquierda a derecha por fila. Los botones vacíos muestran **+** y no tienen ayuda emergente.
+  - Arrastre un archivo a un botón para asignar o reemplazar el audio. La duración aparece con letra más grande y, al pasar el puntero, se muestra la ruta del archivo.
+  - Pulse la **X** de arriba a la derecha o use el clic derecho y elija **Limpiar botón**. Se quita la asignación y se conserva el archivo original.
   - Persistencia en `.rcb` (JSON).
 - **Editor de TAGs de audio** integrado:
   - Lectura y escritura de metadatos (ID3v1, ID3v2, Vorbis, FLAC, MP4, APE).
@@ -326,7 +330,7 @@ reproducen como archivos comunes en RadioMaker.
 
 - Transmite en MP3 a un servidor Icecast o SHOUTcast 2 con reconexión automática.
 - Desde **Complementos > RMCast** transmite la mezcla del dispositivo de Aire después de los efectos. Como aplicación independiente usa una entrada de audio del sistema.
-- Interfaz en español e inglés con temas claro y oscuro. [Configuración y uso de RMCast](RadioMaker/docs/manual-usuario.md#16-rmcast-transmisión).
+- Interfaz en español, inglés y portugués de Brasil con temas claro y oscuro. [Configuración y uso de RMCast](RadioMaker/docs/manual-usuario.md#16-rmcast-transmisión).
 
 ## 🏗️ Arquitectura y estructura del repositorio
 
@@ -535,7 +539,8 @@ pwsh -File ./build-windows-installer.ps1
 # Linux → TAR.GZ y DEB x64 (Python 3)
 pwsh -File ./build-linux-installer.ps1
 
-# macOS → TAR.GZ y DMG para Intel y Apple Silicon (ejecutar desde macOS)
+# macOS → TAR.GZ para Intel y Apple Silicon desde Windows o macOS
+# En macOS, el mismo comando genera también los DMG
 pwsh -File ./build-mac-installer.ps1
 ```
 
@@ -546,9 +551,9 @@ correspondiente (self-contained).
 2. Empaqueta los addons en `Addons/RMVoice/`, `Addons/RMWave/` y `Addons/RMCast/`.
 3. Si el puente VST3 y su aviso de licencia están disponibles, los copia junto al ejecutable y verifica ambos archivos.
 4. Incluye el `README-{PLATAFORMA}.md` correspondiente.
-5. Genera el portable y usa esa misma publicación para armar el instalador.
+5. Genera el portable y usa esa misma publicación para armar el instalador. Si publica para macOS desde Windows, termina los DMG en la Mac con el empaquetador de la guía.
 
-**Salida**: `publish/RadioMaker-{plataforma}.[zip|tar.gz]`
+Los archivos portables se guardan en `publish/` con la versión, por ejemplo `RadioMaker-<versión>-windows-x64.zip`, `RadioMaker-<versión>-mac-arm64.tar.gz` y `RadioMaker-<versión>-linux.tar.gz`.
 
 El instalador de Windows se guarda como `publish/RadioMaker-Setup-<versión>-win-x64.exe`.
 [Instalación y compilación del Setup](distribution/README-WINDOWS.md#instalación)
@@ -576,10 +581,11 @@ perdieron al pasar por el pendrive).
 4. **macOS**: ejecutar **una vez** `bash first-run.sh` (hace `chmod +x` +
 `codesign --force --sign -` + limpia cuarentena) y luego `./run.sh`.
 
-En el primer inicio, elija español o inglés. Si cierra el selector, RadioMaker
-usa español cuando detecta el sistema en español e inglés para los demás
-idiomas. La presentación inicial reproduce el audio del idioma elegido y se
-muestra una vez por perfil de usuario.
+RadioMaker, RMVoice, RMWave y RMCast permiten elegir **Español**, **English** o **Português (Brasil)**. El selector aparece una sola vez, antes de la pantalla de inicio de RadioMaker. Si lo cierra, la aplicación usa el idioma del sistema cuando está disponible y, en los demás casos, inicia en inglés. Puede cambiarlo en **Configuración → Idioma de la interfaz**.
+
+Cada complemento guarda su propio idioma. RMVoice y RMWave toman inicialmente el del sistema. Hasta que elija un idioma en RMCast, este usa el de RadioMaker si se abre desde **Complementos** y el del sistema si se ejecuta por separado.
+
+La presentación se reproduce una vez por perfil de usuario. Con la interfaz en portugués, la presentación y las locuciones predeterminadas de RMVoice se escuchan en español. Los perfiles personalizados usan sus propias grabaciones.
 
 ### Ver READMEs específicos por plataforma
 
@@ -749,12 +755,11 @@ Estas funciones son propuestas para evaluar; no implican que estén implementada
 
 ### Empaquetado
 
-- □  
-**Instaladores nativos**:
-
-- Windows: instalador x64 con NSIS.
-- macOS: `.dmg` para Intel y Apple Silicon sin Developer ID.
-- Linux: paquete `.deb` x64 y, después, AppImage.
+- ✓ **Instaladores nativos**
+  - Instalador para Windows x64 generado con NSIS.
+  - Imágenes `.dmg` separadas para Mac Intel y Apple Silicon, sin Developer ID.
+  - Paquete `.deb` para Linux x64.
+- □ AppImage para Linux.
 - □  
 **Firma de código** en Windows (certificado EV) y macOS (Apple Developer).
 - □  

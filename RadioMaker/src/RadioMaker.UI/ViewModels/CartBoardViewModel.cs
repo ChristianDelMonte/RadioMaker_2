@@ -87,12 +87,7 @@ public sealed partial class CartBoardViewModel : ViewModelBase
         _columns = _board.Columns;
         _loadedFilePath = filePath;
 
-        foreach (var btn in _board.Buttons)
-        {
-            var vm = new CartButtonViewModel(btn);
-            vm.Changed += OnButtonChanged;
-            Buttons.Add(vm);
-        }
+        PopulateButtons();
 
         if (_player is not null)
         {
@@ -106,6 +101,16 @@ public sealed partial class CartBoardViewModel : ViewModelBase
                 IsPausedByCoordinator = _player.HasSuspendedChannels;
             }
             catch { }
+        }
+    }
+
+    private void PopulateButtons()
+    {
+        foreach (var button in _board.Buttons)
+        {
+            var vm = new CartButtonViewModel(button, Buttons.Count + 1);
+            vm.Changed += OnButtonChanged;
+            Buttons.Add(vm);
         }
     }
 
@@ -342,12 +347,7 @@ public sealed partial class CartBoardViewModel : ViewModelBase
         Rows = _board.Rows;
         Columns = _board.Columns;
 
-        foreach (var btn in _board.Buttons)
-        {
-            var vm = new CartButtonViewModel(btn);
-            vm.Changed += OnButtonChanged;
-            Buttons.Add(vm);
-        }
+        PopulateButtons();
 
         _currentFilePath = filePath;
         LoadedFilePath = filePath;

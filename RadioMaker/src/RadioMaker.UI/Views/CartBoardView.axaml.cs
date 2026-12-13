@@ -87,15 +87,16 @@ public partial class CartBoardView : UserControl
 
         if (!point.Properties.IsLeftButtonPressed) return;
 
-        if (e.ClickCount >= 2)
-        {
-            vm.SelectedButton = buttonVm;
-            vm.TriggerButton(buttonVm);
-            e.Handled = true;
+        // El evento llega por túnel antes que el clic en la X.
+        if (e.Source is Visual source && source.FindAncestorOfType<Button>(includeSelf: true) is not null)
             return;
-        }
 
         vm.SelectedButton = buttonVm;
+        if (e.ClickCount >= 2 && buttonVm.HasFile)
+        {
+            vm.TriggerButton(buttonVm);
+            e.Handled = true;
+        }
     }
 
     // ─────────────────────────────────────────────────────────────────────
@@ -188,12 +189,15 @@ public partial class CartBoardView : UserControl
         GetVm()?.StopAllCommand.Execute(null);
     }
 
-    private void OnContextClearClick(object? sender, RoutedEventArgs e)
+    private void OnClearClick(object? sender, RoutedEventArgs e)
     {
-        var buttonVm = GetContextButtonVm(sender);
+        if (GetVm() is not { } vm) return;
+        var buttonVm = (sender as Control)?.DataContext as CartButtonViewModel
+                       ?? GetContextButtonVm(sender);
         if (buttonVm is null) return;
 
-        buttonVm.Clear();
+        vm.SelectedButton = buttonVm;
+        vm.ClearSelectedButtonCommand.Execute(null);
     }
 
     private CartButtonViewModel? GetContextButtonVm(object? sender)
