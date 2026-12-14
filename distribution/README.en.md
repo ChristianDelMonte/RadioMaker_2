@@ -291,7 +291,7 @@ Multitrack audio editor for creating (`.rmw`) projects that RadioMaker later pla
 
 - Streams MP3 to an Icecast or SHOUTcast 2 server and reconnects automatically.
 - Open **Add-ons > RMCast** to stream the Air device mix after effects. The standalone application uses a system audio input.
-- Available in English, Spanish, and Brazilian Portuguese with light and dark themes. [Set up and use RMCast](../RadioMaker/docs/user-manual.en.md#16-rmcast-streaming).
+- Available in English, Spanish, and Brazilian Portuguese with light and dark themes. [Set up and use RMCast](../RadioMaker/docs/user-manual.en.md#12-rmcast-streaming).
 
 ## 🏗️ Project architecture and repository layout
 

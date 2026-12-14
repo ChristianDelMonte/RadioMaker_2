@@ -14,7 +14,7 @@ Los complementos incluidos en el paquete amplían sus funciones:
 
 - **RMVoice** administra perfiles de voz y genera locuciones de hora y clima.
 - **RMWave** permite editar proyectos multipista `.rmw` y exportar mezclas.
-- **RMCast** transmite audio a un servidor Icecast o SHOUTcast 2. [Ver configuración](#16-rmcast-transmisión).
+- **RMCast** transmite audio a un servidor Icecast o SHOUTcast 2. [Ver configuración](#12-rmcast-transmisión).
 
 ## 2. Primeros pasos
 
@@ -306,7 +306,31 @@ Atajos de teclado principales de RMWave:
 | `Espacio` | Reproducir o pausar |
 | `Delete` | Eliminar clip o rango seleccionado |
 
-## 12. Emergencia
+## 12. RMCast: transmisión
+
+### Elegir la fuente de audio
+
+- **Desde RadioMaker**, abra **Complementos > RMCast**. Se transmite la mezcla del dispositivo de **Aire** después de aplicar los efectos. Si la preescucha u otro bus comparte ese dispositivo, también se escuchará en la transmisión.
+- **Como aplicación independiente**, ejecute `RMCast.exe` en Windows o `RMCast` en Linux o macOS. Seleccione la entrada de audio del sistema que desea transmitir.
+
+### Configurar el servidor e iniciar la transmisión
+
+1. Elija **Icecast** o **SHOUTcast 2**. Ingrese el nombre del servidor o su dirección IP, sin `http://` ni `https://`, y el puerto de origen indicado por su proveedor.
+2. Para **Icecast**, indique el punto de montaje, por ejemplo `/live.mp3`. Para **SHOUTcast 2**, ingrese el ID de transmisión asignado por el servidor, por ejemplo `1`.
+3. Ingrese la contraseña de origen y, si corresponde, el usuario. Indique el nombre de la emisora y elija una tasa de bits MP3 admitida por el servidor, por ejemplo **128 kbps**.
+4. Pulse **Conectar**. Reproduzca audio y compruebe que el medidor VU de RMCast muestre actividad. Para confirmar qué recibe la audiencia, abra la URL de escucha en otro dispositivo.
+
+> Esta versión envía el audio y las credenciales al servidor sin cifrado TLS. Consulte con su proveedor qué puerto admite este tipo de conexión.
+
+### Supervisar y detener la transmisión
+
+Al abrir RMCast desde RadioMaker, el indicador de la barra principal se pone **verde** durante la transmisión y **rojo** si ocurre un error o se está intentando restablecer la conexión. El **gris** indica que no hay transmisión activa. Pase el puntero sobre el indicador para consultar el estado exacto.
+
+Si la conexión se interrumpe, RMCast intenta restablecerla automáticamente. Pulse **Desconectar** para detener el envío y cancelar los reintentos.
+
+Puede cambiar el idioma y el tema en la parte superior de la ventana. RMCast guarda las preferencias entre sesiones. Al volver a abrirlo, deberá ingresar de nuevo la contraseña.
+
+## 13. Emergencia
 
 El control de emergencia se configura desde **Configuración > Emergencia**. Configure la fuente o playlist prevista y sus opciones antes de utilizarlo al aire. El botón de emergencia inicia el modo configurado; el banner superior indica que está activo y ofrece **Detener emergencia**.
 
@@ -314,7 +338,7 @@ Realice una prueba controlada fuera del aire para verificar la fuente, el volume
 
 ![RadioMaker Emergencia Activada](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Emergency.jpg)
 
-## 13. Formatos de RadioMaker
+## 14. Formatos de RadioMaker
 
 | Extensión | Contenido |
 | --- | --- |
@@ -330,7 +354,7 @@ El generador de playlists utiliza presets **`.rpg`**; estos guardan opciones del
 
 Los formatos nativos de RadioMaker guardan configuración y rutas de medios. Para trasladar proyectos a otra computadora, copie también los archivos de audio referenciados o asegúrese de que estén disponibles en las mismas rutas.
 
-## 14. Solución de problemas
+## 15. Solución de problemas
 
 ### No se escucha audio
 
@@ -364,7 +388,7 @@ Los proyectos guardan rutas a medios externos. Restaure los audios a su ubicaci�
 
 Revise **Configuración > Ruteo por módulo** y el selector de bus de la pestaña. Recuerde que Tandas y Encadenadores heredan el ruteo de Programados o de la playlist que los reproduce.
 
-## 15. Glosario
+## 16. Glosario
 
 - **Bus de salida:** ruta de audio asociada a un dispositivo de reproducción.
 - **Playlist:** secuencia de pistas que puede ejecutarse manualmente.
@@ -374,13 +398,3 @@ Revise **Configuración > Ruteo por módulo** y el selector de bus de la pestañ
 - **Encadenador:** audio insertado entre pistas de playlists o Programados.
 - **Mixado:** audio o locución asociado a una pista de playlist según su configuración.
 - **Fade/Crossfade:** transición gradual entre audios.
-
-## 16. RMCast: transmisión
-
-1. Abra **Complementos > RMCast** para transmitir la mezcla del dispositivo de **Aire** después de los efectos. Si otro bus comparte ese mismo dispositivo, también se escucha en la transmisión.
-2. Elija **Icecast** o **SHOUTcast 2** e ingrese el servidor, el puerto y la contraseña de origen. Para Icecast indique el punto de montaje, por ejemplo `/live.mp3`. Para SHOUTcast 2 indique el ID de transmisión que le asignó el servidor, por ejemplo `1`.
-3. Elija la tasa de bits MP3 y pulse **Conectar**. RMCast muestra el estado de la conexión y vuelve a intentarlo si se corta. Use **Desconectar** para detener tanto el envío como los reintentos.
-
-Para usarlo por separado, ejecute `RMCast.exe` en Windows o `RMCast` en Linux o macOS y elija una entrada de audio. El idioma y el tema se cambian en la parte superior. Las preferencias se guardan entre sesiones y la contraseña se pide al volver a abrir RMCast.
-
-Esta versión usa conexiones de origen sin TLS. Utilice el puerto de origen que le indique su servidor.

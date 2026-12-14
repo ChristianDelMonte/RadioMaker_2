@@ -330,7 +330,7 @@ reproducen como archivos comunes en RadioMaker.
 
 - Transmite en MP3 a un servidor Icecast o SHOUTcast 2 con reconexión automática.
 - Desde **Complementos > RMCast** transmite la mezcla del dispositivo de Aire después de los efectos. Como aplicación independiente usa una entrada de audio del sistema.
-- Interfaz en español, inglés y portugués de Brasil con temas claro y oscuro. [Configuración y uso de RMCast](../RadioMaker/docs/manual-usuario.md#16-rmcast-transmisión).
+- Interfaz en español, inglés y portugués de Brasil con temas claro y oscuro. [Configuración y uso de RMCast](../RadioMaker/docs/manual-usuario.md#12-rmcast-transmisión).
 
 ## 🏗️ Arquitectura y estructura del repositorio
 

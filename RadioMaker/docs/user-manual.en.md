@@ -14,7 +14,7 @@ The add-ons included in the package extend its features:
 
 - **RMVoice** manages voice profiles and creates time and weather announcements.
 - **RMWave** edits multitrack `.rmw` projects and exports mixes.
-- **RMCast** streams audio to an Icecast or SHOUTcast 2 server. [See setup](#16-rmcast-streaming).
+- **RMCast** streams audio to an Icecast or SHOUTcast 2 server. [See setup](#12-rmcast-streaming).
 
 ## 2. Getting started
 
@@ -305,7 +305,31 @@ Main RMWave keyboard shortcuts:
 | `Space` | Play or pause |
 | `Delete` | Delete selected clip or range |
 
-## 12. Emergency
+## 12. RMCast: streaming
+
+### Choose the audio source
+
+- **From RadioMaker**, open **Add-ons > RMCast**. RMCast streams the **Air** device mix after effects. If the preview bus or any other bus shares that device, listeners will hear it too.
+- **As a standalone application**, run `RMCast.exe` on Windows or `RMCast` on Linux or macOS. Select the system audio input you want to stream.
+
+### Set up the server and start streaming
+
+1. Choose **Icecast** or **SHOUTcast 2**. Enter the server hostname or IP address without `http://` or `https://`, then enter the source port provided by your host.
+2. For **Icecast**, enter a mount point such as `/live.mp3`. For **SHOUTcast 2**, enter the stream ID assigned by the server, such as `1`.
+3. Enter the source password and, if required, the username. Enter the station name and choose an MP3 bitrate supported by the server, such as **128 kbps**.
+4. Click **Connect**. Play audio and check for activity on the RMCast VU meter. To confirm what listeners hear, open the listening URL on another device.
+
+> This version sends audio and credentials to the server without TLS encryption. Ask your provider which source port supports this connection type.
+
+### Monitor and stop the stream
+
+When you open RMCast from RadioMaker, the indicator on the main toolbar turns **green** while streaming and **red** if an error occurs or RMCast is trying to reconnect. **Gray** means there is no active stream. Hover over the indicator for the exact status.
+
+If the connection drops, RMCast automatically tries to reconnect. Click **Disconnect** to stop streaming and cancel further attempts.
+
+You can change the language and theme at the top of the window. RMCast saves your preferences between sessions. You will need to enter the password again when you reopen it.
+
+## 13. Emergency
 
 Configure Emergency under **Settings > Emergency**. Set up the intended source or playlist and its options before using it on air. The Emergency button starts the configured mode; the top banner indicates that it is active and offers **Stop Emergency**.
 
@@ -313,7 +337,7 @@ Run a controlled test off air to verify the source, volume, and bus before relyi
 
 ![RadioMaker Emergency Active](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Emergency.jpg)
 
-## 13. RadioMaker file formats
+## 14. RadioMaker file formats
 
 | Extension | Contents |
 | --- | --- |
@@ -329,7 +353,7 @@ The playlist generator uses **`.rpg`** presets; these store generator options an
 
 RadioMaker native formats store configuration and media paths. To move projects to another computer, also copy the referenced audio files or make sure they are available at the same paths.
 
-## 14. Troubleshooting
+## 15. Troubleshooting
 
 ### There is no audio
 
@@ -363,7 +387,7 @@ Projects store paths to external media. Restore the audio files to their origina
 
 Check **Settings > Module Routing** and the tab's bus selector. Remember that Sequences and Chainers inherit routing from Scheduled playback or the playlist that plays them.
 
-## 15. Glossary
+## 16. Glossary
 
 - **Output bus:** an audio route associated with a playback device.
 - **Playlist:** a sequence of tracks that can be played manually.
@@ -373,13 +397,3 @@ Check **Settings > Module Routing** and the tab's bus selector. Remember that Se
 - **Chainer:** audio inserted between playlist or Scheduled tracks.
 - **Mix:** audio or a voice announcement associated with a playlist track according to its settings.
 - **Fade/Crossfade:** a gradual transition between audio items.
-
-## 16. RMCast: streaming
-
-1. Open **Add-ons > RMCast** to stream the **Air** device mix after effects. Other buses that share that device are also audible in the stream.
-2. Choose **Icecast** or **SHOUTcast 2** and enter the server, port, and source password. For Icecast, enter a mount point such as `/live.mp3`. For SHOUTcast 2, enter the stream ID assigned by the server, such as `1`.
-3. Choose an MP3 bitrate and click **Connect**. RMCast shows the connection status and retries if the connection drops. Click **Disconnect** to stop streaming and further retries.
-
-To use RMCast independently, run `RMCast.exe` on Windows or `RMCast` on Linux or macOS and select a system audio input. Change the language and theme at the top of the window. Preferences are saved between sessions, and RMCast asks for the password again when reopened.
-
-This version uses source connections without TLS. Use the source port provided by your server.
