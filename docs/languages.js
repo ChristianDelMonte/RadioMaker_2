@@ -1,0 +1,45 @@
+// Spanish is the HTML fallback, including when JavaScript is unavailable.
+const languages = {
+  en: {
+    page: 'RadioMaker | Free radio automation for Windows, macOS and Linux',
+    features: 'Features', addons: 'Add-ons', downloads: 'Downloads', resources: 'Resources',
+    category: 'Radio automation', title: 'Your station,', accent: 'on autopilot.',
+    intro: 'Schedule music and breaks, run live shows and stream online from one free desktop app.',
+    cta: 'Free download', preview: 'View interface', tour: 'Inside the studio',
+    live: 'Live shows', liveText: 'Trigger sounds from the cart wall, insert jingles and see what’s playing now and what’s up next.',
+    schedule: 'Scheduling and AutoDJ', scheduleText: 'Generate playlists by category and schedule blocks for specific days and times.',
+    routing: 'Separate outputs', routingText: 'Assign a bus to each module to preview audio on headphones while your show stays on air.',
+    meters: 'Audio monitoring', metersText: 'Check audio levels on the VU meter and watch the frequency spectrum in real time.',
+    suite: 'Included in your download',
+    voice: 'Announce the time and weather with customizable voice profiles.',
+    wave: 'Edit jingles and commercials on multiple tracks and open your projects in RadioMaker.',
+    cast: 'Stream your on-air output in MP3 to your Icecast or SHOUTcast 2 server.',
+    release: 'This build is in development. Test it off air before using it for a live broadcast.',
+    macInfo: 'macOS 12+ · Ad hoc signature', all: 'All releases on GitHub',
+    manuals: 'User manuals', install: 'Installation guides', press: 'Press and community',
+    logo: 'Logo (PNG)', picture: 'Screenshot', report: 'Report an issue', author: 'Developer profile',
+    terms: 'RadioMaker’s own code is MIT-licensed. Third-party libraries have separate terms, particularly for commercial use.',
+    licenses: 'Libraries and licenses'
+  },
+  pt: {
+    page: 'RadioMaker | Automação de rádio grátis para Windows, macOS e Linux',
+    features: 'Recursos', addons: 'Complementos', downloads: 'Downloads', resources: 'Materiais',
+    category: 'Automação de rádio', title: 'Sua rádio,', accent: 'no automático.',
+    intro: 'Programe músicas e intervalos, opere ao vivo e transmita pela internet em um único aplicativo gratuito.',
+    cta: 'Baixar grátis', preview: 'Ver interface', tour: 'Conheça o estúdio',
+    live: 'Operação ao vivo', liveText: 'Dispare áudios pelos Carts, insira vinhetas e acompanhe a faixa atual e a próxima.',
+    schedule: 'Programação e AutoDJ', scheduleText: 'Gere playlists por categoria e programe blocos para dias e horários específicos.',
+    routing: 'Saídas independentes', routingText: 'Escolha uma saída para cada módulo e ouça a prévia nos fones sem interromper a transmissão.',
+    meters: 'Monitoramento de áudio', metersText: 'Confira os níveis no medidor VU e observe as frequências no analisador de espectro.',
+    suite: 'Incluídos no download',
+    voice: 'Anuncie a hora e o clima com perfis de voz personalizáveis.',
+    wave: 'Edite vinhetas e comerciais em várias faixas e abra seus projetos no RadioMaker.',
+    cast: 'Transmita a saída de áudio da programação em MP3 para seu servidor Icecast ou SHOUTcast 2.',
+    release: 'Versão em desenvolvimento. Faça testes fora do ar antes de usá-la em uma transmissão real.',
+    macInfo: 'macOS 12+ · Assinatura ad hoc', all: 'Todas as versões no GitHub',
+    manuals: 'Manuais do usuário', install: 'Guias de instalação (ES)', press: 'Imprensa e comunidade',
+    logo: 'Logotipo (PNG)', picture: 'Captura de tela', report: 'Relatar um problema', author: 'Perfil do desenvolvedor',
+    terms: 'O código próprio do RadioMaker usa a licença MIT. Bibliotecas de terceiros têm condições próprias, especialmente para uso comercial.',
+    licenses: 'Bibliotecas e licenças (ES)'
+  }
+};

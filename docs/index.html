@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>RadioMaker | Automatización de radio gratis para Windows, macOS y Linux</title>
+  <meta name="description" content="Programá música y tandas, operá en vivo y transmití a Icecast o SHOUTcast 2. Descargá RadioMaker con RMVoice, RMWave y RMCast.">
+  <meta property="og:title" content="RadioMaker · Radio automation for Windows, macOS &amp; Linux">
+  <meta property="og:description" content="RadioMaker + RMVoice + RMWave + RMCast · Español · English · Português">
+  <meta property="og:image" content="https://christiandelmonte.github.io/RadioMaker_2/assets/radiomaker.png">
+  <link rel="icon" href="assets/radiomaker.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="languages.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.24.79-.55v-2.15c-3.21.7-3.89-1.36-3.89-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a11.13 11.13 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.06.78 2.14v3.16c0 .31.2.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-9v4"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 3.8 10.4 2.6v8.6H2zm10-1.4L22 1v10.2H12zM2 12.8h8.4v8.6L2 20.2zm10 0h10V23l-10-1.4z"/></symbol>
+    <symbol id="mac" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.2 1c.06 1.5-.57 3-1.47 4-1 1.13-2.4 1.82-3.73 1.72-.14-1.38.6-3.06 1.51-4.05A5.8 5.8 0 0 1 17.2 1ZM20.9 8.7c-3.6 2-3.61 7.17.46 8.57-.56 1.45-1.32 2.85-2.3 4.08-1.26 1.65-2.47 1.98-4.09 1.25-1.7-.74-3.06-.75-4.79 0-1.63.72-2.74.43-4.1-1.28C2.7 17.28 1.04 10.03 5.86 7.5c2.35-1.28 4.16-.42 5.55.11 1.25.5 1.83.03 3.63-.53 1.98-.65 4.3-.42 5.86 1.62Z"/></symbol>
+    <symbol id="linux" viewBox="0 0 24 24"><path d="M8 8C8 4 9 2 12 2s4.3 2 4.3 6c0 2 5 7 3.1 10M8 8c0 2-5 7-3.4 10m4 2q3.4 1.8 6.8 0M10 9l2 1 2-1m-3.4-2h.1m2.6 0h.1"/><path d="M6 16q-2 0-3 4l5 2q2 0 1-2zM18 16q2 0 3 4l-5 2q-2 0-1-2z"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></symbol>
+    <symbol id="cast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 7a6 6 0 0 0 0 10m8-10a6 6 0 0 1 0 10M5 4a10.5 10.5 0 0 0 0 16M19 4a10.5 10.5 0 0 1 0 16"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img src="assets/radiomaker.png" alt="" width="42" height="42">RadioMaker</a>
+      <nav id="nav">
+        <a href="#features" data-i="features">Funciones</a>
+        <a href="#addons" data-i="addons">Complementos</a>
+        <a href="#downloads" data-i="downloads">Descargas</a>
+        <a href="#resources" data-i="resources">Recursos</a>
+      </nav>
+      <div class="tools">
+        <a href="https://github.com/ChristianDelMonte/RadioMaker_2" aria-label="GitHub" class="github"><svg><use href="#github"/></svg><span>GitHub</span></a>
+        <label class="language"><svg><use href="#globe"/></svg><span id="code">ES</span>
+          <select id="language" aria-label="Idioma / Language / Idioma">
+            <option value="es" lang="es">Español</option><option value="en" lang="en">English</option><option value="pt" lang="pt-BR">Português (Brasil)</option>
+          </select>
+        </label>
+        <button id="menu" aria-label="Menú / Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="eyebrow"><svg><use href="#wave"/></svg><span data-i="category">Automatización radial</span></div>
+        <h1><span data-i="title">Tu radio,</span><br><em data-i="accent">en automático.</em></h1>
+        <p data-i="intro">Programá música y tandas, operá en vivo y transmití por Internet desde una sola aplicación gratuita.</p>
+        <div class="actions">
+          <a href="#downloads" class="btn primary"><svg><use href="#download"/></svg><span data-i="cta">Descargar gratis</span></a>
+          <button class="btn" id="show"><svg><use href="#screen"/></svg><span data-i="preview">Ver interfaz</span></button>
+        </div>
+        <div class="systems"><span><svg><use href="#windows"/></svg>Windows</span><span><svg><use href="#mac"/></svg>macOS</span><span><svg><use href="#linux"/></svg>Linux</span></div>
+      </div>
+    </div>
+    <section id="features"><div class="wrap tour">
+      <div>
+        <div class="eyebrow" data-i="features">Funciones</div>
+        <h2 data-i="tour">El estudio en pantalla</h2>
+        <div class="options">
+          <button data-image="interface" aria-expanded="true"><b data-i="live">Operación en vivo</b><span data-i="liveText">Dispará audios desde los Carts, encadená canciones y seguí la pista actual y la siguiente.</span></button>
+          <button data-image="schedule" aria-expanded="false"><b data-i="schedule">Programación y AutoDJ</b><span data-i="scheduleText">Generá listas por categorías y programá bloques con días y horarios de salida.</span></button>
+          <button data-image="routing" aria-expanded="false"><b data-i="routing">Salidas independientes</b><span data-i="routingText">Asigná un bus a cada módulo para escuchar en auriculares sin interrumpir el aire.</span></button>
+          <button data-image="spectrum" aria-expanded="false"><b data-i="meters">Monitoreo de audio</b><span data-i="metersText">Controlá los niveles con el medidor VU y observá las frecuencias en el analizador de espectro.</span></button>
+        </div>
+      </div>
+      <button id="screenShot" class="shot"><img src="assets/interface.webp" width="1920" height="1080" alt="RadioMaker"><svg><use href="#zoom"/></svg></button>
+    </div></section>
+    <section id="addons"><div class="wrap">
+      <div class="eyebrow" data-i="addons">Complementos</div>
+      <h2 data-i="suite">Incluidos en la descarga</h2>
+      <div class="grid">
+        <article><svg><use href="#mic"/></svg><h3>RMVoice</h3><p data-i="voice">Anunciá la hora y el clima con perfiles de voz que podés personalizar.</p></article>
+        <article><svg><use href="#wave"/></svg><h3>RMWave</h3><p data-i="wave">Editá separadores y spots en varias pistas y abrí tus proyectos desde RadioMaker.</p></article>
+        <article><svg><use href="#cast"/></svg><h3>RMCast</h3><p data-i="cast">Transmití la salida de Aire en MP3 a tu servidor Icecast o SHOUTcast 2.</p></article>
+      </div>
+    </div></section>
+    <section id="downloads"><div class="wrap">
+      <div class="eyebrow" data-i="downloads">Descargas</div>
+      <h2>RadioMaker <a id="version" href="https://github.com/ChristianDelMonte/RadioMaker_2/releases/tag/V2.01.261213-Alpha">V2.01.261213-Alpha</a></h2>
+      <p data-i="release">Versión en desarrollo. Probala fuera del aire antes de usarla en una emisión real.</p>
+      <div class="grid packages">
+        <article><h3><svg><use href="#windows"/></svg>Windows</h3>
+          <p>Windows 10 / 11 · x64</p>
+          <a data-file="win" href="https://github.com/ChristianDelMonte/RadioMaker_2/releases/download/V2.01.261213-Alpha/RadioMaker-Setup-2.01.261213.2241-win-x64.exe">Windows x64 · EXE</a>
+          <a data-file="winZip" href="https://github.com/ChristianDelMonte/RadioMaker_2/releases/download/V2.01.261213-Alpha/RadioMaker-2.01.261213.2241-windows-x64.zip">Portable · ZIP</a>
+        </article>
+        <article><h3><svg><use href="#mac"/></svg>macOS</h3>
+          <p data-i="macInfo">macOS 12+ · Firma ad hoc</p>
+          <a data-file="arm" href="https://github.com/ChristianDelMonte/RadioMaker_2/releases/download/V2.01.261213-Alpha/RadioMaker-2.01.261213.2240-mac-arm64.dmg">Apple Silicon · DMG</a>
+          <a data-file="intel" href="https://github.com/ChristianDelMonte/RadioMaker_2/releases/download/V2.01.261213-Alpha/RadioMaker-2.01.261213.2239-mac-x64.dmg">Intel · DMG</a>
+          <a data-file="armTar" href="https://github.com/ChristianDelMonte/RadioMaker_2/releases/download/V2.01.261213-Alpha/RadioMaker-2.01.261213.2240-mac-arm64.tar.gz">Apple Silicon · TAR.GZ</a>
+          <a data-file="intelTar" href="https://github.com/ChristianDelMonte/RadioMaker_2/releases/download/V2.01.261213-Alpha/RadioMaker-2.01.261213.2239-mac-x64.tar.gz">Intel · TAR.GZ</a>
+        </article>
+        <article><h3><svg><use href="#linux"/></svg>Linux</h3>
+          <p>Linux · x86_64</p>
+          <a data-file="linux" href="https://github.com/ChristianDelMonte/RadioMaker_2/releases/download/V2.01.261213-Alpha/radiomaker_2.01.261213.2238_amd64.deb">Debian / Ubuntu · DEB</a>
+          <a data-file="linuxTar" href="https://github.com/ChristianDelMonte/RadioMaker_2/releases/download/V2.01.261213-Alpha/RadioMaker-2.01.261213.2238-linux.tar.gz">Portable · TAR.GZ</a>
+        </article>
+      </div>
+      <a class="more" href="https://github.com/ChristianDelMonte/RadioMaker_2/releases" data-i="all">Todas las versiones en GitHub</a>
+    </div></section>
+    <section id="resources"><div class="wrap">
+      <h2 data-i="resources">Recursos</h2>
+      <div class="grid">
+        <div><h3 data-i="manuals">Manuales de usuario</h3>
+          <a href="https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/RadioMaker/docs/manual-usuario.md">Español</a>
+          <a href="https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/RadioMaker/docs/user-manual.en.md">English</a>
+        </div>
+        <div><h3 data-i="install">Guías de instalación</h3>
+          <a data-guide="WINDOWS" href="https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/distribution/README-WINDOWS.md">Windows</a>
+          <a data-guide="MAC" href="https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/distribution/README-MAC.md">macOS</a>
+          <a data-guide="LINUX" href="https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/distribution/README-LINUX.md">Linux</a>
+        </div>
+        <div><h3 data-i="press">Prensa y comunidad</h3>
+          <a href="assets/radiomaker.png" download="RadioMaker.png" data-i="logo">Logotipo (PNG)</a>
+          <a href="assets/interface.webp" download="RadioMaker.webp" data-i="picture">Captura de pantalla</a>
+          <a href="https://github.com/ChristianDelMonte" data-i="author">Perfil del desarrollador</a>
+          <a href="https://github.com/ChristianDelMonte/RadioMaker_2/issues" data-i="report">Informar un problema</a>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><b>Copyright (c) 2026 - RadioMaker · Christian Adrian Del Monte</b>
+    <p data-i="terms">El código propio de RadioMaker se distribuye bajo licencia MIT. Las bibliotecas de terceros tienen condiciones propias, especialmente para uso comercial.</p>
+    <a href="https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/README.md#-librerías-y-licencias" data-i="licenses">Bibliotecas y licencias</a>
+  </div></footer>
+  <dialog aria-labelledby="caption">
+    <form method="dialog"><strong id="caption">RadioMaker</strong><button autofocus aria-label="Cerrar / Close / Fechar">×</button></form>
+    <img alt="">
+  </dialog>
+</body>
+</html>
