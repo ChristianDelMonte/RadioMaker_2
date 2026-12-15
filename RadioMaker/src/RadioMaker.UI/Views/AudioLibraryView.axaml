@@ -1,0 +1,115 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:RadioMaker.UI.ViewModels"
+             xmlns:lib="clr-namespace:RadioMaker.Core.Library;assembly=RadioMaker.Core"
+             xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:controls="clr-namespace:RadioMaker.UI.Controls"
+             x:Class="RadioMaker.UI.Views.AudioLibraryView" x:DataType="vm:AudioLibraryViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.tool">
+      <Setter Property="Padding" Value="5,4"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.tool icons|MaterialIcon">
+      <Setter Property="Width" Value="16"/>
+      <Setter Property="Height" Value="16"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" RowSpacing="4" Margin="5"
+        DragDrop.AllowDrop="True" Background="Transparent">
+    <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="3" IsEnabled="{Binding !Busy}">
+      <ComboBox ItemsSource="{Binding Catalogs}" SelectedItem="{Binding SelectedCatalog, Mode=TwoWay}"
+                HorizontalAlignment="Stretch" ToolTip.Tip="{DynamicResource Loc.Library.Title}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="lib:Catalog">
+            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <Button Grid.Column="1" Classes="tool" Command="{Binding ToggleCreateCommand}" ToolTip.Tip="{DynamicResource Loc.Library.New}">
+        <icons:MaterialIcon Kind="Plus"/>
+      </Button>
+      <Button Grid.Column="2" Classes="tool" Click="PickFolders" ToolTip.Tip="{DynamicResource Loc.Library.Folder}">
+        <icons:MaterialIcon Kind="FolderPlus"/>
+      </Button>
+      <Button Grid.Column="3" Classes="tool" Click="PickFiles" ToolTip.Tip="{DynamicResource Loc.Library.Files}">
+        <icons:MaterialIcon Kind="FileMusic"/>
+      </Button>
+      <Button Grid.Column="4" Classes="tool" Command="{Binding RefreshCommand}" ToolTip.Tip="{DynamicResource Loc.Library.Refresh}">
+        <icons:MaterialIcon Kind="Refresh"/>
+      </Button>
+    </Grid>
+    <Grid Grid.Row="1" IsVisible="{Binding Creating}" ColumnDefinitions="*,Auto" ColumnSpacing="4" IsEnabled="{Binding !Busy}">
+      <TextBox Text="{Binding NewName}" PlaceholderText="{DynamicResource Loc.Library.New}" MaxLength="80"/>
+      <Button Grid.Column="1" Content="{DynamicResource Loc.Library.Create}" Command="{Binding CreateCommand}"/>
+    </Grid>
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="3">
+      <TextBox Text="{Binding Search}" PlaceholderText="{DynamicResource Loc.Library.Search}"/>
+      <controls:BusSelectorButton Grid.Column="1" MaxWidth="125" DataContext="{Binding Browser.BusSelector}" VerticalAlignment="Center"
+                                  ToolTip.Tip="{DynamicResource Loc.Library.Bus}"/>
+      <Button Grid.Column="2" Classes="tool" Command="{Binding PreviewCommand}" ToolTip.Tip="{DynamicResource Loc.Library.Play}">
+        <icons:MaterialIcon Kind="Play"/>
+      </Button>
+      <Button Grid.Column="3" Classes="tool" Command="{Binding Browser.StopPlaybackCommand}"
+              ToolTip.Tip="{DynamicResource Loc.Views.FavoriteFolder.Stop}">
+        <icons:MaterialIcon Kind="Stop"/>
+      </Button>
+    </Grid>
+    <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="3">
+      <ComboBox ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter, Mode=TwoWay}"
+                HorizontalAlignment="Stretch" ToolTip.Tip="{DynamicResource Loc.Library.Filter}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="lib:LibraryCategory">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="7">
+              <Border Background="{Binding Color}" CornerRadius="3" Width="11" Height="11"
+                      BorderBrush="{DynamicResource FgMuted}" BorderThickness="0.5"/>
+              <TextBlock Grid.Column="1" Text="{Binding Label}" TextTrimming="CharacterEllipsis" FontSize="12"/>
+            </Grid>
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <Button Grid.Column="1" Classes="tool" Click="Assign" ToolTip.Tip="{DynamicResource Loc.Library.Assign}"
+              IsEnabled="{Binding SelectedTrack, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <icons:MaterialIcon Kind="TagMultiple"/>
+      </Button>
+      <Button Grid.Column="2" Classes="tool" Click="Manage" ToolTip.Tip="{DynamicResource Loc.Library.Manage}">
+        <icons:MaterialIcon Kind="FolderCog"/>
+      </Button>
+    </Grid>
+    <Grid Grid.Row="4" ColumnDefinitions="*,Auto" IsVisible="{Binding Busy}">
+      <ProgressBar IsIndeterminate="{Binding Busy}" Height="4" Margin="0,0,6,0"/>
+      <Button Grid.Column="1" Classes="tool" Command="{Binding CancelCommand}" ToolTip.Tip="{DynamicResource Loc.Library.Cancel}">
+        <icons:MaterialIcon Kind="Close"/>
+      </Button>
+    </Grid>
+    <ListBox x:Name="Rows" Grid.Row="5" ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack, Mode=TwoWay}"
+             SelectionMode="Multiple" Classes="audioFiles">
+      <ListBox.ContextMenu>
+        <ContextMenu>
+          <MenuItem Header="{DynamicResource Loc.Library.Assign}" Click="Assign"/>
+          <MenuItem Header="{DynamicResource Loc.Library.Manage}" Click="Manage"/>
+        </ContextMenu>
+      </ListBox.ContextMenu>
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:AudioFileViewModel">
+          <controls:AudioFileRow DoubleTapped="Preview"/>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <Grid Grid.Row="6" ColumnDefinitions="*,Auto" ColumnSpacing="4">
+      <StackPanel VerticalAlignment="Center">
+        <TextBlock Text="{Binding Range}" TextTrimming="CharacterEllipsis" FontSize="12"/>
+        <TextBlock Text="{Binding Status}" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                   TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Status}" FontSize="11"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="3">
+        <Button Classes="tool" Command="{Binding PreviousCommand}" IsEnabled="{Binding PreviousEnabled}" ToolTip.Tip="{DynamicResource Loc.Library.Prev}">
+          <icons:MaterialIcon Kind="ChevronLeft"/>
+        </Button>
+        <Button Classes="tool" Command="{Binding NextCommand}" IsEnabled="{Binding NextEnabled}" ToolTip.Tip="{DynamicResource Loc.Library.Next}">
+          <icons:MaterialIcon Kind="ChevronRight"/>
+        </Button>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

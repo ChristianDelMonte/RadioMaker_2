@@ -38,6 +38,9 @@
             <controls:NotesEditorView />
         </DataTemplate>
 
+        <DataTemplate DataType="vm:AudioLibraryViewModel">
+            <views:AudioLibraryView />
+        </DataTemplate>
         <DataTemplate DataType="vm:FavoriteFolderPanelViewModel">
             <views:FavoriteFolderPanelView />
         </DataTemplate>
@@ -63,6 +66,22 @@
 
         <Style Selector="TabItem /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Margin" Value="0" />
+        </Style>
+
+        <Style Selector="ListBox.audioFiles">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        </Style>
+        <Style Selector="ListBox.audioFiles > ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="MinHeight" Value="0"/>
+        </Style>
+        <Style Selector="ListBox.audioFiles > ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource BgSelected}"/>
         </Style>
     </Application.Styles>
 

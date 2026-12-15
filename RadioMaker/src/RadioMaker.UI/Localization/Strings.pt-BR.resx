@@ -1519,4 +1519,39 @@ cobertura</value></data>
   <data name="Loc.Vst3Air.LiveTooltip" xml:space="preserve"><value>Abra os efeitos VST3 processando o sinal no ar</value></data>
   <data name="Loc.Vst3Air.EditingLive" xml:space="preserve"><value>A editar o efeito no ar ao vivo.</value></data>
   <data name="Loc.Vst3Air.CloseEditor" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Loc.Toolbar.Cast.Audience" xml:space="preserve"><value>Ouvintes atuais · {0}&#10;Pico da sessão · {1}&#10;Capacidade · {2}&#10;Tempo no ar · {3}</value></data>
+  <data name="Loc.Library.Title" xml:space="preserve"><value>Biblioteca</value></data>
+  <data name="Loc.Library.Default" xml:space="preserve"><value>Padrão</value></data>
+  <data name="Loc.Library.New" xml:space="preserve"><value>Nova biblioteca</value></data>
+  <data name="Loc.Library.Create" xml:space="preserve"><value>Criar</value></data>
+  <data name="Loc.Library.Folder" xml:space="preserve"><value>Adicionar pastas e subpastas</value></data>
+  <data name="Loc.Library.Files" xml:space="preserve"><value>Adicionar arquivos</value></data>
+  <data name="Loc.Library.Refresh" xml:space="preserve"><value>Atualizar arquivos e pastas</value></data>
+  <data name="Loc.Library.Search" xml:space="preserve"><value>Buscar músicas…</value></data>
+  <data name="Loc.Library.Bus" xml:space="preserve"><value>Saída de pré-escuta compartilhada com o explorador</value></data>
+  <data name="Loc.Library.Play" xml:space="preserve"><value>Pré-escuta</value></data>
+  <data name="Loc.Library.Cancel" xml:space="preserve"><value>Cancelar importação</value></data>
+  <data name="Loc.Library.Prev" xml:space="preserve"><value>Página anterior</value></data>
+  <data name="Loc.Library.Next" xml:space="preserve"><value>Próxima página</value></data>
+  <data name="Loc.Library.Empty" xml:space="preserve"><value>Sem resultados</value></data>
+  <data name="Loc.Library.Duplicate" xml:space="preserve"><value>Já existe uma biblioteca com esse nome.</value></data>
+  <data name="Loc.Library.Scanning" xml:space="preserve"><value>Analisando arquivos…</value></data>
+  <data name="Loc.Library.Progress" xml:space="preserve"><value>Verificados {0} · Atualizados {1} · Erros {2}</value></data>
+  <data name="Loc.Library.Cancelled" xml:space="preserve"><value>Importação cancelada</value></data>
+  <data name="Loc.Library.Error" xml:space="preserve"><value>Erro na biblioteca. Consulte o registro.</value></data>
+  <data name="Loc.Library.Unavailable" xml:space="preserve"><value>Áudio indisponível</value></data>
+  <data name="Loc.Library.All" xml:space="preserve"><value>Todas as categorias</value></data>
+  <data name="Loc.Library.Uncategorized" xml:space="preserve"><value>Sem categoria</value></data>
+  <data name="Loc.Library.Filter" xml:space="preserve"><value>Filtrar por categoria</value></data>
+  <data name="Loc.Library.Manage" xml:space="preserve"><value>Gerenciar categorias</value></data>
+  <data name="Loc.Library.Assign" xml:space="preserve"><value>Atribuir categorias</value></data>
+  <data name="Loc.Library.NewCategory" xml:space="preserve"><value>Nova categoria</value></data>
+  <data name="Loc.Library.CategoryName" xml:space="preserve"><value>Nome da categoria</value></data>
+  <data name="Loc.Library.Root" xml:space="preserve"><value>Categoria principal</value></data>
+  <data name="Loc.Library.Selection" xml:space="preserve"><value>Áudios selecionados: {0}.</value></data>
+  <data name="Loc.Library.Mixed" xml:space="preserve"><value>Uma marca parcial indica que apenas alguns áudios têm essa categoria. Deixe como está para manter as atribuições.</value></data>
+  <data name="Loc.Library.HasChildren" xml:space="preserve"><value>Mova ou exclua as subcategorias primeiro.</value></data>
+  <data name="Loc.Library.ConfirmDelete" xml:space="preserve"><value>Excluir esta categoria e removê-la de todos os áudios? Os arquivos serão mantidos.</value></data>
+  <data name="Loc.Library.InvalidCategory" xml:space="preserve"><value>Informe um nome e uma cor no formato #RRGGBB.</value></data>
+  <data name="Loc.Library.DuplicateCategory" xml:space="preserve"><value>Já existe uma categoria com esse nome neste grupo.</value></data>
 </root>

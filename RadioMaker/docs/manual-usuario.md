@@ -79,6 +79,26 @@ Para trabajar con un archivo:
 
 El menú contextual de archivos permite, según el tipo de archivo, editar tags, abrir un proyecto en RMWave o cargar un proyecto nativo en una pestaña. También se pueden agregar carpetas a Favoritos y abrirlas desde sus pestañas dedicadas.
 
+### Biblioteca de audio
+
+Abra **+ > Biblioteca** en el panel izquierdo, central o derecho. En el panel central inferior, seleccione **Biblioteca** junto a Log. RadioMaker crea una biblioteca predeterminada. Para organizar otra emisora, pulse **+** dentro de la biblioteca, escriba un nombre y elija **Crear**. Cada pestaña recuerda su selección. Las pestañas que muestran la misma biblioteca comparten sus pistas.
+
+1. Use el botón de carpeta para elegir las carpetas que desea incorporar, incluidas sus subcarpetas. También puede agregar archivos individuales o arrastrarlos desde el explorador.
+2. Busque por título, artista, álbum, género o ruta. Use las flechas para recorrer los resultados en páginas de 200 pistas.
+3. Compruebe el bus antes de escuchar. La biblioteca comparte el bus y los controles de preescucha del File Manager. Haga doble clic sobre una pista o selecciónela y pulse el botón de reproducción.
+4. Arrastre el audio al módulo de destino, por ejemplo una playlist o un Cart.
+5. Pulse **Actualizar** para volver a revisar las ubicaciones elegidas. Al cancelar, se conservan los lotes ya guardados. Los archivos ausentes permanecen en el catálogo.
+
+La base de datos local `RadioMaker/Database/RadioMaker.db` está en la carpeta de datos del usuario. Al importar se registran las rutas y los metadatos. Los audios permanecen en su ubicación original.
+
+#### Categorías y colores
+
+1. Abra **Administrar categorías** con el botón de carpeta con engranaje. Escriba un nombre, elija **Categoría principal** o una categoría superior y seleccione un color de la paleta o escriba un valor como `#3182F6`. Pulse **Guardar**. Para crear otra, pulse **Nueva categoría**. Para editar una existente, selecciónela en la lista.
+2. Seleccione una o varias pistas de la página actual. Abra **Asignar categorías** desde el botón de etiquetas o con el botón derecho. Marque las categorías deseadas y guarde. Una marca parcial indica que solo algunas pistas tienen esa categoría. Si la deja intacta, cada pista conserva su asignación.
+3. Combine la búsqueda con el filtro de categorías. Una categoría principal incluye sus subcategorías. **Sin categoría** muestra los audios pendientes de clasificar. Cada fila muestra hasta tres marcas de color. Pase el puntero sobre ellas para ver todos los nombres.
+
+Cada biblioteca conserva su propia clasificación al actualizar los archivos. Las categorías no modifican el género ni las etiquetas del audio. Antes de eliminar una categoría principal, mueva o elimine sus subcategorías. Al confirmar la eliminación se quitan las asignaciones de esa categoría y se conservan los audios.
+
 ## 4. Playlists
 
 Una playlist reúne pistas de audio y, si RMVoice está disponible, comandos de locución. Se guarda en un archivo **`.rmf`**.
@@ -329,6 +349,14 @@ Al abrir RMCast desde RadioMaker, el indicador de la barra principal se pone **v
 Si la conexión se interrumpe, RMCast intenta restablecerla automáticamente. Pulse **Desconectar** para detener el envío y cancelar los reintentos.
 
 Puede cambiar el idioma y el tema en la parte superior de la ventana. RMCast guarda las preferencias entre sesiones. Al volver a abrirlo, deberá ingresar de nuevo la contraseña.
+
+### Consultar la audiencia
+
+El panel derecho muestra los oyentes actuales, el pico observado durante la sesión, la capacidad que informa el servidor y el tiempo efectivo de transmisión. La barra indica el porcentaje de ocupación cuando hay un límite conocido.
+
+RMCast consulta las estadísticas públicas del servidor cada 15 segundos para el punto de montaje o ID seleccionado. **0** significa que el servidor informó cero conexiones. **—** indica que el dato no está disponible. Si el proveedor restringe las estadísticas o las publica en otro puerto, la transmisión puede continuar sin mostrar audiencia.
+
+En RadioMaker, el número junto a Icecast o SHOUTcast indica los oyentes actuales. Pase el puntero sobre el indicador para ver los demás datos. Durante una reconexión automática se conserva el pico y se pausa el contador de tiempo. Al desconectar se reinician ambos.
 
 ## 13. Emergencia
 

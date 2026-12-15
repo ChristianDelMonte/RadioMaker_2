@@ -674,7 +674,9 @@ public partial class MainWindow : Window
             CastLinkState.Stopping => "Loc.Toolbar.Cast.Stopping",
             _ => "Loc.Toolbar.Cast.Disconnected"
         };
-        CastIndicatorText.Text = protocol;
+        bool streaming = _castStatus.State == CastLinkState.Streaming;
+        string listeners = _castStatus.Listeners?.ToString() ?? "—";
+        CastIndicatorText.Text = streaming ? $"{protocol} · {listeners}" : protocol;
         CastIndicatorLed.Fill = _castStatus.State switch
         {
             CastLinkState.Streaming => CastStreamingBrush,
@@ -682,6 +684,13 @@ public partial class MainWindow : Window
             _ => CastIdleBrush
         };
         string description = $"{protocol} · {LocalizationService.GetString(tooltipKey)}";
+        if (streaming)
+        {
+            int seconds = _castStatus.Seconds;
+            description += "\n" + string.Format(LocalizationService.GetString("Loc.Toolbar.Cast.Audience"),
+                listeners, _castStatus.Peak?.ToString() ?? "—", _castStatus.Capacity?.ToString() ?? "—",
+                $"{seconds / 3600:00}:{seconds / 60 % 60:00}:{seconds % 60:00}");
+        }
         ToolTip.SetTip(CastIndicator, description);
         Avalonia.Automation.AutomationProperties.SetName(CastIndicator, description);
     }

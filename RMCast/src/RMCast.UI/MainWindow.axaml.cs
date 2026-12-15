@@ -315,6 +315,11 @@ public sealed partial class MainWindow : Window
         RenderThemeButton();
         RenderWindowButtons();
         Title = TitleLabel.Text = T("WindowTitle");
+        AudienceTitle.Text = T("Audience");
+        ListenersLabel.Text = T("Listeners");
+        PeakLabel.Text = T("SessionPeak");
+        CapacityLabel.Text = T("Capacity");
+        ElapsedLabel.Text = T("Elapsed");
         AutomationProperties.SetName(Language, T("Language"));
         SourceLabel.Text = T("Source");
         AirSourceLabel.Text = T("Air");
@@ -389,6 +394,7 @@ public sealed partial class MainWindow : Window
         Status.Text = message;
         SettingsStatus.IsVisible = _saveFailed;
         SettingsStatus.Text = T("SettingsNotSaved");
+        UpdateAudienceSession(sending, busy);
         PublishLinkStatus();
     }
 
@@ -408,7 +414,8 @@ public sealed partial class MainWindow : Window
         };
         var protocol = state == CastLinkState.Disconnected ? CastLinkProtocol.None :
             IsIcecast ? CastLinkProtocol.Icecast : CastLinkProtocol.Shoutcast;
-        var status = new CastLinkStatus(state, protocol);
+        var status = new CastLinkStatus(state, protocol, _audience.Listeners, _sessionPeak,
+            _audience.Capacity, _elapsedSeconds);
         if (_lastPublishedStatus == status) return;
         _lastPublishedStatus = status;
         _statusPublisher.Publish(status);
@@ -416,6 +423,11 @@ public sealed partial class MainWindow : Window
 
     private void RefreshMeter()
     {
+        if ((int)_airTime.Elapsed.TotalSeconds != _elapsedSeconds)
+        {
+            DisplayElapsed();
+            PublishLinkStatus();
+        }
         var (left, right) = _meter.ReadPeaks();
         long now = Environment.TickCount64;
         if (left >= 1f || right >= 1f) _clipUntil = now + 500;

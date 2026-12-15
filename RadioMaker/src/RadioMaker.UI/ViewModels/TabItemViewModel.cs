@@ -45,7 +45,8 @@ public enum TabKind
     /// zona derecha, desde el submenu de favoritos.
     /// -------------
     FavoriteFolder,
-    Encadenadores
+    Encadenadores,
+    Library
 }
 
 /// -------------
@@ -94,6 +95,7 @@ public sealed partial class TabItemViewModel : ViewModelBase
         TabKind.Tanda => MaterialIconKind.FormatListBulleted,
         TabKind.Playlist => MaterialIconKind.PlaylistMusic,
         TabKind.Cart => MaterialIconKind.Grid,
+        TabKind.Library => MaterialIconKind.LibraryMusic,
         TabKind.Notes => MaterialIconKind.NoteText,
         TabKind.FavoriteFolder => MaterialIconKind.FolderStar,
         TabKind.Encadenadores => MaterialIconKind.LinkVariant,
@@ -151,6 +153,7 @@ public sealed partial class TabItemViewModel : ViewModelBase
 
             var keys = Kind switch
             {
+                TabKind.Library => new[] { "Loc.Library.Title" },
                 TabKind.Events => new[] { "Loc.Tabs.Events" },
                 TabKind.Scheduled => new[] { "Loc.ScheduledList.DefaultName", "Loc.Tabs.Default.Scheduled" },
                 TabKind.Tanda => new[] { "Loc.TandaEditor.NewTanda", "Loc.Tabs.Default.Sequence" },

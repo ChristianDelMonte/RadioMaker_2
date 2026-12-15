@@ -29,6 +29,8 @@
 
     <!-- Lectura de TAGs de archivos de audio (ID3v1, ID3v2, Vorbis, FLAC, MP4, APE, WAV). -->
     <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.24" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.2" />
   </ItemGroup>
 
   <ItemGroup>

@@ -350,6 +350,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
     public TabHostViewModel TabHostCenter { get; }
     public TabHostViewModel TabHostRight { get; }
     public CartBoardViewModel CartBoard { get; }
+    public AudioLibraryViewModel BottomLibrary { get; }
     public FileSystemBrowserViewModel FileBrowser { get; }
 
     /// -------------Lista de players de carts extras, para poder disponerlos al cerrar.</summary>
@@ -981,6 +982,11 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
             favoriteRegistry: FavoriteFolders,
             audioEngine: _engine,
             playbackEngine: _playback);
+
+        var library = new RadioMaker.Core.Library.AudioLibrary(SupportedExtensions);
+        AudioLibraryViewModel CreateLibrary(long id) => new(library, FileBrowser, id);
+        TabHost.LibraryFactory = TabHostCenter.LibraryFactory = TabHostRight.LibraryFactory = CreateLibrary;
+        BottomLibrary = CreateLibrary(1);
 
         // Registrar cual TabHost es el "activo" (ultimo que cambio de pestaña).
         // Se usa para los menus Guardar/Editar: solo se habilita la opcion
@@ -3626,6 +3632,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
                 ActiveTabIndex = leftActiveIndex < 0 ? 0 : leftActiveIndex,
                 ActiveTabIndexLeft = leftActiveIndex < 0 ? 0 : leftActiveIndex,
                 ActiveTabIndexCenter = centerActiveIndex < 0 ? 0 : centerActiveIndex,
+                BottomLibraryId = BottomLibrary.CatalogId,
                 ActiveTabIndexRight = rightActiveIndex < 0 ? 0 : rightActiveIndex,
 
                 // Persistir la ruta del cart principal. Al reabrir la app,
@@ -3702,6 +3709,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
             // Nada que restaurar.
             return;
         }
+
+        BottomLibrary.RestoreCatalog(state.BottomLibraryId);
 
         // ── Restaurar el cart principal (pestaña fija del centro) ────────
         //    Si el usuario tenia abierto un .rcb especifico, cargarlo.
@@ -4449,6 +4458,10 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
     {
         LocalizationService.LanguageChanged -= OnLanguageChanged;
         Vst3Air.Dispose();
+        BottomLibrary.Dispose();
+        foreach (var host in new[] { TabHost, TabHostCenter, TabHostRight })
+            foreach (var tab in host.Tabs)
+                if (tab.Content is AudioLibraryViewModel library) library.Dispose();
         try { FileBrowser.Dispose(); } catch { }
         try { Scheduler.Dispose(); } catch { }
         try { _autoDjTimer.Stop(); } catch { }

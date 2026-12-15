@@ -20,7 +20,9 @@ public static class AudioTagReader
     /// Lee los TAGs del archivo indicado. Devuelve Empty si falla o el
     /// archivo no tiene metadata.
     /// -------------
-    public static AudioTagInfo Read(string filePath)
+    public static AudioTagInfo Read(string filePath) => Read(filePath, includeCover: true);
+
+    public static AudioTagInfo Read(string filePath, bool includeCover)
     {
         if (string.IsNullOrWhiteSpace(filePath)) return AudioTagInfo.Empty;
         if (!System.IO.File.Exists(filePath)) return AudioTagInfo.Empty;
@@ -33,7 +35,7 @@ public static class AudioTagReader
             var props = tagFile.Properties;
 
             bool hasCover = tag.Pictures is { Length: > 0 };
-            byte[]? coverData = ExtractCoverData(tag);
+            byte[]? coverData = includeCover ? ExtractCoverData(tag) : null;
 
             return new AudioTagInfo(
                 Title: tag.Title ?? string.Empty,

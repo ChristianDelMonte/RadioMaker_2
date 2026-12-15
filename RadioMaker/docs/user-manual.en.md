@@ -79,6 +79,26 @@ To work with a file:
 
 Depending on the file type, the context menu lets you edit tags, open a project in RMWave, or load a native project into a tab. You can also add folders to Favorites and open them from their dedicated tabs.
 
+### Audio library
+
+Open **+ > Library** in the left, center or right panel. In the lower center panel, select **Library** next to Log. RadioMaker creates a default library. To organize another station, click **+** inside the library, enter a name and select **Create**. Each tab remembers its selection. Tabs displaying the same library share their tracks.
+
+1. Use the folder button to select folders, including their subfolders. You can also add individual files or drag them from File Manager.
+2. Search by title, artist, album, genre or path. Use the arrows to browse results in pages of 200 tracks.
+3. Check the output bus before listening. The library shares the File Manager preview bus and playback controls. Double-click a track or select it and press Play.
+4. Drag audio to a destination such as a playlist or a Cart.
+5. Click **Refresh** to rescan selected locations. Cancelling keeps batches already saved. Missing files remain in the catalog.
+
+The local database `RadioMaker/Database/RadioMaker.db` is in the user’s application data directory. Importing stores paths and metadata. Audio files stay in their original location.
+
+#### Categories and colors
+
+1. Open **Manage categories** with the folder and gear button. Enter a name, choose **Top-level category** or a parent category, and pick a color from the palette or enter a value such as `#3182F6`. Click **Save**. Click **New category** to create another one, or select an existing entry to edit it.
+2. Select one or more tracks on the current page. Click the tags button or right-click and choose **Assign categories**. Check the categories you want and save. A partial check means only some tracks have that category. Leave it unchanged to keep each track’s assignment.
+3. Combine the category filter with a text search. A parent category includes its subcategories. Choose **Uncategorized** to find tracks awaiting classification. Each row shows up to three color markers. Hover over them to see all assigned names.
+
+Each library keeps its own assignments when files are rescanned. Categories leave audio tags and genre unchanged. Move or delete subcategories before removing a parent. Confirming deletion removes that category’s assignments and keeps the audio files.
+
 ## 4. Playlists
 
 A playlist contains audio tracks and, when RMVoice is available, voice-announcement commands. It is saved as a **`.rmf`** file.
@@ -328,6 +348,14 @@ When you open RMCast from RadioMaker, the indicator on the main toolbar turns **
 If the connection drops, RMCast automatically tries to reconnect. Click **Disconnect** to stop streaming and cancel further attempts.
 
 You can change the language and theme at the top of the window. RMCast saves your preferences between sessions. You will need to enter the password again when you reopen it.
+
+### Check your audience
+
+The right panel shows current listeners, the highest count observed during the session, the capacity reported by the server, and time spent streaming. The bar shows the percentage of capacity in use when a limit is available.
+
+RMCast checks public server statistics every 15 seconds for the selected mount point or stream ID. **0** means the server reported zero connections. **—** means the figure is unavailable. If your provider restricts statistics or publishes them on a different port, streaming can continue without audience data.
+
+In RadioMaker, the number next to Icecast or SHOUTcast shows current listeners. Hover over the indicator for more details. During automatic reconnection, the session peak is retained and the timer pauses. Disconnecting resets both.
 
 ## 13. Emergency
 

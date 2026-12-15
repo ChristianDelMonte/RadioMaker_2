@@ -1,5 +1,6 @@
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
+using RadioMaker.Core.Library;
 using RadioMaker.Core.Scheduling;
 using RadioMaker.Core.Tags;
 using RadioMaker.UI.Localization;
@@ -170,6 +171,7 @@ public sealed partial class AudioFileViewModel : ViewModelBase
             if (IsNativeProject)
                 return KindText;
 
+            if (_libraryDetails is not null) return _libraryDetails;
             if (Tags is null) return string.Empty;
 
             var parts = new List<string>();
@@ -233,13 +235,39 @@ public sealed partial class AudioFileViewModel : ViewModelBase
 
     // ───── Constructor ───────────────────────────────────────────────────
 
-    public AudioFileViewModel(string fullPath)
+    private readonly string? _libraryDetails;
+    public LibraryCategory[] Categories { get; } = [];
+    public LibraryCategory[] CategoryMarkers { get; } = [];
+    public string? CategoryNames { get; }
+
+    public AudioFileViewModel(string fullPath) : this(fullPath, null) { }
+
+    internal AudioFileViewModel(LibraryTrack row) : this(row.Path, row) { }
+
+    private AudioFileViewModel(string fullPath, LibraryTrack? row)
     {
         FullPath = fullPath;
         FileName = Path.GetFileName(fullPath);
         Extension = Path.GetExtension(fullPath).ToLowerInvariant();
 
         Kind = DetectKind(Extension);
+
+        // A catalog page may reference offline drives. Use its snapshot without file I/O.
+        if (row is not null)
+        {
+            Tags = AudioTagInfo.Empty with
+            {
+                Title = row.Title, Performers = row.Artist, Album = row.Album, Genres = row.Genre,
+                Duration = TimeSpan.FromSeconds(row.Seconds)
+            };
+            _libraryDetails = row.Details;
+            Categories = row.Categories;
+            CategoryMarkers = Categories.Take(3).ToArray();
+            if (Categories.Length > 0)
+                CategoryNames = string.Join(Environment.NewLine, Categories.Select(c => c.Label));
+            _tagsLoaded = true;
+            return;
+        }
 
         try
         {

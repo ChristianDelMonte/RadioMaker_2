@@ -475,6 +475,9 @@
                         <TabItem Header="{DynamicResource Loc.Main.Tab.Log}">
                             <ContentControl Content="{Binding PlaybackLog}" Margin="0,4,0,0" />
                         </TabItem>
+                        <TabItem Header="{DynamicResource Loc.Library.Title}">
+                            <ContentControl Content="{Binding BottomLibrary}" Margin="0,4,0,0" />
+                        </TabItem>
                     </TabControl>
                 </Grid>
 

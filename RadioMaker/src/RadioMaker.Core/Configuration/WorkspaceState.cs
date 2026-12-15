@@ -16,7 +16,8 @@ public enum WorkspaceTabKind
     Notes = 3,
     Cart = 4,
     FavoriteFolder = 5,
-    Encadenadores = 6
+    Encadenadores = 6,
+    Library = 7
 }
 
 /// -------------
@@ -36,6 +37,7 @@ public enum WorkspaceTabZone
 /// -------------
 public sealed class WorkspaceTabEntry
 {
+    public long LibraryId { get; set; } = 1;
     public WorkspaceTabKind Kind { get; set; }
     public string FilePath { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
@@ -80,6 +82,7 @@ public sealed class WorkspaceState
     public int ActiveTabIndexCenter { get; set; } = 0;
 
     /// -------------Indice activo de la zona derecha (nuevo).</summary>
+    public long BottomLibraryId { get; set; } = 1;
     public int ActiveTabIndexRight { get; set; } = 0;
 
     /// -------------

@@ -1,0 +1,52 @@
+<controls:CustomChromeWindow xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:RadioMaker.UI.Controls"
+    xmlns:lib="clr-namespace:RadioMaker.Core.Library;assembly=RadioMaker.Core"
+    x:Class="RadioMaker.UI.Views.LibraryCategoriesWindow"
+    Title="{DynamicResource Loc.Library.Manage}" Width="510" Height="575"
+    MinWidth="440" MinHeight="495" WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,*">
+    <controls:ModalTitleBar WindowTitle="{Binding $parent[controls:CustomChromeWindow].Title}"
+                            IsVisible="{Binding $parent[controls:CustomChromeWindow].IsCustomChromeEnabled}"/>
+    <Grid Grid.Row="1" x:Name="Body" Margin="16" RowDefinitions="*,Auto,Auto" RowSpacing="12">
+      <Grid x:Name="Manager" RowDefinitions="*,Auto,Auto,Auto,Auto" RowSpacing="10">
+        <ListBox x:Name="Entries" SelectionChanged="SelectEntry">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="lib:LibraryCategory">
+              <StackPanel Orientation="Horizontal" Spacing="9">
+                <Border Background="{Binding Color}" Width="13" Height="13" CornerRadius="3"/>
+                <TextBlock Text="{Binding Label}"/>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+          <Button Content="{DynamicResource Loc.Library.NewCategory}" Click="NewEntry"/>
+          <Button x:Name="Remove" Content="{DynamicResource Loc.Views.Playlist.Delete}" Click="AskDelete"/>
+        </StackPanel>
+        <TextBox Grid.Row="2" x:Name="EntryName" MaxLength="64" PlaceholderText="{DynamicResource Loc.Library.CategoryName}"/>
+        <ComboBox Grid.Row="3" x:Name="ParentChoice" HorizontalAlignment="Stretch">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="lib:LibraryCategory"><TextBlock Text="{Binding Name}"/></DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Grid Grid.Row="4" ColumnDefinitions="Auto,104,*" ColumnSpacing="8">
+          <Border x:Name="Sample" Width="26" Height="26" CornerRadius="5"/>
+          <TextBox Grid.Column="1" x:Name="Hex" MaxLength="7" PlaceholderText="#RRGGBB" TextChanged="PreviewColor"/>
+          <WrapPanel Grid.Column="2" x:Name="Palette" VerticalAlignment="Center"/>
+        </Grid>
+      </Grid>
+      <Grid x:Name="Assignment" IsVisible="False" RowDefinitions="Auto,*" RowSpacing="10">
+        <TextBlock x:Name="Hint" TextWrapping="Wrap"/>
+        <ScrollViewer Grid.Row="1"><StackPanel x:Name="Choices" Spacing="3"/></ScrollViewer>
+      </Grid>
+      <TextBlock Grid.Row="1" x:Name="Message" IsVisible="False" TextWrapping="Wrap"/>
+      <StackPanel Grid.Row="2" HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="Commit" Content="{DynamicResource Loc.Menu.Save}" Click="Save"/>
+        <Button x:Name="Confirm" IsVisible="False" Content="{DynamicResource Loc.Views.Playlist.Delete}" Click="Delete"/>
+        <Button x:Name="Back" IsVisible="False" Content="{DynamicResource Loc.Views.PlaylistTrack.Cancel}" Click="CancelDelete"/>
+        <Button x:Name="Dismiss" Content="{DynamicResource Loc.Chrome.Close}" Click="DismissDialog"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</controls:CustomChromeWindow>

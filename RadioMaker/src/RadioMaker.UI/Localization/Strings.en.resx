@@ -1519,4 +1519,39 @@ cover</value></data>
   <data name="Loc.FirstRun.Title" xml:space="preserve"><value>RadioMaker — Language</value></data>
   <data name="Loc.FirstRun.Prompt" xml:space="preserve"><value>Select the interface language</value></data>
   <data name="Loc.FirstRun.ChangeLater" xml:space="preserve"><value>You can change it later in Settings</value></data>
+  <data name="Loc.Toolbar.Cast.Audience" xml:space="preserve"><value>Current listeners · {0}&#10;Session peak · {1}&#10;Capacity · {2}&#10;Time on air · {3}</value></data>
+  <data name="Loc.Library.Title" xml:space="preserve"><value>Library</value></data>
+  <data name="Loc.Library.Default" xml:space="preserve"><value>Default</value></data>
+  <data name="Loc.Library.New" xml:space="preserve"><value>New library</value></data>
+  <data name="Loc.Library.Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Loc.Library.Folder" xml:space="preserve"><value>Add folders and subfolders</value></data>
+  <data name="Loc.Library.Files" xml:space="preserve"><value>Add files</value></data>
+  <data name="Loc.Library.Refresh" xml:space="preserve"><value>Refresh files and folders</value></data>
+  <data name="Loc.Library.Search" xml:space="preserve"><value>Search music…</value></data>
+  <data name="Loc.Library.Bus" xml:space="preserve"><value>Preview bus shared with File Manager</value></data>
+  <data name="Loc.Library.Play" xml:space="preserve"><value>Preview</value></data>
+  <data name="Loc.Library.Cancel" xml:space="preserve"><value>Cancel import</value></data>
+  <data name="Loc.Library.Prev" xml:space="preserve"><value>Previous page</value></data>
+  <data name="Loc.Library.Next" xml:space="preserve"><value>Next page</value></data>
+  <data name="Loc.Library.Empty" xml:space="preserve"><value>No results</value></data>
+  <data name="Loc.Library.Duplicate" xml:space="preserve"><value>A library with that name already exists.</value></data>
+  <data name="Loc.Library.Scanning" xml:space="preserve"><value>Scanning files…</value></data>
+  <data name="Loc.Library.Progress" xml:space="preserve"><value>Checked {0} · Updated {1} · Errors {2}</value></data>
+  <data name="Loc.Library.Cancelled" xml:space="preserve"><value>Import cancelled</value></data>
+  <data name="Loc.Library.Error" xml:space="preserve"><value>Library error. Check the log.</value></data>
+  <data name="Loc.Library.Unavailable" xml:space="preserve"><value>Audio unavailable</value></data>
+  <data name="Loc.Library.All" xml:space="preserve"><value>All categories</value></data>
+  <data name="Loc.Library.Uncategorized" xml:space="preserve"><value>Uncategorized</value></data>
+  <data name="Loc.Library.Filter" xml:space="preserve"><value>Filter by category</value></data>
+  <data name="Loc.Library.Manage" xml:space="preserve"><value>Manage categories</value></data>
+  <data name="Loc.Library.Assign" xml:space="preserve"><value>Assign categories</value></data>
+  <data name="Loc.Library.NewCategory" xml:space="preserve"><value>New category</value></data>
+  <data name="Loc.Library.CategoryName" xml:space="preserve"><value>Category name</value></data>
+  <data name="Loc.Library.Root" xml:space="preserve"><value>Top-level category</value></data>
+  <data name="Loc.Library.Selection" xml:space="preserve"><value>Selected tracks: {0}.</value></data>
+  <data name="Loc.Library.Mixed" xml:space="preserve"><value>A partial check means only some tracks have that category. Leave it unchanged to preserve their assignments.</value></data>
+  <data name="Loc.Library.HasChildren" xml:space="preserve"><value>Move or delete the subcategories first.</value></data>
+  <data name="Loc.Library.ConfirmDelete" xml:space="preserve"><value>Delete this category and remove it from all tracks? Audio files will be kept.</value></data>
+  <data name="Loc.Library.InvalidCategory" xml:space="preserve"><value>Enter a name and a color in #RRGGBB format.</value></data>
+  <data name="Loc.Library.DuplicateCategory" xml:space="preserve"><value>This group already contains a category with that name.</value></data>
 </root>

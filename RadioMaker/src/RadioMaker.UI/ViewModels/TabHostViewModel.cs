@@ -485,6 +485,22 @@ public sealed partial class TabHostViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    public void AddLibraryTab()
+    {
+        if (LibraryFactory == null) return;
+        var tab = CreateLibrary(1, null);
+        Tabs.Add(tab);
+        SelectedTab = tab;
+        TabsChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    internal Func<long, AudioLibraryViewModel>? LibraryFactory { get; set; }
+
+    private TabItemViewModel CreateLibrary(long id, string? title) =>
+        new(string.IsNullOrWhiteSpace(title) ? LocalizationService.GetString("Loc.Library.Title") : title,
+            TabKind.Library, true, LibraryFactory!(id), t => CloseTab(t));
+
+    [RelayCommand]
     public void AddNotesTab()
     {
         var draftId = Guid.NewGuid().ToString("N");
@@ -581,6 +597,8 @@ public sealed partial class TabHostViewModel : ViewModelBase
 
         if (tab.Kind == TabKind.Scheduled && tab.Content is ScheduledListViewModel schVm)
             UnregisterScheduledList(schVm);
+
+        if (tab.Content is AudioLibraryViewModel library) library.Dispose();
 
         if (tab.Content is NotesEditorViewModel notesVm)
         {
@@ -798,6 +816,12 @@ public sealed partial class TabHostViewModel : ViewModelBase
                     }
                     break;
 
+                case TabKind.Library:
+                    entry.Kind = WorkspaceTabKind.Library;
+                    entry.LibraryId = ((AudioLibraryViewModel)tab.Content!).CatalogId;
+                    entry.Title = tab.Title;
+                    break;
+
                 case TabKind.Notes:
                     entry.Kind = WorkspaceTabKind.Notes;
                     if (tab.Content is NotesEditorViewModel nVm)
@@ -974,6 +998,11 @@ public sealed partial class TabHostViewModel : ViewModelBase
                         createdTab = tab;
                         return true;
                     }
+
+                case WorkspaceTabKind.Library when LibraryFactory != null:
+                    createdTab = CreateLibrary(entry.LibraryId, entry.Title);
+                    Tabs.Add(createdTab);
+                    return true;
 
                 case WorkspaceTabKind.Notes:
                     {

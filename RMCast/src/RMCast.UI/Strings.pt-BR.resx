@@ -56,4 +56,9 @@
   <data name="InvalidPassword" xml:space="preserve"><value>Informe uma senha de fonte válida.</value></data>
   <data name="Unexpected" xml:space="preserve"><value>Ocorreu um erro durante a transmissão.</value></data>
   <data name="SettingsNotSaved" xml:space="preserve"><value>Não foi possível salvar as preferências.</value></data>
+  <data name="Audience" xml:space="preserve"><value>Audiência</value></data>
+  <data name="Listeners" xml:space="preserve"><value>Ouvintes atuais</value></data>
+  <data name="SessionPeak" xml:space="preserve"><value>Pico da sessão</value></data>
+  <data name="Capacity" xml:space="preserve"><value>Capacidade</value></data>
+  <data name="Elapsed" xml:space="preserve"><value>Tempo no ar</value></data>
 </root>
