@@ -328,6 +328,8 @@ Atajos de teclado principales de RMWave:
 
 ## 12. RMCast: transmisión
 
+![RadioMaker RMCast addon](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Cast_Addon.jpg)
+
 ### Elegir la fuente de audio
 
 - **Desde RadioMaker**, abra **Complementos > RMCast**. Se transmite la mezcla del dispositivo de **Aire** después de aplicar los efectos. Si la preescucha u otro bus comparte ese dispositivo, también se escuchará en la transmisión.

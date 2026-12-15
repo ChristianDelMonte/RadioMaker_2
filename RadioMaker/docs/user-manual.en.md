@@ -327,6 +327,8 @@ Main RMWave keyboard shortcuts:
 
 ## 12. RMCast: streaming
 
+![RadioMaker RMCast addon](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Cast_Addon.jpg)
+
 ### Choose the audio source
 
 - **From RadioMaker**, open **Add-ons > RMCast**. RMCast streams the **Air** device mix after effects. If the preview bus or any other bus shares that device, listeners will hear it too.
