@@ -26,7 +26,7 @@ const options = document.querySelectorAll('[data-image]');
 function selectImage(button) {
   for (const item of options) item.setAttribute('aria-expanded', String(item === button));
   const image = shot.querySelector('img');
-  image.src = 'assets/' + button.dataset.image + '.webp';
+  image.src = 'assets/' + button.dataset.image;
   image.alt = 'RadioMaker · ' + button.querySelector('b').textContent;
   shot.setAttribute('aria-label', get('#show').textContent + ' · ' + image.alt);
 }
