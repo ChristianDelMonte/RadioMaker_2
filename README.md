@@ -839,11 +839,14 @@ hay `using` explícitos en RadioMaker.Core y RMWave.Core).
 
 ---
 <p align="center">
+<a href="https://www.producthunt.com/products/radiomaker?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-radiomaker" target="_blank" rel="noopener noreferrer"><img alt="RadioMaker - Free radio automation for Windows, macOS and Linux | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1359977&amp;theme=neutral&amp;t=1797463761735"></a>
+</p>
+<p align="center">
 <a href="https://alternativeto.net/software/radiomaker/about/?utm_source=badge&utm_medium=referral" target="_blank">
   <img src="https://alternativeto.net/static/badges/badge-wide-dark.svg"
        alt="RadioMaker | AlternativeTo"
-       width="406" height="77"
-       style="width: 406px; height: 77px;" />
+       width="280" height="60"
+       style="width: 280; height: 60px;" />
 </a>
 </p>	
 
