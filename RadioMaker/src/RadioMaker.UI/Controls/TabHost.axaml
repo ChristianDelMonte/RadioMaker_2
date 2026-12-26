@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:RadioMaker.UI.ViewModels"
              xmlns:svc="clr-namespace:RadioMaker.UI.Services"
+             xmlns:controls="clr-namespace:RadioMaker.UI.Controls"
              xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="RadioMaker.UI.Controls.TabHost"
              x:DataType="vm:TabHostViewModel">
@@ -50,7 +51,10 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:TabItemViewModel">
-                                    <Border Classes="tab"
+                                    <controls:AccessibleActionBorder Classes="tab" Invoked="OnAccessibleTabInvoked"
+                                            Focusable="True"
+                                            AutomationProperties.Name="{Binding DisplayTitle}"
+                                            KeyDown="OnTabKeyDown"
                                             Classes.selected="{Binding IsSelected}"
                                             BorderThickness="1"
                                             CornerRadius="6,6,0,0"
@@ -65,6 +69,9 @@
                                             </Style>
                                             <Style Selector="Border.tab:pointerover">
                                                 <Setter Property="Background" Value="{DynamicResource BgHover}" />
+                                            </Style>
+                                            <Style Selector="Border.tab:focus-visible">
+                                                <Setter Property="BorderBrush" Value="#FFDA66" />
                                             </Style>
                                             <Style Selector="Border.tab.selected">
                                                 <Setter Property="Background" Value="{DynamicResource PanelLedActiveBg}" />
@@ -127,6 +134,7 @@
                                             </Panel>
 
                                             <Button Grid.Column="2"
+                                                    AutomationProperties.Name="{DynamicResource Loc.Common.CloseTab}"
                                                     Padding="4,1"
                                                     Margin="8,0,0,0"
                                                     Background="Transparent"
@@ -140,7 +148,7 @@
                                                                             Opacity="0.75" />
                                             </Button>
                                         </Grid>
-                                    </Border>
+                                    </controls:AccessibleActionBorder>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>

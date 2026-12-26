@@ -66,7 +66,7 @@
                                 Padding="10,4"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Minimize}">
+                                AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.Minimize}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Minimize}">
                             <mi:MaterialIcon Kind="WindowMinimize"
                                              Width="14" Height="14"
                                              Foreground="#F0F0F0" />
@@ -77,7 +77,7 @@
                                 Padding="10,4"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Maximize}">
+                                AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.Maximize}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Maximize}">
                             <mi:MaterialIcon Kind="WindowMaximize"
                                              Width="14" Height="14"
                                              Foreground="#F0F0F0" />
@@ -88,7 +88,7 @@
                                 Padding="10,4"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Close}">
+                                AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.Close}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Close}">
                             <mi:MaterialIcon Kind="Close"
                                              Width="14" Height="14"
                                              Foreground="#F0F0F0" />
@@ -253,7 +253,7 @@
 
             <!-- NUEVO -->
             <Button Click="NewProject_Click"
-                    ToolTip.Tip="{DynamicResource Loc.RMWave.Main.NewProject}"
+                    AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.NewProject}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.NewProject}"
                     Width="36" Height="30">
                 <mi:MaterialIcon Kind="FilePlusOutline"
                                  Width="18" Height="18" />
@@ -261,7 +261,7 @@
 
             <!-- ABRIR -->
             <Button Click="OpenProject_Click"
-                    ToolTip.Tip="{DynamicResource Loc.RMWave.Main.OpenProject}"
+                    AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.OpenProject}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.OpenProject}"
                     Width="36" Height="30">
                 <mi:MaterialIcon Kind="FolderOpenOutline"
                                  Width="18" Height="18" />
@@ -269,7 +269,7 @@
 
             <!-- GUARDAR -->
             <Button Click="SaveProject_Click"
-                    ToolTip.Tip="{DynamicResource Loc.RMWave.Main.SaveProject}"
+                    AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.SaveProject}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.SaveProject}"
                     Width="36" Height="30">
                 <mi:MaterialIcon Kind="ContentSaveOutline"
                                  Width="18" Height="18" />
@@ -280,7 +280,7 @@
             <Button x:Name="AddTrackButton"
                     Click="AddTrack_Click"
                     IsEnabled="False"
-                    ToolTip.Tip="{DynamicResource Loc.RMWave.Main.AddTrackTooltip}">
+                    AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.AddTrackTooltip}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.AddTrackTooltip}">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <mi:MaterialIcon Kind="PlaylistPlus"
                                      Width="16" Height="16" />
@@ -291,7 +291,7 @@
             <Button x:Name="PlayButton"
                     Click="Play_Click"
                     IsEnabled="False"
-                    ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Play}"
+                    AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.Play}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Play}"
                     Width="40" Height="30">
                 <mi:MaterialIcon Kind="Play"
                                  Width="18" Height="18" />
@@ -300,7 +300,7 @@
             <Button x:Name="PauseButton"
                     Click="Pause_Click"
                     IsEnabled="False"
-                    ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Pause}"
+                    AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.Pause}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Pause}"
                     Width="40" Height="30">
                 <mi:MaterialIcon Kind="Pause"
                                  Width="18" Height="18" />
@@ -309,7 +309,7 @@
             <Button x:Name="StopButton"
                     Click="Stop_Click"
                     IsEnabled="False"
-                    ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Stop}"
+                    AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.Stop}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.Stop}"
                     Width="40" Height="30">
                 <mi:MaterialIcon Kind="Stop"
                                  Width="18" Height="18" />
@@ -319,7 +319,7 @@
 
             <Button x:Name="RecordButton"
                     Click="Record_Click"
-                    ToolTip.Tip="{DynamicResource Loc.RMWave.Main.RecordTooltip}"
+                    AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.RecordTooltip}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.RecordTooltip}"
                     Foreground="#FF4444">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <mi:MaterialIcon Kind="Microphone" Width="16" Height="16" />
@@ -329,7 +329,7 @@
 
             <Border Width="20" />
 
-            <controls:VuMeter x:Name="MasterVuMeter"
+            <controls:VuMeter AutomationProperties.Name="VU Meter" x:Name="MasterVuMeter"
                               Orientation="Horizontal"
                               Width="260"
                               Height="56"
@@ -381,7 +381,7 @@
                         <TextBlock Text="{DynamicResource Loc.RMWave.Main.Start}"
                                    VerticalAlignment="Center" />
 
-                        <TextBox x:Name="SelectedStart"
+                        <TextBox AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.Start}" x:Name="SelectedStart"
                                  Width="30"
                                  MaxWidth="36"
                                  MinHeight="22"
@@ -391,7 +391,7 @@
                         <TextBlock Text="{DynamicResource Loc.RMWave.Main.Offset}"
                                    VerticalAlignment="Center" />
 
-                        <TextBox x:Name="SelectedOffset"
+                        <TextBox AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.Offset}" x:Name="SelectedOffset"
                                  Width="30"
                                  MaxWidth="36"
                                  MinHeight="22"
@@ -401,7 +401,7 @@
                         <TextBlock Text="{DynamicResource Loc.RMWave.Main.Duration}"
                                    VerticalAlignment="Center" />
 
-                        <TextBox x:Name="SelectedDuration"
+                        <TextBox AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.Duration}" x:Name="SelectedDuration"
                                  Width="30"
                                  MaxWidth="36"
                                  MinHeight="22"
@@ -412,7 +412,7 @@
                                    VerticalAlignment="Center"
                                    Margin="8,0,0,0" />
 
-                        <controls:AudioKnob x:Name="SelectedGain"
+                        <controls:AudioKnob AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.Gain}" x:Name="SelectedGain"
                                             Minimum="0" Maximum="3"
                                             Value="1"
                                             KnobSize="42"
@@ -428,7 +428,7 @@
                                    VerticalAlignment="Center"
                                    Margin="8,0,0,0" />
 
-                        <TextBox x:Name="SelectedFadeIn"
+                        <TextBox AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.FadeIn}" x:Name="SelectedFadeIn"
                                  Width="30"
                                  MaxWidth="36"
                                  MinHeight="22"
@@ -439,7 +439,7 @@
                                    VerticalAlignment="Center"
                                    Margin="8,0,0,0" />
 
-                        <TextBox x:Name="SelectedFadeOut"
+                        <TextBox AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.FadeOut}" x:Name="SelectedFadeOut"
                                  Width="30"
                                  MaxWidth="36"
                                  MinHeight="22"
@@ -447,41 +447,41 @@
                                  VerticalAlignment="Center" />
 
                         <Button Click="ApplyClip_Click"
-                                ToolTip.Tip="{DynamicResource Loc.RMWave.Main.ApplyChanges}"
+                                AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.ApplyChanges}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.ApplyChanges}"
                                 Width="36" Height="30">
                             <mi:MaterialIcon Kind="Check" Width="16" Height="16" />
                         </Button>
 
                         <Button Click="DuplicateClip_Click"
-                                ToolTip.Tip="{DynamicResource Loc.RMWave.Main.DuplicateClipShortcut}"
+                                AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.DuplicateClipShortcut}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.DuplicateClipShortcut}"
                                 Margin="12,0,0,0"
                                 Width="36" Height="30">
                             <mi:MaterialIcon Kind="ContentCopy" Width="16" Height="16" />
                         </Button>
 
                         <Button Click="SplitClip_Click"
-                                ToolTip.Tip="{DynamicResource Loc.RMWave.Main.SplitClipShortcut}"
+                                AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.SplitClipShortcut}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.SplitClipShortcut}"
                                 Margin="12,0,0,0"
                                 Width="36" Height="30">
                             <mi:MaterialIcon Kind="ContentCut" Width="16" Height="16" />
                         </Button>
 
                         <Button Click="DeleteClip_Click"
-                                ToolTip.Tip="{DynamicResource Loc.RMWave.Main.RemoveClip}"
+                                AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.RemoveClip}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.RemoveClip}"
                                 Foreground="#FF6666"
                                 Width="36" Height="30">
                             <mi:MaterialIcon Kind="DeleteOutline" Width="16" Height="16" />
                         </Button>
 
                         <Button Click="NormalizeClip_Click"
-                                ToolTip.Tip="{DynamicResource Loc.RMWave.Main.NormalizeClip}"
+                                AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.NormalizeClip}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.NormalizeClip}"
                                 Margin="12,0,0,0"
                                 Width="36" Height="30">
                             <mi:MaterialIcon Kind="VolumeHigh" Width="16" Height="16" />
                         </Button>
 
                         <Button Click="DeselectClip_Click"
-                                ToolTip.Tip="{DynamicResource Loc.RMWave.Main.ClosePanel}"
+                                AutomationProperties.Name="{DynamicResource Loc.RMWave.Main.ClosePanel}" ToolTip.Tip="{DynamicResource Loc.RMWave.Main.ClosePanel}"
                                 Margin="12,0,0,0"
                                 Width="36" Height="30">
                             <mi:MaterialIcon Kind="Close" Width="16" Height="16" />
@@ -500,7 +500,7 @@
                            VerticalAlignment="Center"
                            Text="00:00:00.0" />
 
-                <Slider x:Name="PositionSlider"
+                <Slider AutomationProperties.Name="{DynamicResource Loc.RMWave.Accessibility.Position}" x:Name="PositionSlider"
                         Grid.Column="1"
                         Margin="8,0"
                         Minimum="0"

@@ -182,6 +182,31 @@ public partial class TabHost : UserControl
 
     // ---------------------------------------------------------------- Clics
 
+    private void OnAccessibleTabInvoked(object? sender, EventArgs e)
+    {
+        if (sender is Control { DataContext: TabItemViewModel tab } && DataContext is TabHostViewModel host)
+            host.SelectedTab = tab;
+    }
+
+    private void OnTabKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (sender is not Border { DataContext: TabItemViewModel tab } border ||
+            e.Source != border || DataContext is not TabHostViewModel host ||
+            e.KeyModifiers != KeyModifiers.None) return;
+
+        if (e.Key is Key.Enter or Key.Space)
+        {
+            host.SelectedTab = tab;
+            e.Handled = true;
+        }
+        else if (e.Key == Key.F2)
+        {
+            tab.BeginEdit();
+            FocusEditingTextBox(tab);
+            e.Handled = true;
+        }
+    }
+
     private void OnTabsPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (DataContext is not TabHostViewModel host) return;

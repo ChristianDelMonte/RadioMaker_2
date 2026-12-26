@@ -199,7 +199,7 @@
                                   Click="OnVuLayoutClick" />
                     </ContextMenu>
                 </Border.ContextMenu>
-                <controls:VuMeter Orientation="{Binding VuSettings.PanelOrientation}"
+                <controls:VuMeter AutomationProperties.Name="{DynamicResource Loc.Settings.Section.vumeter}" Orientation="{Binding VuSettings.PanelOrientation}"
                                   Style="{Binding VuSettings.Style}"
                                   ShowDbScale="False"
                                   SegmentCount="{Binding VuSettings.SegmentCount}"
@@ -272,6 +272,7 @@
                     MinWidth="66"
                     VerticalAlignment="Center">
                 <controls:RotaryDial Minimum="0" Maximum="1"
+                                     AutomationProperties.Name="{DynamicResource Loc.Controls.TopInfo.MasterVolume}"
                                      Step="0.01"
                                      Value="{Binding Volume, Mode=TwoWay}"
                                      Width="55" Height="55"

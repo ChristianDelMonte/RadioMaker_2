@@ -26,6 +26,15 @@ public partial class EncadenadoresEditorView : UserControl
         }
     }
 
+    private void OnTracksKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter || e.KeyModifiers != KeyModifiers.None ||
+            e.Source is not (ListBox or ListBoxItem) ||
+            GetVm() is not { SelectedTrack: { } track } vm) return;
+        e.Handled = true;
+        _ = OpenTrackEditorAsync(vm, track);
+    }
+
     private void OnTrackDoubleTapped(object? sender, TappedEventArgs e)
     {
         var vm = GetVm();

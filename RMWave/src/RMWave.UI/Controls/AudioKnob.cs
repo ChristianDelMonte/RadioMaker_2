@@ -111,6 +111,8 @@ public class AudioKnob : Control
 
     static AudioKnob()
     {
+        LabelProperty.Changed.AddClassHandler<AudioKnob>((knob, _) =>
+            Avalonia.Automation.AutomationProperties.SetName(knob, knob.Label));
         AffectsRender<AudioKnob>(
             MinimumProperty, MaximumProperty, ValueProperty, KnobSizeProperty,
             BodyColorProperty, BodyHighlightProperty, IndicatorColorProperty,
@@ -122,6 +124,37 @@ public class AudioKnob : Control
     {
         Cursor = new Cursor(StandardCursorType.Hand);
         Focusable = true;
+    }
+
+    protected override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new KnobAutomationPeer(this);
+
+    private sealed class KnobAutomationPeer(AudioKnob knob) : Avalonia.Automation.Peers.ControlAutomationPeer(knob),
+        Avalonia.Automation.Provider.IRangeValueProvider
+    {
+        protected override Avalonia.Automation.Peers.AutomationControlType GetAutomationControlTypeCore() =>
+            Avalonia.Automation.Peers.AutomationControlType.Slider;
+        public bool IsReadOnly => !knob.IsEnabled;
+        public double Minimum => knob.Minimum;
+        public double Maximum => knob.Maximum;
+        public double Value => knob.Value;
+        public double SmallChange => (Maximum - Minimum) / 100;
+        public double LargeChange => (Maximum - Minimum) / 10;
+        public void SetValue(double value)
+        {
+            if (!knob.IsEnabled || !double.IsFinite(value) || value < Minimum || value > Maximum)
+                throw new ArgumentOutOfRangeException(nameof(value));
+            knob.SetCurrentValue(ValueProperty, value);
+        }
+        public void NotifyValueChanged(object? oldValue, object? newValue) =>
+            RaisePropertyChangedEvent(Avalonia.Automation.RangeValuePatternIdentifiers.ValueProperty, oldValue, newValue);
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == ValueProperty &&
+            Avalonia.Automation.Peers.ControlAutomationPeer.FromElement(this) is KnobAutomationPeer peer)
+            peer.NotifyValueChanged(change.OldValue, change.NewValue);
     }
 
     private void OnValueChanged()
@@ -151,6 +184,28 @@ public class AudioKnob : Control
     // ==========================================
     // INTERACCIÓN
     // ==========================================
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.Handled || e.KeyModifiers != KeyModifiers.None) return;
+        double range = Maximum - Minimum;
+        if (range <= 0) return;
+        double step = range / 100;
+        double next = e.Key switch
+        {
+            Key.Left or Key.Down => Value - step,
+            Key.Right or Key.Up => Value + step,
+            Key.PageDown => Value - range / 10,
+            Key.PageUp => Value + range / 10,
+            Key.Home => Minimum,
+            Key.End => Maximum,
+            _ => double.NaN
+        };
+        if (double.IsNaN(next)) return;
+        SetCurrentValue(ValueProperty, Math.Clamp(next, Minimum, Maximum));
+        e.Handled = true;
+    }
 
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
@@ -204,6 +259,8 @@ public class AudioKnob : Control
     public override void Render(DrawingContext ctx)
     {
         base.Render(ctx);
+        if (IsFocused)
+            ctx.DrawRectangle(null, new Pen(Brushes.Gold, 2), new Rect(Bounds.Size).Deflate(1), 4, 4);
 
         double arcRadius = KnobSize / 2 + ArcThickness + 2;
         double totalSize = Math.Min(Bounds.Width, Bounds.Height);

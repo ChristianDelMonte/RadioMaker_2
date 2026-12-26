@@ -26,7 +26,7 @@
                                 Spacing="0">
                         <Button x:Name="NewButton" Click="OnNewClick"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.New}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.CartBoard.New}" ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.New}">
                             <materialIcons:MaterialIcon Kind="FilePlus"
                                                         Width="15" Height="15"
                                                         Foreground="{DynamicResource FgPrimary}" />
@@ -34,7 +34,7 @@
 
                         <Button x:Name="OpenButton" Click="OnOpenClick"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.Open}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.CartBoard.Open}" ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.Open}">
                             <materialIcons:MaterialIcon Kind="FolderOpen"
                                                         Width="15" Height="15"
                                                         Foreground="{DynamicResource FgPrimary}" />
@@ -42,7 +42,7 @@
 
                         <Button x:Name="SaveButton" Click="OnSaveClick"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.Save}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.CartBoard.Save}" ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.Save}">
                             <materialIcons:MaterialIcon Kind="ContentSave"
                                                         Width="15" Height="15"
                                                         Foreground="{DynamicResource FgPrimary}" />
@@ -50,7 +50,7 @@
 
                         <Button x:Name="SaveAsButton" Click="OnSaveAsClick"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.SaveAs}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.CartBoard.SaveAs}" ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.SaveAs}">
                             <materialIcons:MaterialIcon Kind="ContentSaveEdit"
                                                         Width="15" Height="15"
                                                         Foreground="{DynamicResource FgPrimary}" />
@@ -61,7 +61,7 @@
                         <!-- Play del boton seleccionado -->
                         <Button Command="{Binding PlaySelectedCommand}"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.PlaySelected}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.CartBoard.PlaySelected}" ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.PlaySelected}">
                             <materialIcons:MaterialIcon Kind="Play"
                                                         Width="15" Height="15"
                                                         Foreground="{DynamicResource Success}" />
@@ -71,7 +71,7 @@
                         <Button Command="{Binding StopAllCommand}"
                                 IsEnabled="{Binding IsAnyPlaying}"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.StopAll}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.CartBoard.StopAll}" ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.StopAll}">
                             <materialIcons:MaterialIcon Kind="Stop"
                                                         Width="15" Height="15"
                                                         Foreground="{DynamicResource Error}" />
@@ -80,7 +80,7 @@
                         <!-- Toggle de crossfade -->
                         <Button Command="{Binding ToggleCrossfadeCommand}"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.Crossfade}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.CartBoard.Crossfade}" ToolTip.Tip="{DynamicResource Loc.Views.CartBoard.Crossfade}">
                             <Panel>
                                 <materialIcons:MaterialIcon Kind="SwapHorizontal"
                                                             Width="15" Height="15"
@@ -120,7 +120,10 @@
                                  boton estaba bajo el cursor. Con esto, e.Source apunta
                                  al Border del boton (o a un hijo), y el drop funciona
                                  siempre, tenga o no tenga audio asignado. -->
-                            <Border Margin="2"
+                            <controls:AccessibleActionBorder Margin="2" Invoked="OnAccessibleCartInvoked"
+                                    Focusable="True"
+                                    AutomationProperties.Name="{Binding AccessibleLabel}"
+                                    KeyDown="OnCartKeyDown"
                                     DragDrop.AllowDrop="True"
                                     Background="{Binding EffectiveBackground, Converter={x:Static vm:ThemeColorConverter.Instance}}"
                                     BorderBrush="{Binding EffectiveBorderColor, Converter={x:Static vm:ThemeColorConverter.Instance}}"
@@ -228,7 +231,7 @@
                                                VerticalAlignment="Bottom"
                                                IsVisible="{Binding HasFile}" />
                                 </Grid>
-                            </Border>
+                            </controls:AccessibleActionBorder>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

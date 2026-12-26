@@ -290,4 +290,5 @@ Playback finished.</value></data>
   <data name="Loc.RMWave.Cli.NoValidRegions" xml:space="preserve"><value>No valid regions were found in the file.</value></data>
   <data name="Loc.RMWave.Cli.MarkersImported" xml:space="preserve"><value>Imported {0} marker(s) from {1}.</value></data>
   <data name="Loc.RMWave.Cli.ProjectSaved" xml:space="preserve"><value>Project saved to: {0}</value></data>
+  <data name="Loc.RMWave.Accessibility.Position" xml:space="preserve"><value>Playback position</value></data>
 </root>

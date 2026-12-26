@@ -134,6 +134,14 @@ public partial class ScheduledListView : UserControl
     // ─────────────────────────────────────────────────────────────────────
     // Doble clic → editar
 
+    private void OnItemsKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter || e.KeyModifiers != KeyModifiers.None ||
+            e.Source is not (ListBox or ListBoxItem) || GetVm()?.SelectedItem is not { } item) return;
+        e.Handled = true;
+        _ = OpenEditorAsync(item);
+    }
+
     private void OnItemDoubleTapped(object? sender, TappedEventArgs e)
     {
         var vm = GetVm();

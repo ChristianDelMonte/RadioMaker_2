@@ -23,7 +23,7 @@
                     <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="0">
                         <Button Command="{Binding GoHomeCommand}"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.FileBrowser.Home}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.FileBrowser.Home}" ToolTip.Tip="{DynamicResource Loc.Views.FileBrowser.Home}">
                             <materialIcons:MaterialIcon Kind="Home"
                                                         Width="15" Height="15"
                                                         Foreground="{DynamicResource FgPrimary}" />
@@ -31,7 +31,7 @@
 
                         <Button Command="{Binding GoDesktopCommand}"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.FileBrowser.Desktop}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.FileBrowser.Desktop}" ToolTip.Tip="{DynamicResource Loc.Views.FileBrowser.Desktop}">
                             <materialIcons:MaterialIcon Kind="Monitor"
                                                         Width="15" Height="15"
                                                         Foreground="{DynamicResource FgPrimary}" />
@@ -40,7 +40,7 @@
                         <Button Command="{Binding GoUpCommand}"
                                 IsEnabled="{Binding CanGoUp}"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.FileBrowser.Up}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.FileBrowser.Up}" ToolTip.Tip="{DynamicResource Loc.Views.FileBrowser.Up}">
                             <materialIcons:MaterialIcon Kind="ArrowUp"
                                                         Width="15" Height="15"
                                                         Foreground="{DynamicResource FgPrimary}" />
@@ -48,7 +48,7 @@
 
                         <Button Command="{Binding RefreshCommand}"
                                 Padding="3" Background="Transparent" BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Views.FileBrowser.Refresh}">
+                                AutomationProperties.Name="{DynamicResource Loc.Views.FileBrowser.Refresh}" ToolTip.Tip="{DynamicResource Loc.Views.FileBrowser.Refresh}">
                             <materialIcons:MaterialIcon Kind="Refresh"
                                                         Width="15" Height="15"
                                                         Foreground="{DynamicResource FgPrimary}" />
@@ -87,7 +87,7 @@
                             Padding="3" Background="Transparent" BorderThickness="0"
                             VerticalAlignment="Center"
                             Margin="4,0,0,0"
-                            ToolTip.Tip="{DynamicResource Loc.Views.FileBrowser.StopPreview}">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.FileBrowser.StopPreview}" ToolTip.Tip="{DynamicResource Loc.Views.FileBrowser.StopPreview}">
                         <materialIcons:MaterialIcon Kind="Stop"
                                                     Width="13" Height="13"
                                                     Foreground="{DynamicResource Error}" />
@@ -115,7 +115,7 @@
                     Padding="8,4"
                     BorderBrush="{DynamicResource BorderPrimary}"
                     BorderThickness="0,0,0,1">
-                <TextBox Text="{Binding SearchFilter}"
+                <TextBox AutomationProperties.Name="{DynamicResource Loc.Views.FileBrowser.FilterName}" Text="{Binding SearchFilter}"
                          PlaceholderText="{DynamicResource Loc.Views.FileBrowser.FilterName}"
                          FontSize="10"
                          Padding="4,2" />
@@ -128,7 +128,8 @@
                     BorderThickness="0,0,0,1"
                     MaxHeight="180">
                 <ScrollViewer>
-                    <TreeView Name="DirsTreeView"
+                    <TreeView Name="DirsTreeView" AutomationProperties.Name="{DynamicResource Loc.Accessibility.Folders}"
+                              KeyDown="OnTreeKeyDown"
                               ItemsSource="{Binding RootNodes}"
                               SelectedItem="{Binding SelectedNode}"
                               Background="Transparent"
@@ -137,6 +138,7 @@
                               DoubleTapped="OnTreeDoubleTapped">
                         <TreeView.Styles>
                             <Style Selector="TreeViewItem" x:DataType="vm:FileSystemNodeViewModel">
+                                <Setter Property="AutomationProperties.Name" Value="{Binding DisplayName}" />
                                 <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
                                 <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
                             </Style>
@@ -174,12 +176,19 @@
 
             <!-- Lista de archivos (audios + proyectos nativos .rmf/.tnd/.rms/.rcb) -->
             <ListBox Grid.Row="4"
+                     AutomationProperties.Name="{DynamicResource Loc.Accessibility.Files}"
                      Name="FilesListBox"
                      ItemsSource="{Binding Files}"
                      SelectedItem="{Binding SelectedFile}"
                      Classes="audioFiles"
                      DoubleTapped="OnFileDoubleTapped"
                      KeyDown="OnFileKeyDown">
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                        <Setter Property="AutomationProperties.Name" Value="{ReflectionBinding DisplayTitle}" />
+                        <Setter Property="AutomationProperties.HelpText" Value="{ReflectionBinding DurationText}" />
+                    </Style>
+                </ListBox.Styles>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:AudioFileViewModel">
                         <controls:AudioFileRow PointerPressed="OnFilePointerPressed">

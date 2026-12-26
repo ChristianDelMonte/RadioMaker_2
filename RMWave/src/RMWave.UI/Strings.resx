@@ -290,4 +290,5 @@ Reproducción finalizada.</value></data>
   <data name="Loc.RMWave.Cli.NoValidRegions" xml:space="preserve"><value>No se encontraron regiones válidas en el archivo.</value></data>
   <data name="Loc.RMWave.Cli.MarkersImported" xml:space="preserve"><value>{0} marcador(es) importados desde {1}.</value></data>
   <data name="Loc.RMWave.Cli.ProjectSaved" xml:space="preserve"><value>Proyecto guardado en: {0}</value></data>
+  <data name="Loc.RMWave.Accessibility.Position" xml:space="preserve"><value>Posición de reproducción</value></data>
 </root>

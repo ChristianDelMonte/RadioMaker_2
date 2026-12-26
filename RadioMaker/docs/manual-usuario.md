@@ -99,6 +99,26 @@ La base de datos local `RadioMaker/Database/RadioMaker.db` está en la carpeta d
 
 Cada biblioteca conserva su propia clasificación al actualizar los archivos. Las categorías no modifican el género ni las etiquetas del audio. Antes de eliminar una categoría principal, mueva o elimine sus subcategorías. Al confirmar la eliminación se quitan las asignaciones de esa categoría y se conservan los audios.
 
+### Navegación por teclado y lectores de pantalla
+
+Enfocá el volumen global y usá las flechas para ajustar un paso, Page Up/Down para pasos mayores e Inicio/Fin para los límites. Los mensajes de estado solicitan anuncios de prioridad moderada al lector de pantalla. La disponibilidad del anuncio depende del lector y del sistema.
+
+Para agregar varios archivos a una playlist sin arrastrarlos, use el botón **Agregar archivos** de la barra. En RMWave, Tab permite enfocar clips y seleccionar el clip enfocado. En las perillas enfocadas, las flechas ajustan el valor, Page Up y Page Down aplican pasos mayores, e Inicio y Fin eligen los extremos.
+
+En Configuración, los controles revisados de idioma, comportamiento y buses incluyen nombres accesibles. RMVoice identifica las rutas y los botones para buscar archivos. RMWave etiqueta los controles de transporte, posición y campos de edición de clips. La lectura de controles gráficos personalizados sigue pendiente de validación con lectores reales.
+
+En File Manager, recorra las carpetas con las flechas y pulse Enter para navegar a la carpeta seleccionada. En la lista de archivos, Enter ejecuta la acción del archivo seleccionado. El filtro de búsqueda, la lista y los botones de navegación tienen nombres accesibles. El editor de tags identifica los campos de título, artistas, álbum, géneros, año, pista, disco y comentario. Los botones de Eventos incluyen nombres accesibles.
+
+Use Tab y Mayús+Tab para mover el foco. En las listas de biblioteca, playlists, programados y encadenadores, use las flechas para seleccionar una fila. El nombre accesible identifica la pista y la información adicional incluye su duración, según el lector de pantalla.
+
+- En la biblioteca, Enter preescucha la pista seleccionada.
+- En playlists, programados y encadenadores, Enter abre el editor de la pista o elemento seleccionado.
+- En una pestaña enfocada, Enter o Espacio la selecciona. F2 inicia el cambio de nombre.
+- En Carts, enfoque un botón y pulse Enter o Espacio para reproducir el audio asignado.
+- En RMCast, los campos de conexión tienen nombres accesibles en el idioma de la interfaz.
+
+La compatibilidad completa con lectores de pantalla requiere pruebas adicionales. Para informar una barrera, indique el sistema operativo, lector y versión, idioma, control afectado y pasos para reproducirla. Evite incluir contraseñas o datos privados.
+
 ## 4. Playlists
 
 Una playlist reúne pistas de audio y, si RMVoice está disponible, comandos de locución. Se guarda en un archivo **`.rmf`**.

@@ -569,6 +569,22 @@ Windows x64. Las pruebas de ejecución en macOS y Linux siguen pendientes.
 
 ---
 
+## Accesibilidad y navegación por teclado
+
+El volumen global admite flechas, Page Up/Down e Inicio/Fin. Los controles de acción y el dial exponen sus roles a Avalonia. Los mensajes de estado solicitan anuncios de prioridad moderada. Para ejecutar la comprobación básica, use `dotnet run --project tests/RadioMaker.AccessibilityChecks`.
+
+Las playlists permiten agregar varios archivos desde la barra. RMWave permite enfocar clips y ajustar perillas con el teclado.
+
+La configuración identifica controles de idioma, comportamiento y buses. RMVoice etiqueta los campos de rutas y búsqueda de archivos. RMWave identifica los controles de transporte, posición y edición de clips.
+
+File Manager incluye nombres accesibles para carpetas, archivos y navegación. El editor de tags y los botones de Eventos también incorporan etiquetas. Enter permite navegar a la carpeta seleccionada.
+
+RadioMaker está incorporando mejoras de accesibilidad para lectores de pantalla. La biblioteca, las playlists, los programados y los encadenadores exponen nombres de pistas y duración. Los controles de las barras revisadas incluyen nombres accesibles. RMCast identifica sus campos de conexión en el idioma seleccionado.
+
+Usá Tab y Mayús+Tab para recorrer controles, las flechas para seleccionar filas y Enter para editar una pista de playlist, programados o encadenadores. En la biblioteca, Enter inicia la preescucha. En las pestañas enfocadas, Enter o Espacio selecciona y F2 permite renombrar. En Carts, Enter o Espacio dispara el audio asignado al botón enfocado.
+
+La validación completa con VoiceOver en macOS, Narrador en Windows y Orca en Linux sigue pendiente. Consultá el [manual de usuario](RadioMaker/docs/manual-usuario.md) para conocer los atajos y comunicar barreras de acceso.
+
 ## 🚀 Uso
 
 ### Primer arranque

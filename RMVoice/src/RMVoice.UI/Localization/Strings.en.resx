@@ -113,4 +113,6 @@
   <data name="Loc.RMVoice.Unit.Temperature" xml:space="preserve"><value>temperature</value></data>
   <data name="Loc.RMVoice.Unit.Humidity" xml:space="preserve"><value>humidity</value></data>
   <data name="Loc.RMVoice.StatusIndicator.Playing" xml:space="preserve"><value>PLAYING</value></data>
+  <data name="Loc.RMVoice.Accessibility.Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Loc.RMVoice.Accessibility.Browse" xml:space="preserve"><value>Browse file</value></data>
 </root>

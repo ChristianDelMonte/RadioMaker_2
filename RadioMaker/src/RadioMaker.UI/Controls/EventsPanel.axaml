@@ -55,7 +55,7 @@
                         Padding="6,3"
                         Margin="4,0"
                         VerticalAlignment="Center"
-                        ToolTip.Tip="{DynamicResource Loc.Controls.Events.ToggleTooltip}">
+                        AutomationProperties.Name="{DynamicResource Loc.Controls.Events.ToggleTooltip}" ToolTip.Tip="{DynamicResource Loc.Controls.Events.ToggleTooltip}">
                     <materialIcons:MaterialIcon Kind="PlayPause"
                                                 Width="14" Height="14"
                                                 Foreground="{DynamicResource FgPrimary}" />
@@ -66,7 +66,7 @@
                         Padding="6,3"
                         Margin="4,0"
                         VerticalAlignment="Center"
-                        ToolTip.Tip="{DynamicResource Loc.Controls.Events.ResetTooltip}">
+                        AutomationProperties.Name="{DynamicResource Loc.Controls.Events.ResetTooltip}" ToolTip.Tip="{DynamicResource Loc.Controls.Events.ResetTooltip}">
                     <materialIcons:MaterialIcon Kind="Refresh"
                                                 Width="14" Height="14"
                                                 Foreground="{DynamicResource Warning}" />
@@ -77,7 +77,7 @@
                         Padding="6,3"
                         Margin="4,0"
                         VerticalAlignment="Center"
-                        ToolTip.Tip="{DynamicResource Loc.Controls.Events.ClearTooltip}">
+                        AutomationProperties.Name="{DynamicResource Loc.Controls.Events.ClearTooltip}" ToolTip.Tip="{DynamicResource Loc.Controls.Events.ClearTooltip}">
                     <materialIcons:MaterialIcon Kind="DeleteSweep"
                                                 Width="14" Height="14"
                                                 Foreground="{DynamicResource Error}" />

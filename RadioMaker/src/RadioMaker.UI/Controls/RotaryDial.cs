@@ -102,11 +102,46 @@ public sealed class RotaryDial : Control
         Focusable = true;
     }
 
+    protected override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new DialAutomationPeer(this);
+
+    private sealed class DialAutomationPeer(RotaryDial dial) : Avalonia.Automation.Peers.ControlAutomationPeer(dial),
+        Avalonia.Automation.Provider.IRangeValueProvider
+    {
+        protected override Avalonia.Automation.Peers.AutomationControlType GetAutomationControlTypeCore() =>
+            Avalonia.Automation.Peers.AutomationControlType.Slider;
+
+        public bool IsReadOnly => !dial.IsEnabled;
+        public double Minimum => dial.Minimum;
+        public double Maximum => dial.Maximum;
+        public double Value => dial.Value;
+        public double SmallChange => dial.Step;
+        public double LargeChange => dial.Step * 10;
+        public void SetValue(double value)
+        {
+            if (!dial.IsEnabled || !double.IsFinite(value) || value < Minimum || value > Maximum)
+                throw new ArgumentOutOfRangeException(nameof(value));
+            dial.SetValueInternal(value);
+        }
+
+        public void NotifyValueChanged(object? oldValue, object? newValue) =>
+            RaisePropertyChangedEvent(Avalonia.Automation.RangeValuePatternIdentifiers.ValueProperty, oldValue, newValue);
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == ValueProperty &&
+            Avalonia.Automation.Peers.ControlAutomationPeer.FromElement(this) is DialAutomationPeer peer)
+            peer.NotifyValueChanged(change.OldValue, change.NewValue);
+    }
+
     // ───── Render ────────────────────────────────────────────────────────
 
     public override void Render(DrawingContext ctx)
     {
         base.Render(ctx);
+        if (IsFocused)
+            ctx.DrawRectangle(null, new Pen(Brushes.Gold, 2), new Rect(Bounds.Size).Deflate(1), 4, 4);
 
         var bounds = new Rect(Bounds.Size);
         double size = Math.Min(bounds.Width, bounds.Height);
@@ -259,10 +294,31 @@ public sealed class RotaryDial : Control
 
     // ───── Interaccion ───────────────────────────────────────────────────
 
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.Handled || e.KeyModifiers != KeyModifiers.None) return;
+        double step = Step > 0 ? Step : 0.01;
+        double next = e.Key switch
+        {
+            Key.Left or Key.Down => Value - step,
+            Key.Right or Key.Up => Value + step,
+            Key.PageDown => Value - step * 10,
+            Key.PageUp => Value + step * 10,
+            Key.Home => Minimum,
+            Key.End => Maximum,
+            _ => double.NaN
+        };
+        if (double.IsNaN(next)) return;
+        SetValueInternal(next);
+        e.Handled = true;
+    }
+
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        Focus();
 
         var p = e.GetPosition(this);
 
@@ -336,7 +392,7 @@ public sealed class RotaryDial : Control
             if (newValue > Maximum) newValue = Maximum;
         }
 
-        Value = newValue;
+        SetCurrentValue(ValueProperty, newValue);
     }
 
     /// -------------

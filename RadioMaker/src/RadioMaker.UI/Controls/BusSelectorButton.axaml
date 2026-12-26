@@ -7,6 +7,7 @@
              x:CompileBindings="False">
 
     <Button x:Name="SelectorButton"
+            AutomationProperties.Name="{DynamicResource Loc.BusSelector.Title}"
             Padding="5,2"
             Background="Transparent"
             BorderBrush="{DynamicResource AccentSoft}"
@@ -38,7 +39,7 @@
                                    TextWrapping="Wrap" />
                     </Border>
 
-                    <ListBox ItemsSource="{Binding AvailableBuses}"
+                    <ListBox AutomationProperties.Name="{DynamicResource Loc.BusSelector.Title}" ItemsSource="{Binding AvailableBuses}"
                              SelectedItem="{Binding SelectedBus, Mode=TwoWay}"
                              MaxHeight="300"
                              Background="Transparent"

@@ -102,7 +102,7 @@
                                FontSize="11"
                                Foreground="{DynamicResource FgSecondary}"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Row="0" Grid.Column="1"
+                    <TextBox AutomationProperties.Name="{DynamicResource Loc.Views.AudioTags.Title}" Grid.Row="0" Grid.Column="1"
                              Text="{Binding Title}"
                              FontSize="11"
                              Padding="6,4"
@@ -113,7 +113,7 @@
                                FontSize="11"
                                Foreground="{DynamicResource FgSecondary}"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Row="1" Grid.Column="1"
+                    <TextBox AutomationProperties.Name="{DynamicResource Loc.Views.AudioTags.Artists}" Grid.Row="1" Grid.Column="1"
                              Text="{Binding Performers}"
                              FontSize="11"
                              Padding="6,4"
@@ -124,7 +124,7 @@
                                FontSize="11"
                                Foreground="{DynamicResource FgSecondary}"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Row="2" Grid.Column="1"
+                    <TextBox AutomationProperties.Name="{DynamicResource Loc.Views.AudioTags.Album}" Grid.Row="2" Grid.Column="1"
                              Text="{Binding Album}"
                              FontSize="11"
                              Padding="6,4"
@@ -135,7 +135,7 @@
                                FontSize="11"
                                Foreground="{DynamicResource FgSecondary}"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Row="3" Grid.Column="1"
+                    <TextBox AutomationProperties.Name="{DynamicResource Loc.Views.AudioTags.AlbumArtists}" Grid.Row="3" Grid.Column="1"
                              Text="{Binding AlbumArtists}"
                              FontSize="11"
                              Padding="6,4"
@@ -146,7 +146,7 @@
                                FontSize="11"
                                Foreground="{DynamicResource FgSecondary}"
                                VerticalAlignment="Center" />
-                    <TextBox Grid.Row="4" Grid.Column="1"
+                    <TextBox AutomationProperties.Name="{DynamicResource Loc.Views.AudioTags.Genres}" Grid.Row="4" Grid.Column="1"
                              Text="{Binding Genres}"
                              FontSize="11"
                              Padding="6,4"
@@ -159,21 +159,21 @@
                                VerticalAlignment="Center" />
                     <Grid Grid.Row="5" Grid.Column="1"
                           ColumnDefinitions="*,8,*,8,*">
-                        <NumericUpDown Grid.Column="0"
+                        <NumericUpDown AutomationProperties.Name="{DynamicResource Loc.Accessibility.Year}" Grid.Column="0"
                                        Value="{Binding Year}"
                                        Minimum="0" Maximum="9999"
                                        Increment="1"
                                        FontSize="11"
                                        ShowButtonSpinner="True"
                                        FormatString="0" />
-                        <NumericUpDown Grid.Column="2"
+                        <NumericUpDown AutomationProperties.Name="{DynamicResource Loc.Accessibility.Track}" Grid.Column="2"
                                        Value="{Binding Track}"
                                        Minimum="0" Maximum="9999"
                                        Increment="1"
                                        FontSize="11"
                                        ShowButtonSpinner="True"
                                        FormatString="0" />
-                        <NumericUpDown Grid.Column="4"
+                        <NumericUpDown AutomationProperties.Name="{DynamicResource Loc.Accessibility.Disc}" Grid.Column="4"
                                        Value="{Binding Disc}"
                                        Minimum="0" Maximum="9999"
                                        Increment="1"
@@ -188,7 +188,7 @@
                                Foreground="{DynamicResource FgSecondary}"
                                VerticalAlignment="Top"
                                Margin="0,4,0,0" />
-                    <TextBox Grid.Row="6" Grid.Column="1"
+                    <TextBox AutomationProperties.Name="{DynamicResource Loc.Views.AudioTags.Comment}" Grid.Row="6" Grid.Column="1"
                              Text="{Binding Comment}"
                              FontSize="11"
                              Padding="6,4"

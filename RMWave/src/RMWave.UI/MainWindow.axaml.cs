@@ -2360,6 +2360,7 @@ public partial class MainWindow : Controls.CustomChromeWindow
 
             var clipBorder = new Border
             {
+                Focusable = true,
                 Width = clipWidth,
                 Height = ClipHeight,
                 BorderBrush = isSelected ? Brushes.Yellow : Brushes.Black,
@@ -2420,6 +2421,8 @@ public partial class MainWindow : Controls.CustomChromeWindow
             grid.Children.Add(label);
 
             clipBorder.Child = grid;
+            Avalonia.Automation.AutomationProperties.SetName(clipBorder, clip.Name);
+            clipBorder.GotFocus += (_, _) => SelectClip(track, clip);
 
             clipBorder.PointerPressed += OnClipPointerPressed;
             clipBorder.PointerMoved += OnClipPointerMoved;

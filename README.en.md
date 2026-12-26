@@ -517,6 +517,22 @@ Windows x64. Runtime testing on macOS and Linux is pending.
 
 ---
 
+## Accessibility and keyboard navigation
+
+The global volume supports arrow keys, Page Up/Down and Home/End. Action controls and the dial expose roles to Avalonia. Status messages request polite announcements. Run the basic checks with `dotnet run --project tests/RadioMaker.AccessibilityChecks`.
+
+Playlists offer a toolbar action to add multiple files. RMWave supports focusing clips and adjusting knobs with the keyboard.
+
+Settings labels language, behavior and bus controls. RMVoice labels file paths and browse buttons. RMWave labels transport, playback position and clip editing controls.
+
+File Manager labels folders, files and navigation controls. The tag editor and Events buttons also expose accessible names. Enter navigates to the selected folder.
+
+RadioMaker is improving screen reader support. The library, playlists, scheduled items and chainers expose track names and duration. The reviewed toolbars include accessible names. RMCast labels its connection fields in the selected language.
+
+Use Tab and Shift+Tab to move between controls, arrow keys to select rows and Enter to edit a playlist, scheduled or chainer track. In the library, Enter starts preview. On a focused tab, Enter or Space selects it and F2 starts renaming. In Carts, Enter or Space triggers the assigned audio on the focused button.
+
+Full validation with VoiceOver on macOS, Narrator on Windows and Orca on Linux remains pending. See the [user manual](RadioMaker/docs/user-manual.en.md) for shortcuts and reporting accessibility barriers.
+
 ## 🚀 Usage
 
 ### First launch

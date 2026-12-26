@@ -173,6 +173,8 @@ public sealed partial class CartButtonViewModel : ViewModelBase, IDisposable
     /// -------------Muestra la etiqueta o un placeholder si no hay nada.</summary>
     public string ButtonText => HasFile ? DisplayLabel : "+";
 
+    public string AccessibleLabel => HasFile ? $"Cart {ButtonNumber}, {DisplayLabel}" : $"Cart {ButtonNumber}";
+
     // ───── Constructor ───────────────────────────────────────────────────
 
     public CartButtonViewModel(CartButton button, int buttonNumber)
@@ -320,6 +322,7 @@ public sealed partial class CartButtonViewModel : ViewModelBase, IDisposable
 
     partial void OnFilePathChanged(string value)
     {
+        OnPropertyChanged(nameof(AccessibleLabel));
         ApplyToModel();
         OnPropertyChanged(nameof(DisplayLabel));
         OnPropertyChanged(nameof(HasFile));
@@ -339,6 +342,7 @@ public sealed partial class CartButtonViewModel : ViewModelBase, IDisposable
 
     partial void OnLabelChanged(string value)
     {
+        OnPropertyChanged(nameof(AccessibleLabel));
         ApplyToModel();
         OnPropertyChanged(nameof(DisplayLabel));
         OnPropertyChanged(nameof(ButtonText));

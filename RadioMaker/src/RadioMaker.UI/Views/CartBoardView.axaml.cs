@@ -173,6 +173,28 @@ public partial class CartBoardView : UserControl
         }
     }
 
+    private void OnAccessibleCartInvoked(object? sender, EventArgs e)
+    {
+        if (sender is Control { DataContext: CartButtonViewModel button } && GetVm() is { } vm)
+        {
+            vm.SelectedButton = button;
+            if (button.HasFile) vm.TriggerButton(button);
+        }
+    }
+
+    private void OnCartKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (sender is not Border { DataContext: CartButtonViewModel button } border ||
+            e.Source != border || e.KeyModifiers != KeyModifiers.None || GetVm() is not { } vm) return;
+
+        if (e.Key is Key.Enter or Key.Space)
+        {
+            vm.SelectedButton = button;
+            if (button.HasFile) vm.TriggerButton(button);
+            e.Handled = true;
+        }
+    }
+
     private void OnContextPlayClick(object? sender, RoutedEventArgs e)
     {
         var buttonVm = GetContextButtonVm(sender);

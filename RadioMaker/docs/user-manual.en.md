@@ -99,6 +99,26 @@ The local database `RadioMaker/Database/RadioMaker.db` is in the user’s applic
 
 Each library keeps its own assignments when files are rescanned. Categories leave audio tags and genre unchanged. Move or delete subcategories before removing a parent. Confirming deletion removes that category’s assignments and keeps the audio files.
 
+### Keyboard navigation and screen readers
+
+Focus the global volume and use arrows for small adjustments, Page Up/Down for larger steps and Home/End for the limits. Status messages request polite screen reader announcements. Actual announcements depend on the reader and operating system.
+
+Use the playlist toolbar's **Add files** button to add multiple files without dragging. In RMWave, Tab can focus clips and select the focused clip. On a focused knob, arrow keys adjust the value, Page Up and Page Down make larger changes, and Home and End select the limits.
+
+In Settings, the reviewed language, behavior and bus controls have accessible names. RMVoice labels file paths and browse buttons. RMWave labels transport, playback position and clip editing fields. Custom graphical controls still require testing with actual screen readers.
+
+In File Manager, use arrow keys to browse folders and Enter to navigate to the selected folder. In the file list, Enter activates the selected file. The search filter, list and navigation buttons have accessible names. The tag editor labels title, artists, album, genres, year, track, disc and comment fields. Events buttons have accessible names.
+
+Use Tab and Shift+Tab to move focus. In library, playlist, scheduled and chainer lists, use the arrow keys to select a row. The accessible name identifies the track and additional information includes its duration, depending on the screen reader.
+
+- In the library, Enter previews the selected track.
+- In playlists, scheduled items and chainers, Enter opens the selected item's editor.
+- On a focused tab, Enter or Space selects it. F2 starts renaming.
+- In Carts, focus a button and press Enter or Space to trigger its assigned audio.
+- RMCast connection fields have accessible names in the interface language.
+
+Full screen reader compatibility requires further testing. To report a barrier, include the operating system, screen reader and version, interface language, affected control and steps to reproduce. Avoid sharing passwords or private data.
+
 ## 4. Playlists
 
 A playlist contains audio tracks and, when RMVoice is available, voice-announcement commands. It is saved as a **`.rmf`** file.

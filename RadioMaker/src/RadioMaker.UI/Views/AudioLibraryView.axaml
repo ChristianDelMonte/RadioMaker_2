@@ -18,7 +18,7 @@
   <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" RowSpacing="4" Margin="5"
         DragDrop.AllowDrop="True" Background="Transparent">
     <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="3" IsEnabled="{Binding !Busy}">
-      <ComboBox ItemsSource="{Binding Catalogs}" SelectedItem="{Binding SelectedCatalog, Mode=TwoWay}"
+      <ComboBox AutomationProperties.Name="{DynamicResource Loc.Library.Title}" ItemsSource="{Binding Catalogs}" SelectedItem="{Binding SelectedCatalog, Mode=TwoWay}"
                 HorizontalAlignment="Stretch" ToolTip.Tip="{DynamicResource Loc.Library.Title}">
         <ComboBox.ItemTemplate>
           <DataTemplate x:DataType="lib:Catalog">
@@ -26,16 +26,16 @@
           </DataTemplate>
         </ComboBox.ItemTemplate>
       </ComboBox>
-      <Button Grid.Column="1" Classes="tool" Command="{Binding ToggleCreateCommand}" ToolTip.Tip="{DynamicResource Loc.Library.New}">
+      <Button Grid.Column="1" Classes="tool" Command="{Binding ToggleCreateCommand}" AutomationProperties.Name="{DynamicResource Loc.Library.New}" ToolTip.Tip="{DynamicResource Loc.Library.New}">
         <icons:MaterialIcon Kind="Plus"/>
       </Button>
-      <Button Grid.Column="2" Classes="tool" Click="PickFolders" ToolTip.Tip="{DynamicResource Loc.Library.Folder}">
+      <Button Grid.Column="2" Classes="tool" Click="PickFolders" AutomationProperties.Name="{DynamicResource Loc.Library.Folder}" ToolTip.Tip="{DynamicResource Loc.Library.Folder}">
         <icons:MaterialIcon Kind="FolderPlus"/>
       </Button>
-      <Button Grid.Column="3" Classes="tool" Click="PickFiles" ToolTip.Tip="{DynamicResource Loc.Library.Files}">
+      <Button Grid.Column="3" Classes="tool" Click="PickFiles" AutomationProperties.Name="{DynamicResource Loc.Library.Files}" ToolTip.Tip="{DynamicResource Loc.Library.Files}">
         <icons:MaterialIcon Kind="FileMusic"/>
       </Button>
-      <Button Grid.Column="4" Classes="tool" Command="{Binding RefreshCommand}" ToolTip.Tip="{DynamicResource Loc.Library.Refresh}">
+      <Button Grid.Column="4" Classes="tool" Command="{Binding RefreshCommand}" AutomationProperties.Name="{DynamicResource Loc.Library.Refresh}" ToolTip.Tip="{DynamicResource Loc.Library.Refresh}">
         <icons:MaterialIcon Kind="Refresh"/>
       </Button>
     </Grid>
@@ -44,14 +44,14 @@
       <Button Grid.Column="1" Content="{DynamicResource Loc.Library.Create}" Command="{Binding CreateCommand}"/>
     </Grid>
     <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="3">
-      <TextBox Text="{Binding Search}" PlaceholderText="{DynamicResource Loc.Library.Search}"/>
+      <TextBox AutomationProperties.Name="{DynamicResource Loc.Library.Search}" Text="{Binding Search}" PlaceholderText="{DynamicResource Loc.Library.Search}"/>
       <controls:BusSelectorButton Grid.Column="1" MaxWidth="125" DataContext="{Binding Browser.BusSelector}" VerticalAlignment="Center"
                                   ToolTip.Tip="{DynamicResource Loc.Library.Bus}"/>
-      <Button Grid.Column="2" Classes="tool" Command="{Binding PreviewCommand}" ToolTip.Tip="{DynamicResource Loc.Library.Play}">
+      <Button Grid.Column="2" Classes="tool" Command="{Binding PreviewCommand}" AutomationProperties.Name="{DynamicResource Loc.Library.Play}" ToolTip.Tip="{DynamicResource Loc.Library.Play}">
         <icons:MaterialIcon Kind="Play"/>
       </Button>
       <Button Grid.Column="3" Classes="tool" Command="{Binding Browser.StopPlaybackCommand}"
-              ToolTip.Tip="{DynamicResource Loc.Views.FavoriteFolder.Stop}">
+              AutomationProperties.Name="{DynamicResource Loc.Views.FavoriteFolder.Stop}" ToolTip.Tip="{DynamicResource Loc.Views.FavoriteFolder.Stop}">
         <icons:MaterialIcon Kind="Stop"/>
       </Button>
     </Grid>
@@ -68,22 +68,31 @@
           </DataTemplate>
         </ComboBox.ItemTemplate>
       </ComboBox>
-      <Button Grid.Column="1" Classes="tool" Click="Assign" ToolTip.Tip="{DynamicResource Loc.Library.Assign}"
+      <Button Grid.Column="1" Classes="tool" Click="Assign" AutomationProperties.Name="{DynamicResource Loc.Library.Assign}" ToolTip.Tip="{DynamicResource Loc.Library.Assign}"
               IsEnabled="{Binding SelectedTrack, Converter={x:Static ObjectConverters.IsNotNull}}">
         <icons:MaterialIcon Kind="TagMultiple"/>
       </Button>
-      <Button Grid.Column="2" Classes="tool" Click="Manage" ToolTip.Tip="{DynamicResource Loc.Library.Manage}">
+      <Button Grid.Column="2" Classes="tool" Click="Manage" AutomationProperties.Name="{DynamicResource Loc.Library.Manage}" ToolTip.Tip="{DynamicResource Loc.Library.Manage}">
         <icons:MaterialIcon Kind="FolderCog"/>
       </Button>
     </Grid>
     <Grid Grid.Row="4" ColumnDefinitions="*,Auto" IsVisible="{Binding Busy}">
       <ProgressBar IsIndeterminate="{Binding Busy}" Height="4" Margin="0,0,6,0"/>
-      <Button Grid.Column="1" Classes="tool" Command="{Binding CancelCommand}" ToolTip.Tip="{DynamicResource Loc.Library.Cancel}">
+      <Button Grid.Column="1" Classes="tool" Command="{Binding CancelCommand}" AutomationProperties.Name="{DynamicResource Loc.Library.Cancel}" ToolTip.Tip="{DynamicResource Loc.Library.Cancel}">
         <icons:MaterialIcon Kind="Close"/>
       </Button>
     </Grid>
-    <ListBox x:Name="Rows" Grid.Row="5" ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack, Mode=TwoWay}"
+    <ListBox AutomationProperties.Name="{DynamicResource Loc.Library.Title}" x:Name="Rows" Grid.Row="5" ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack, Mode=TwoWay}"
              SelectionMode="Multiple" Classes="audioFiles">
+      <ListBox.KeyBindings>
+        <KeyBinding Gesture="Enter" Command="{Binding PreviewCommand}" />
+      </ListBox.KeyBindings>
+      <ListBox.Styles>
+        <Style Selector="ListBoxItem">
+          <Setter Property="AutomationProperties.Name" Value="{ReflectionBinding DisplayTitle}"/>
+          <Setter Property="AutomationProperties.HelpText" Value="{ReflectionBinding DurationText}"/>
+        </Style>
+      </ListBox.Styles>
       <ListBox.ContextMenu>
         <ContextMenu>
           <MenuItem Header="{DynamicResource Loc.Library.Assign}" Click="Assign"/>
@@ -103,10 +112,10 @@
                    TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Status}" FontSize="11"/>
       </StackPanel>
       <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="3">
-        <Button Classes="tool" Command="{Binding PreviousCommand}" IsEnabled="{Binding PreviousEnabled}" ToolTip.Tip="{DynamicResource Loc.Library.Prev}">
+        <Button Classes="tool" Command="{Binding PreviousCommand}" IsEnabled="{Binding PreviousEnabled}" AutomationProperties.Name="{DynamicResource Loc.Library.Prev}" ToolTip.Tip="{DynamicResource Loc.Library.Prev}">
           <icons:MaterialIcon Kind="ChevronLeft"/>
         </Button>
-        <Button Classes="tool" Command="{Binding NextCommand}" IsEnabled="{Binding NextEnabled}" ToolTip.Tip="{DynamicResource Loc.Library.Next}">
+        <Button Classes="tool" Command="{Binding NextCommand}" IsEnabled="{Binding NextEnabled}" AutomationProperties.Name="{DynamicResource Loc.Library.Next}" ToolTip.Tip="{DynamicResource Loc.Library.Next}">
           <icons:MaterialIcon Kind="ChevronRight"/>
         </Button>
       </StackPanel>

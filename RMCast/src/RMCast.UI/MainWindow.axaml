@@ -187,7 +187,7 @@
         </Border>
         <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
           <StackPanel VerticalAlignment="Center" Spacing="3">
-            <TextBlock x:Name="Status" TextWrapping="Wrap" />
+          <TextBlock x:Name="Status" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
             <TextBlock x:Name="SettingsStatus" TextWrapping="Wrap" FontSize="12" IsVisible="False" />
           </StackPanel>
           <Button x:Name="Connect" Grid.Column="1" VerticalAlignment="Center" MinWidth="108"

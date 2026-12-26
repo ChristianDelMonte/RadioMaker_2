@@ -112,7 +112,7 @@
                     Padding="10,4"
                     Background="Transparent"
                     BorderThickness="0"
-                    ToolTip.Tip="{DynamicResource Loc.RMVoice.Chrome.Minimize}">
+                    AutomationProperties.Name="{DynamicResource Loc.RMVoice.Chrome.Minimize}" ToolTip.Tip="{DynamicResource Loc.RMVoice.Chrome.Minimize}">
                   <Rectangle Width="10" Height="1.5"
                              Fill="{DynamicResource RMVCardForeground}"
                              HorizontalAlignment="Center"
@@ -124,7 +124,7 @@
                     Padding="10,4"
                     Background="Transparent"
                     BorderThickness="0"
-                    ToolTip.Tip="{DynamicResource Loc.RMVoice.Chrome.Maximize}">
+                    AutomationProperties.Name="{DynamicResource Loc.RMVoice.Chrome.Maximize}" ToolTip.Tip="{DynamicResource Loc.RMVoice.Chrome.Maximize}">
               <Path Name="MaximizeIconPath"
                     Data="M 2 2 L 12 2 L 12 12 L 2 12 Z"
                     Stroke="{DynamicResource RMVCardForeground}"
@@ -139,7 +139,7 @@
                     Padding="10,4"
                     Background="Transparent"
                     BorderThickness="0"
-                    ToolTip.Tip="{DynamicResource Loc.RMVoice.Chrome.Close}">
+                    AutomationProperties.Name="{DynamicResource Loc.RMVoice.Chrome.Close}" ToolTip.Tip="{DynamicResource Loc.RMVoice.Chrome.Close}">
               <Path Data="M 3 3 L 11 11 M 11 3 L 3 11"
                     Stroke="{DynamicResource RMVCardForeground}"
                     StrokeThickness="1.5"
@@ -187,7 +187,7 @@
                        Foreground="#94A3B8"
                        FontSize="11"
                        VerticalAlignment="Center" />
-            <ComboBox Grid.Column="1"
+            <ComboBox AutomationProperties.Name="{DynamicResource Loc.RMVoice.Accessibility.Language}" Grid.Column="1"
                       Name="LanguageSelector"
                       Width="136"
                       SelectionChanged="LanguageSelector_SelectionChanged"
@@ -202,7 +202,7 @@
                     Padding="6,3"
                     Background="Transparent"
                     BorderThickness="0"
-                    ToolTip.Tip="{DynamicResource Loc.RMVoice.Main.ThemeTooltip}">
+                    AutomationProperties.Name="{DynamicResource Loc.RMVoice.Main.ThemeTooltip}" ToolTip.Tip="{DynamicResource Loc.RMVoice.Main.ThemeTooltip}">
               <Panel Width="16" Height="16">
                 <!-- Sol: se muestra cuando el tema actual es oscuro -->
                 <Path Data="M 8 1 L 8 3 M 8 13 L 8 15 M 1 8 L 3 8 M 13 8 L 15 8 M 3 3 L 4.4 4.4 M 11.6 11.6 L 13 13 M 3 13 L 4.4 11.6 M 11.6 4.4 L 13 3 M 5 8 A 3 3 0 1 1 11 8 A 3 3 0 1 1 5 8 Z"
@@ -261,51 +261,51 @@
 
                 <Grid ColumnDefinitions="120,*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
                   <TextBlock Grid.Row="0" Grid.Column="0" Classes="fieldLabel" Text="{DynamicResource Loc.RMVoice.Main.HourAudio}" />
-                  <TextBox   Grid.Row="0" Grid.Column="1" Margin="6,2"
+                  <TextBox AutomationProperties.Name="{DynamicResource Loc.RMVoice.Main.HourAudio}"   Grid.Row="0" Grid.Column="1" Margin="6,2"
                              Text="{Binding SelectedProfile.HourAudioPath}" />
-                  <Button    Grid.Row="0" Grid.Column="2" Margin="3" Width="34" Content="…"
+                  <Button AutomationProperties.Name="{DynamicResource Loc.RMVoice.Accessibility.Browse}" AutomationProperties.HelpText="{DynamicResource Loc.RMVoice.Main.HourAudio}"    Grid.Row="0" Grid.Column="2" Margin="3" Width="34" Content="…"
                              Command="{Binding BrowseHourAudioCommand}" />
 
                   <TextBlock Grid.Row="1" Grid.Column="0" Classes="fieldLabel" Text="{DynamicResource Loc.RMVoice.Main.HourTable}" />
-                  <TextBox   Grid.Row="1" Grid.Column="1" Margin="6,2"
+                  <TextBox AutomationProperties.Name="{DynamicResource Loc.RMVoice.Main.HourTable}"   Grid.Row="1" Grid.Column="1" Margin="6,2"
                              Text="{Binding SelectedProfile.HourTablePath}" />
-                  <Button    Grid.Row="1" Grid.Column="2" Margin="3" Width="34" Content="…"
+                  <Button AutomationProperties.Name="{DynamicResource Loc.RMVoice.Accessibility.Browse}" AutomationProperties.HelpText="{DynamicResource Loc.RMVoice.Main.HourTable}"    Grid.Row="1" Grid.Column="2" Margin="3" Width="34" Content="…"
                              Command="{Binding BrowseHourTableCommand}" />
 
                   <TextBlock Grid.Row="2" Grid.Column="0" Classes="fieldLabel" Text="{DynamicResource Loc.RMVoice.Main.MinuteAudio}" />
-                  <TextBox   Grid.Row="2" Grid.Column="1" Margin="6,2"
+                  <TextBox AutomationProperties.Name="{DynamicResource Loc.RMVoice.Main.MinuteAudio}"   Grid.Row="2" Grid.Column="1" Margin="6,2"
                              Text="{Binding SelectedProfile.MinuteAudioPath}" />
-                  <Button    Grid.Row="2" Grid.Column="2" Margin="3" Width="34" Content="…"
+                  <Button AutomationProperties.Name="{DynamicResource Loc.RMVoice.Accessibility.Browse}" AutomationProperties.HelpText="{DynamicResource Loc.RMVoice.Main.MinuteAudio}"    Grid.Row="2" Grid.Column="2" Margin="3" Width="34" Content="…"
                              Command="{Binding BrowseMinuteAudioCommand}" />
 
                   <TextBlock Grid.Row="3" Grid.Column="0" Classes="fieldLabel" Text="{DynamicResource Loc.RMVoice.Main.MinuteTable}" />
-                  <TextBox   Grid.Row="3" Grid.Column="1" Margin="6,2"
+                  <TextBox AutomationProperties.Name="{DynamicResource Loc.RMVoice.Main.MinuteTable}"   Grid.Row="3" Grid.Column="1" Margin="6,2"
                              Text="{Binding SelectedProfile.MinuteTablePath}" />
-                  <Button    Grid.Row="3" Grid.Column="2" Margin="3" Width="34" Content="…"
+                  <Button AutomationProperties.Name="{DynamicResource Loc.RMVoice.Accessibility.Browse}" AutomationProperties.HelpText="{DynamicResource Loc.RMVoice.Main.MinuteTable}"    Grid.Row="3" Grid.Column="2" Margin="3" Width="34" Content="…"
                              Command="{Binding BrowseMinuteTableCommand}" />
 
                   <TextBlock Grid.Row="4" Grid.Column="0" Classes="fieldLabel" Text="{DynamicResource Loc.RMVoice.Main.TemperatureAudio}" />
-                  <TextBox   Grid.Row="4" Grid.Column="1" Margin="6,2"
+                  <TextBox AutomationProperties.Name="{DynamicResource Loc.RMVoice.Main.TemperatureAudio}"   Grid.Row="4" Grid.Column="1" Margin="6,2"
                              Text="{Binding SelectedProfile.TemperatureAudioPath}" />
-                  <Button    Grid.Row="4" Grid.Column="2" Margin="3" Width="34" Content="…"
+                  <Button AutomationProperties.Name="{DynamicResource Loc.RMVoice.Accessibility.Browse}" AutomationProperties.HelpText="{DynamicResource Loc.RMVoice.Main.TemperatureAudio}"    Grid.Row="4" Grid.Column="2" Margin="3" Width="34" Content="…"
                              Command="{Binding BrowseTemperatureAudioCommand}" />
 
                   <TextBlock Grid.Row="5" Grid.Column="0" Classes="fieldLabel" Text="{DynamicResource Loc.RMVoice.Main.TemperatureTable}" />
-                  <TextBox   Grid.Row="5" Grid.Column="1" Margin="6,2"
+                  <TextBox AutomationProperties.Name="{DynamicResource Loc.RMVoice.Main.TemperatureTable}"   Grid.Row="5" Grid.Column="1" Margin="6,2"
                              Text="{Binding SelectedProfile.TemperatureTablePath}" />
-                  <Button    Grid.Row="5" Grid.Column="2" Margin="3" Width="34" Content="…"
+                  <Button AutomationProperties.Name="{DynamicResource Loc.RMVoice.Accessibility.Browse}" AutomationProperties.HelpText="{DynamicResource Loc.RMVoice.Main.TemperatureTable}"    Grid.Row="5" Grid.Column="2" Margin="3" Width="34" Content="…"
                              Command="{Binding BrowseTemperatureTableCommand}" />
 
                   <TextBlock Grid.Row="6" Grid.Column="0" Classes="fieldLabel" Text="{DynamicResource Loc.RMVoice.Main.HumidityAudio}" />
-                  <TextBox   Grid.Row="6" Grid.Column="1" Margin="6,2"
+                  <TextBox AutomationProperties.Name="{DynamicResource Loc.RMVoice.Main.HumidityAudio}"   Grid.Row="6" Grid.Column="1" Margin="6,2"
                              Text="{Binding SelectedProfile.HumidityAudioPath}" />
-                  <Button    Grid.Row="6" Grid.Column="2" Margin="3" Width="34" Content="…"
+                  <Button AutomationProperties.Name="{DynamicResource Loc.RMVoice.Accessibility.Browse}" AutomationProperties.HelpText="{DynamicResource Loc.RMVoice.Main.HumidityAudio}"    Grid.Row="6" Grid.Column="2" Margin="3" Width="34" Content="…"
                              Command="{Binding BrowseHumidityAudioCommand}" />
 
                   <TextBlock Grid.Row="7" Grid.Column="0" Classes="fieldLabel" Text="{DynamicResource Loc.RMVoice.Main.HumidityTable}" />
-                  <TextBox   Grid.Row="7" Grid.Column="1" Margin="6,2"
+                  <TextBox AutomationProperties.Name="{DynamicResource Loc.RMVoice.Main.HumidityTable}"   Grid.Row="7" Grid.Column="1" Margin="6,2"
                              Text="{Binding SelectedProfile.HumidityTablePath}" />
-                  <Button    Grid.Row="7" Grid.Column="2" Margin="3" Width="34" Content="…"
+                  <Button AutomationProperties.Name="{DynamicResource Loc.RMVoice.Accessibility.Browse}" AutomationProperties.HelpText="{DynamicResource Loc.RMVoice.Main.HumidityTable}"    Grid.Row="7" Grid.Column="2" Margin="3" Width="34" Content="…"
                              Command="{Binding BrowseHumidityTableCommand}" />
                 </Grid>
 

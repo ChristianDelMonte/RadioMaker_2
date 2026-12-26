@@ -164,7 +164,7 @@
                                 Padding="10,4"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Chrome.Minimize}">
+                                AutomationProperties.Name="{DynamicResource Loc.Chrome.Minimize}" ToolTip.Tip="{DynamicResource Loc.Chrome.Minimize}">
                             <materialIcons:MaterialIcon Kind="WindowMinimize"
                                                         Width="14" Height="14"
                                                         Foreground="{DynamicResource FgPrimary}" />
@@ -175,7 +175,7 @@
                                 Padding="10,4"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Chrome.Maximize}">
+                                AutomationProperties.Name="{DynamicResource Loc.Chrome.Maximize}" ToolTip.Tip="{DynamicResource Loc.Chrome.Maximize}">
                             <Panel Width="14" Height="14">
                                 <materialIcons:MaterialIcon Kind="WindowMaximize"
                                                             Width="14" Height="14"
@@ -193,7 +193,7 @@
                                 Padding="10,4"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                ToolTip.Tip="{DynamicResource Loc.Chrome.Close}">
+                                AutomationProperties.Name="{DynamicResource Loc.Chrome.Close}" ToolTip.Tip="{DynamicResource Loc.Chrome.Close}">
                             <materialIcons:MaterialIcon Kind="Close"
                                                         Width="14" Height="14"
                                                         Foreground="{DynamicResource Error}" />
@@ -317,25 +317,25 @@
                         <ToggleButton Classes="processing-indicator"
                                       IsChecked="{Binding Fade.IsEnabled, Mode=TwoWay}"
                                       Content="Fade In/Out"
-                                      ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
+                                      AutomationProperties.Name="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
                         <ToggleButton Classes="processing-indicator"
                                       IsChecked="{Binding Fade.CartCrossfadeEnabled, Mode=TwoWay}"
                                       Content="Crossfade"
-                                      ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
+                                      AutomationProperties.Name="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
                         <ToggleButton Classes="processing-indicator"
                                       IsChecked="{Binding Silence.AutoTrimEnabled, Mode=TwoWay}"
                                       Content="Auto-Trim"
-                                      ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
+                                      AutomationProperties.Name="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
                         <ToggleButton Classes="processing-indicator"
                                       IsChecked="{Binding Normalization.IsEnabled, Mode=TwoWay}"
                                       Content="Normalization"
-                                      ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
+                                      AutomationProperties.Name="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
 
                         <Button x:Name="Vst3LiveMenuButton" Content="VST3" Padding="8,3"
                                 FontSize="10" FontWeight="Bold" VerticalAlignment="Center"
                                 IsVisible="{Binding Vst3Air.HasLiveEffects}"
                                 IsEnabled="{Binding !Vst3Air.IsEditing}"
-                                ToolTip.Tip="{DynamicResource Loc.Vst3Air.LiveTooltip}">
+                                AutomationProperties.Name="{DynamicResource Loc.Vst3Air.LiveTooltip}" ToolTip.Tip="{DynamicResource Loc.Vst3Air.LiveTooltip}">
                             <Button.Flyout>
                                 <Flyout Placement="Bottom">
                                     <ItemsControl ItemsSource="{Binding Vst3Air.LiveEffects}">
@@ -390,7 +390,7 @@
                                 Background="Transparent"
                                 BorderThickness="0"
                                 VerticalAlignment="Center"
-                                ToolTip.Tip="{DynamicResource Loc.Toolbar.Theme.Tooltip}">
+                                AutomationProperties.Name="{DynamicResource Loc.Toolbar.Theme.Tooltip}" ToolTip.Tip="{DynamicResource Loc.Toolbar.Theme.Tooltip}">
                             <Panel Width="16" Height="16">
                                 <materialIcons:MaterialIcon Kind="WeatherSunny"
                                                             Width="16" Height="16"
@@ -409,7 +409,7 @@
                                 Background="Transparent"
                                 BorderThickness="0"
                                 VerticalAlignment="Center"
-                                ToolTip.Tip="{DynamicResource Loc.Toolbar.Settings.Tooltip}">
+                                AutomationProperties.Name="{DynamicResource Loc.Toolbar.Settings.Tooltip}" ToolTip.Tip="{DynamicResource Loc.Toolbar.Settings.Tooltip}">
                             <materialIcons:MaterialIcon Kind="Cog"
                                                         Width="16" Height="16"
                                                         Foreground="{DynamicResource FgPrimary}" />
@@ -514,6 +514,7 @@
 
                     <!-- Columna 1: mensaje del operador (feedback inmediato) -->
                     <TextBlock Grid.Column="1"
+                               AutomationProperties.LiveSetting="Polite"
                                Text="{Binding StatusMessage}"
                                FontSize="11"
                                Foreground="{DynamicResource FgSecondary}"

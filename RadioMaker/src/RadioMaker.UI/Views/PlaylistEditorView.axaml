@@ -19,28 +19,28 @@
                 <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="0">
                     <!-- Nuevo / Abrir / Guardar -->
                     <Button x:Name="NewButton" Click="OnNewClick"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.New}" Padding="3" Background="Transparent" BorderThickness="0">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.New}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.New}" Padding="3" Background="Transparent" BorderThickness="0">
                         <materialIcons:MaterialIcon Kind="FilePlus"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource FgPrimary}" />
                     </Button>
 
                     <Button x:Name="OpenButton" Click="OnOpenClick"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Open}" Padding="3" Background="Transparent" BorderThickness="0">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Open}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Open}" Padding="3" Background="Transparent" BorderThickness="0">
                         <materialIcons:MaterialIcon Kind="FolderOpen"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource FgPrimary}" />
                     </Button>
 
                     <Button x:Name="SaveButton" Click="OnSaveClick"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Save}" Padding="3" Background="Transparent" BorderThickness="0">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Save}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Save}" Padding="3" Background="Transparent" BorderThickness="0">
                         <materialIcons:MaterialIcon Kind="ContentSave"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource FgPrimary}" />
                     </Button>
 
                     <Button x:Name="SaveAsButton" Click="OnSaveAsClick"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.SaveAs}" Padding="3" Background="Transparent" BorderThickness="0">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.SaveAs}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.SaveAs}" Padding="3" Background="Transparent" BorderThickness="0">
                         <materialIcons:MaterialIcon Kind="ContentSaveEdit"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource FgPrimary}" />
@@ -50,7 +50,7 @@
 
                     <!-- Agregar / Quitar -->
                     <Button x:Name="GenerateButton" Click="OnGenerateClick"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Generate}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Generate}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Generate}"
                             Padding="3" Background="Transparent" BorderThickness="0">
                         <materialIcons:MaterialIcon Kind="AutoFix"
                                                     Width="15" Height="15"
@@ -58,15 +58,21 @@
                     </Button>
 
                     <Button Command="{Binding AddTrackCommand}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.AddTrack}" Padding="3" Background="Transparent" BorderThickness="0">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.AddTrack}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.AddTrack}" Padding="3" Background="Transparent" BorderThickness="0">
                         <materialIcons:MaterialIcon Kind="Plus"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource AccentText}" />
                     </Button>
 
+                    <Button Click="OnAddFilesClick" AutomationProperties.Name="{DynamicResource Loc.Library.Files}"
+                            ToolTip.Tip="{DynamicResource Loc.Library.Files}" Padding="3" Background="Transparent" BorderThickness="0">
+                        <materialIcons:MaterialIcon Kind="FileMusic" Width="15" Height="15"
+                                                    Foreground="{DynamicResource AccentText}" />
+                    </Button>
+
                     <Button Command="{Binding RemoveTrackCommand}"
                             IsEnabled="{Binding HasSelection}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.RemoveTrack}" Padding="3" Background="Transparent" BorderThickness="0">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.RemoveTrack}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.RemoveTrack}" Padding="3" Background="Transparent" BorderThickness="0">
                         <materialIcons:MaterialIcon Kind="Close"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource Error}" />
@@ -75,7 +81,7 @@
                     <Border Width="1" Background="{DynamicResource BorderPrimary}" Margin="3,2" />
 
                     <!-- Importar / Exportar -->
-                    <Button ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Import}" Padding="3" Background="Transparent" BorderThickness="0">
+                    <Button AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Import}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Import}" Padding="3" Background="Transparent" BorderThickness="0">
                         <materialIcons:MaterialIcon Kind="Download"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource AccentText}" />
@@ -87,7 +93,7 @@
                         </Button.Flyout>
                     </Button>
 
-                    <Button ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Export}" Padding="3" Background="Transparent" BorderThickness="0">
+                    <Button AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Export}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Export}" Padding="3" Background="Transparent" BorderThickness="0">
                         <materialIcons:MaterialIcon Kind="Upload"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource Success}" />
@@ -163,15 +169,22 @@
                            Margin="8,6,8,3" />
 
                 <ListBox Grid.Row="1"
-                         Name="TracksListBox"
+                         Name="TracksListBox" AutomationProperties.Name="{DynamicResource Loc.Menu.Playlists}"
                          ItemsSource="{Binding Tracks}"
                          SelectedItem="{Binding SelectedTrack}"
                          Background="Transparent"
                          BorderThickness="0"
                          Padding="0"
+                         KeyDown="OnTracksKeyDown"
                          DoubleTapped="OnTrackDoubleTapped">
+                    <ListBox.KeyBindings>
+                        <KeyBinding Gesture="Alt+Up" Command="{Binding MoveTrackUpCommand}" CommandParameter="{Binding SelectedTrack}" />
+                        <KeyBinding Gesture="Alt+Down" Command="{Binding MoveTrackDownCommand}" CommandParameter="{Binding SelectedTrack}" />
+                    </ListBox.KeyBindings>
                     <ListBox.Styles>
                         <Style Selector="ListBoxItem">
+                            <Setter Property="AutomationProperties.Name" Value="{ReflectionBinding DisplayTitle}" />
+                            <Setter Property="AutomationProperties.HelpText" Value="{ReflectionBinding DurationText}" />
                             <Setter Property="Padding" Value="0" />
                             <Setter Property="Margin" Value="0" />
                             <Setter Property="MinHeight" Value="0" />
@@ -283,7 +296,7 @@
                                         <Button Padding="2"
                                                 Background="Transparent"
                                                 BorderThickness="0"
-                                                ToolTip.Tip="{DynamicResource Loc.Views.Playlist.MoveUp}"
+                                                AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.MoveUp}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.MoveUp}"
                                                 Command="{Binding $parent[ListBox].DataContext.MoveTrackUpCommand}"
                                                 CommandParameter="{Binding}">
                                             <materialIcons:MaterialIcon Kind="ChevronUp"
@@ -293,7 +306,7 @@
                                         <Button Padding="2"
                                                 Background="Transparent"
                                                 BorderThickness="0"
-                                                ToolTip.Tip="{DynamicResource Loc.Views.Playlist.MoveDown}"
+                                                AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.MoveDown}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.MoveDown}"
                                                 Command="{Binding $parent[ListBox].DataContext.MoveTrackDownCommand}"
                                                 CommandParameter="{Binding}">
                                             <materialIcons:MaterialIcon Kind="ChevronDown"
@@ -327,7 +340,7 @@
 
                     <Button Command="{Binding PrevPlaybackCommand}"
                             IsEnabled="{Binding CanPrevPlayback}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Previous}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Previous}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Previous}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0">
@@ -338,7 +351,7 @@
 
                     <Button Command="{Binding StartPlaybackCommand}"
                             IsEnabled="{Binding CanStartPlayback}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Play}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Play}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Play}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0"
@@ -350,7 +363,7 @@
 
                     <Button Command="{Binding ResumePlaybackCommand}"
                             IsEnabled="{Binding CanResumePlayback}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Resume}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Resume}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Resume}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0"
@@ -362,7 +375,7 @@
 
                     <Button Command="{Binding PausePlaybackCommand}"
                             IsEnabled="{Binding CanPausePlayback}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Pause}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Pause}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Pause}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0">
@@ -373,7 +386,7 @@
 
                     <Button Command="{Binding StopPlaybackCommand}"
                             IsEnabled="{Binding CanStopPlayback}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Stop}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Stop}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Stop}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0">
@@ -384,7 +397,7 @@
 
                     <Button Command="{Binding NextPlaybackCommand}"
                             IsEnabled="{Binding CanNextPlayback}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Next}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Playlist.Next}" ToolTip.Tip="{DynamicResource Loc.Views.Playlist.Next}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0">

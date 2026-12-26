@@ -1554,4 +1554,9 @@ cobertura</value></data>
   <data name="Loc.Library.ConfirmDelete" xml:space="preserve"><value>Excluir esta categoria e removê-la de todos os áudios? Os arquivos serão mantidos.</value></data>
   <data name="Loc.Library.InvalidCategory" xml:space="preserve"><value>Informe um nome e uma cor no formato #RRGGBB.</value></data>
   <data name="Loc.Library.DuplicateCategory" xml:space="preserve"><value>Já existe uma categoria com esse nome neste grupo.</value></data>
+  <data name="Loc.Accessibility.Folders" xml:space="preserve"><value>Pastas</value></data>
+  <data name="Loc.Accessibility.Files" xml:space="preserve"><value>Lista de arquivos</value></data>
+  <data name="Loc.Accessibility.Year" xml:space="preserve"><value>Ano</value></data>
+  <data name="Loc.Accessibility.Track" xml:space="preserve"><value>Número da faixa</value></data>
+  <data name="Loc.Accessibility.Disc" xml:space="preserve"><value>Número do disco</value></data>
 </root>

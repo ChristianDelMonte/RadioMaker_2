@@ -19,7 +19,7 @@
                 <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="0">
                     <Button x:Name="NewButton" Click="OnNewClick"
                             Padding="3" Background="Transparent" BorderThickness="0"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.New}">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.New}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.New}">
                         <materialIcons:MaterialIcon Kind="FilePlus"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource FgPrimary}" />
@@ -27,7 +27,7 @@
 
                     <Button x:Name="OpenButton" Click="OnOpenClick"
                             Padding="3" Background="Transparent" BorderThickness="0"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Open}">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.Open}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Open}">
                         <materialIcons:MaterialIcon Kind="FolderOpen"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource FgPrimary}" />
@@ -35,7 +35,7 @@
 
                     <Button x:Name="SaveButton" Click="OnSaveClick"
                             Padding="3" Background="Transparent" BorderThickness="0"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Save}">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.Save}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Save}">
                         <materialIcons:MaterialIcon Kind="ContentSave"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource FgPrimary}" />
@@ -43,7 +43,7 @@
 
                     <Button x:Name="SaveAsButton" Click="OnSaveAsClick"
                             Padding="3" Background="Transparent" BorderThickness="0"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.SaveAs}">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.SaveAs}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.SaveAs}">
                         <materialIcons:MaterialIcon Kind="ContentSaveEdit"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource FgPrimary}" />
@@ -53,7 +53,7 @@
 
                     <Button Command="{Binding AddItemCommand}"
                             Padding="3" Background="Transparent" BorderThickness="0"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.AddFile}">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.AddFile}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.AddFile}">
                         <materialIcons:MaterialIcon Kind="Plus"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource AccentText}" />
@@ -61,7 +61,7 @@
 
                     <Button Command="{Binding AddTandaItemCommand}"
                             Padding="3" Background="Transparent" BorderThickness="0"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.AddTanda}">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.AddTanda}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.AddTanda}">
                         <materialIcons:MaterialIcon Kind="FormatListBulleted"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource Warning}" />
@@ -69,7 +69,7 @@
 
                     <Button Command="{Binding AddPlaylistItemCommand}"
                             Padding="3" Background="Transparent" BorderThickness="0"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.AddPlaylist}">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.AddPlaylist}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.AddPlaylist}">
                         <materialIcons:MaterialIcon Kind="PlaylistMusic"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource Success}" />
@@ -77,7 +77,7 @@
 
                     <Button Command="{Binding AddBlockItemCommand}"
                             Padding="3" Background="Transparent" BorderThickness="0"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.AddBlock}">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.AddBlock}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.AddBlock}">
                         <materialIcons:MaterialIcon Kind="Layers"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource Accent}" />
@@ -88,7 +88,7 @@
                     <Button Command="{Binding RemoveSelectedItemCommand}"
                             IsEnabled="{Binding HasSelection}"
                             Padding="3" Background="Transparent" BorderThickness="0"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Remove}">
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.Remove}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Remove}">
                         <materialIcons:MaterialIcon Kind="Close"
                                                     Width="15" Height="15"
                                                     Foreground="{DynamicResource Error}" />
@@ -134,7 +134,7 @@
                            Foreground="{DynamicResource FgSecondary}"
                            Margin="8,6,8,3" />
 
-                <ListBox Grid.Row="2"
+                <ListBox Grid.Row="2" AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.ItemsHeader}" KeyDown="OnItemsKeyDown"
                          Name="ItemsListBox"
                          ItemsSource="{Binding Items}"
                          SelectedItem="{Binding SelectedItem}"
@@ -144,6 +144,8 @@
                          DoubleTapped="OnItemDoubleTapped">
                     <ListBox.Styles>
                         <Style Selector="ListBoxItem">
+                            <Setter Property="AutomationProperties.Name" Value="{ReflectionBinding DisplayTitle}" />
+                            <Setter Property="AutomationProperties.HelpText" Value="{ReflectionBinding DurationText}" />
                             <Setter Property="Padding" Value="0" />
                             <Setter Property="Margin" Value="0" />
                             <Setter Property="MinHeight" Value="0" />
@@ -247,7 +249,7 @@
                                         <Button Padding="2"
                                                 Background="Transparent"
                                                 BorderThickness="0"
-                                                ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.MoveUp}"
+                                                AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.MoveUp}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.MoveUp}"
                                                 Command="{Binding $parent[ListBox].DataContext.MoveItemUpCommand}"
                                                 CommandParameter="{Binding}">
                                             <materialIcons:MaterialIcon Kind="ChevronUp"
@@ -257,7 +259,7 @@
                                         <Button Padding="2"
                                                 Background="Transparent"
                                                 BorderThickness="0"
-                                                ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.MoveDown}"
+                                                AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.MoveDown}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.MoveDown}"
                                                 Command="{Binding $parent[ListBox].DataContext.MoveItemDownCommand}"
                                                 CommandParameter="{Binding}">
                                             <materialIcons:MaterialIcon Kind="ChevronDown"
@@ -291,7 +293,7 @@
 
                     <Button Command="{Binding PrevPlaybackCommand}"
                             IsEnabled="{Binding CanPrevPlayback}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Previous}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.Previous}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Previous}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0">
@@ -314,7 +316,7 @@
 
                     <Button Command="{Binding ResumePlaybackCommand}"
                             IsEnabled="{Binding CanResumePlayback}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Resume}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.Resume}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Resume}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0"
@@ -326,7 +328,7 @@
 
                     <Button Command="{Binding PausePlaybackCommand}"
                             IsEnabled="{Binding CanPausePlayback}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Pause}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.Pause}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Pause}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0">
@@ -337,7 +339,7 @@
 
                     <Button Command="{Binding StopPlaybackCommand}"
                             IsEnabled="{Binding CanStopThisList}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Stop}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.Stop}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Stop}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0">
@@ -348,7 +350,7 @@
 
                     <Button Command="{Binding NextPlaybackCommand}"
                             IsEnabled="{Binding CanNextPlayback}"
-                            ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Next}"
+                            AutomationProperties.Name="{DynamicResource Loc.Views.Scheduled.Next}" ToolTip.Tip="{DynamicResource Loc.Views.Scheduled.Next}"
                             ToolTip.Placement="Bottom"
                             ToolTip.ShowDelay="800"
                             Padding="8,5" Background="Transparent" BorderThickness="0">

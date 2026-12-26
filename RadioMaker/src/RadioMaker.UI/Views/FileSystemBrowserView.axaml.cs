@@ -47,6 +47,15 @@ public partial class FileSystemBrowserView : UserControl
 
     // ─────────────────────────────────────────────────────────────────────
     // Doble clic en un nodo del arbol = expandir + navegar.
+    private void OnTreeKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter || e.KeyModifiers != KeyModifiers.None ||
+            e.Source is not (TreeView or TreeViewItem) || GetVm()?.SelectedNode is not { } node) return;
+        e.Handled = true;
+        node.IsExpanded = true;
+        _ = GetVm()?.NavigateToAsync(node.FullPath);
+    }
+
     private void OnTreeDoubleTapped(object? sender, TappedEventArgs e)
     {
         var vm = GetVm();

@@ -221,7 +221,7 @@
                             CornerRadius="6"
                             Padding="16">
                         <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
-                            <controls:VuMeter Style="{Binding Settings.Style}"
+                            <controls:VuMeter AutomationProperties.Name="{DynamicResource Loc.Settings.Section.vumeter}" Style="{Binding Settings.Style}"
                                               Orientation="{Binding Settings.Orientation}"
                                               ShowDbScale="{Binding Settings.ShowDbScale}"
                                               SegmentCount="{Binding Settings.SegmentCount}"

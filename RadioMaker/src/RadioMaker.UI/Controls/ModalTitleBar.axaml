@@ -41,6 +41,7 @@
                     VerticalAlignment="Center"
                     WindowDecorationProperties.ElementRole="CloseButton"
                     Click="OnCloseClick"
+                    AutomationProperties.Name="{DynamicResource Loc.Common.Close}"
                     ToolTip.Tip="{DynamicResource Loc.Common.Close}">
                 <materialIcons:MaterialIcon Kind="Close"
                                             Width="14" Height="14"

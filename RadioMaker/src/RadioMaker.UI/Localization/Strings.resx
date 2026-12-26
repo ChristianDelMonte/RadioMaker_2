@@ -1554,4 +1554,9 @@ caratula</value></data>
   <data name="Loc.Library.ConfirmDelete" xml:space="preserve"><value>¿Eliminar esta categoría y quitarla de todos los audios? Los archivos se conservarán.</value></data>
   <data name="Loc.Library.InvalidCategory" xml:space="preserve"><value>Ingresá un nombre y un color en formato #RRGGBB.</value></data>
   <data name="Loc.Library.DuplicateCategory" xml:space="preserve"><value>Ya existe una categoría con ese nombre en este grupo.</value></data>
+  <data name="Loc.Accessibility.Folders" xml:space="preserve"><value>Carpetas</value></data>
+  <data name="Loc.Accessibility.Files" xml:space="preserve"><value>Lista de archivos</value></data>
+  <data name="Loc.Accessibility.Year" xml:space="preserve"><value>Año</value></data>
+  <data name="Loc.Accessibility.Track" xml:space="preserve"><value>Número de pista</value></data>
+  <data name="Loc.Accessibility.Disc" xml:space="preserve"><value>Número de disco</value></data>
 </root>

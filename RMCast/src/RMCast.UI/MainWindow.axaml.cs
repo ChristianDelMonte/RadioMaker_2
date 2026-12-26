@@ -336,6 +336,17 @@ public sealed partial class MainWindow : Window
         PasswordLabel.Text = T("Password");
         StreamNameLabel.Text = T("StreamName");
         BitrateLabel.Text = T("Bitrate");
+        AutomationProperties.SetName(Device, T("Source"));
+        AutomationProperties.SetName(Refresh, T("Refresh"));
+        AutomationProperties.SetName(Protocol, T("Protocol"));
+        AutomationProperties.SetName(Host, T("Host"));
+        AutomationProperties.SetName(Port, T("Port"));
+        AutomationProperties.SetName(Mount, T("Mount"));
+        AutomationProperties.SetName(StreamId, T("StreamId"));
+        AutomationProperties.SetName(User, T("User"));
+        AutomationProperties.SetName(Password, T("Password"));
+        AutomationProperties.SetName(StreamName, T("StreamName"));
+        AutomationProperties.SetName(Bitrate, T("Bitrate"));
         MeterLabel.Text = T("StreamLevel");
         LeftChannelLabel.Text = T("LeftChannelInitial");
         RightChannelLabel.Text = T("RightChannelInitial");
@@ -361,6 +372,7 @@ public sealed partial class MainWindow : Window
         ServerForm.IsEnabled = !busy;
         StandaloneSource.IsEnabled = !busy && _nativeAvailable;
         Connect.Content = T(busy ? "Disconnect" : "Connect");
+        AutomationProperties.SetName(Connect, T(busy ? "Disconnect" : "Connect"));
         Connect.Classes.Set("cast-disconnect", busy);
         Connect.IsEnabled = _nativeAvailable && !_parentExited && !_closing &&
             (!_hosted || _airPipe is not null) && _session?.IsCancellationRequested != true;

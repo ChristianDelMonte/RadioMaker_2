@@ -8,22 +8,22 @@
         <Border Grid.Row="0" Background="{DynamicResource BgPrimary}"
                 BorderBrush="{DynamicResource BorderPrimary}" BorderThickness="0,0,0,1" Padding="4,2">
             <StackPanel Orientation="Horizontal" Spacing="2">
-                <Button Click="OnNewClick" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.New}"
+                <Button Click="OnNewClick" AutomationProperties.Name="{DynamicResource Loc.Views.Encadenadores.New}" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.New}"
                         Padding="3" Background="Transparent" BorderThickness="0">
                     <materialIcons:MaterialIcon Kind="FilePlus" Width="15" Height="15"
                                                 Foreground="{DynamicResource FgPrimary}" />
                 </Button>
-                <Button Click="OnOpenClick" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.Open}"
+                <Button Click="OnOpenClick" AutomationProperties.Name="{DynamicResource Loc.Views.Encadenadores.Open}" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.Open}"
                         Padding="3" Background="Transparent" BorderThickness="0">
                     <materialIcons:MaterialIcon Kind="FolderOpen" Width="15" Height="15"
                                                 Foreground="{DynamicResource FgPrimary}" />
                 </Button>
-                <Button Click="OnSaveClick" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.Save}"
+                <Button Click="OnSaveClick" AutomationProperties.Name="{DynamicResource Loc.Views.Encadenadores.Save}" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.Save}"
                         Padding="3" Background="Transparent" BorderThickness="0">
                     <materialIcons:MaterialIcon Kind="ContentSave" Width="15" Height="15"
                                                 Foreground="{DynamicResource FgPrimary}" />
                 </Button>
-                <Button Click="OnSaveAsClick" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.SaveAs}"
+                <Button Click="OnSaveAsClick" AutomationProperties.Name="{DynamicResource Loc.Views.Encadenadores.SaveAs}" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.SaveAs}"
                         Padding="3" Background="Transparent" BorderThickness="0">
                     <materialIcons:MaterialIcon Kind="ContentSaveEdit" Width="15" Height="15"
                                                 Foreground="{DynamicResource FgPrimary}" />
@@ -31,7 +31,7 @@
                 <Border Width="1" Background="{DynamicResource BorderPrimary}" Margin="3,2" />
                 <Button Command="{Binding RemoveSelectedCommand}"
                         IsEnabled="{Binding HasSelection}"
-                        ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.Remove}"
+                        AutomationProperties.Name="{DynamicResource Loc.Views.Encadenadores.Remove}" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.Remove}"
                         Padding="3" Background="Transparent" BorderThickness="0">
                     <materialIcons:MaterialIcon Kind="Close" Width="15" Height="15"
                                                 Foreground="{DynamicResource Error}" />
@@ -49,12 +49,14 @@
                            FontWeight="SemiBold" FontSize="10"
                            Foreground="{DynamicResource FgSecondary}"
                            Margin="8,6,8,3" />
-                <ListBox Grid.Row="1" ItemsSource="{Binding Tracks}"
+                <ListBox Grid.Row="1" AutomationProperties.Name="{DynamicResource Loc.Views.Encadenadores.AudioList}" KeyDown="OnTracksKeyDown" ItemsSource="{Binding Tracks}"
                          SelectedItem="{Binding SelectedTrack, Mode=TwoWay}"
                          Background="Transparent" BorderThickness="0"
                          DoubleTapped="OnTrackDoubleTapped">
                     <ListBox.Styles>
                         <Style Selector="ListBoxItem">
+                            <Setter Property="AutomationProperties.Name" Value="{ReflectionBinding DisplayTitle}" />
+                            <Setter Property="AutomationProperties.HelpText" Value="{ReflectionBinding DurationText}" />
                             <Setter Property="Padding" Value="0" />
                             <Setter Property="Margin" Value="0" />
                             <Setter Property="MinHeight" Value="0" />
@@ -112,14 +114,14 @@
                                                 Orientation="Vertical" Spacing="2"
                                                 VerticalAlignment="Center" Margin="6,0,0,0">
                                         <Button Padding="2" Background="Transparent" BorderThickness="0"
-                                                ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.MoveUp}"
+                                                AutomationProperties.Name="{DynamicResource Loc.Views.Encadenadores.MoveUp}" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.MoveUp}"
                                                 Command="{Binding $parent[ListBox].DataContext.MoveTrackUpCommand}"
                                                 CommandParameter="{Binding}">
                                             <materialIcons:MaterialIcon Kind="ChevronUp" Width="14" Height="14"
                                                                         Foreground="{DynamicResource FgPrimary}" />
                                         </Button>
                                         <Button Padding="2" Background="Transparent" BorderThickness="0"
-                                                ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.MoveDown}"
+                                                AutomationProperties.Name="{DynamicResource Loc.Views.Encadenadores.MoveDown}" ToolTip.Tip="{DynamicResource Loc.Views.Encadenadores.MoveDown}"
                                                 Command="{Binding $parent[ListBox].DataContext.MoveTrackDownCommand}"
                                                 CommandParameter="{Binding}">
                                             <materialIcons:MaterialIcon Kind="ChevronDown" Width="14" Height="14"

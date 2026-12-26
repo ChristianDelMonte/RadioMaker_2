@@ -6,6 +6,7 @@
              x:CompileBindings="False">
 
     <Button x:Name="SelectorButton"
+            AutomationProperties.Name="{DynamicResource Loc.PlaylistMode.Tooltip}"
             Padding="5,2"
             Background="Transparent"
             BorderBrush="{DynamicResource AccentSoft}"

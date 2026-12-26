@@ -51,6 +51,12 @@
 
     <Application.Styles>
         <FluentTheme />
+        <!-- Visible focus for keyboard navigation. -->
+        <Style Selector="Button:focus-visible, ToggleButton:focus-visible, TextBox:focus-visible, ComboBox:focus-visible, ListBoxItem:focus-visible">
+            <Setter Property="BorderBrush" Value="#FFDA66" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
         <materialIcons:MaterialIconStyles />
 
         <!--

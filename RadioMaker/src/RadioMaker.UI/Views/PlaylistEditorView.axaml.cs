@@ -24,6 +24,22 @@ public partial class PlaylistEditorView : UserControl
 
     private PlaylistEditorViewModel? GetVm() => DataContext as PlaylistEditorViewModel;
 
+    private async void OnAddFilesClick(object? sender, RoutedEventArgs e)
+    {
+        if (GetVm() is not { } vm || TopLevel.GetTopLevel(this) is not { } top) return;
+        var audioTypes = AudioFilePickerHelper.CreateAudioFileType(
+            AudioFilePickerHelper.GetSupportedExtensions(this));
+        var files = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = LocalizationService.GetString("Loc.Library.Files"),
+            AllowMultiple = true,
+            FileTypeFilter = new[] { audioTypes, FilePickerFileTypes.All }
+        });
+        foreach (var file in files)
+            if (file.TryGetLocalPath() is { Length: > 0 } path)
+                vm.AddTrackFromFile(path);
+    }
+
     // ─────────────────────────────────────────────────────────────────────
     // Nuevo / Abrir / Guardar .rmf
 
@@ -94,6 +110,16 @@ public partial class PlaylistEditorView : UserControl
         {
             vm.SelectedTrack = trackVm;
         }
+    }
+
+    private void OnTracksKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter || e.KeyModifiers != KeyModifiers.None ||
+            e.Source is not (ListBox or ListBoxItem)) return;
+        var vm = GetVm();
+        if (vm?.SelectedTrack is null) return;
+        e.Handled = true;
+        _ = OpenTrackEditorAsync(vm.SelectedTrack);
     }
 
     private void OnTrackDoubleTapped(object? sender, TappedEventArgs e)

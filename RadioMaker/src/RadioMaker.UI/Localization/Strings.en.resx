@@ -1554,4 +1554,9 @@ cover</value></data>
   <data name="Loc.Library.ConfirmDelete" xml:space="preserve"><value>Delete this category and remove it from all tracks? Audio files will be kept.</value></data>
   <data name="Loc.Library.InvalidCategory" xml:space="preserve"><value>Enter a name and a color in #RRGGBB format.</value></data>
   <data name="Loc.Library.DuplicateCategory" xml:space="preserve"><value>This group already contains a category with that name.</value></data>
+  <data name="Loc.Accessibility.Folders" xml:space="preserve"><value>Folders</value></data>
+  <data name="Loc.Accessibility.Files" xml:space="preserve"><value>File list</value></data>
+  <data name="Loc.Accessibility.Year" xml:space="preserve"><value>Year</value></data>
+  <data name="Loc.Accessibility.Track" xml:space="preserve"><value>Track number</value></data>
+  <data name="Loc.Accessibility.Disc" xml:space="preserve"><value>Disc number</value></data>
 </root>

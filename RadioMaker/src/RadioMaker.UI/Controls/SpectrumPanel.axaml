@@ -79,7 +79,7 @@
                     Background="#0A0A0C"
                     CornerRadius="0"
                     Margin="4">
-                <controls:SpectrumAnalyzer
+                <controls:SpectrumAnalyzer AutomationProperties.Name="{DynamicResource Loc.Main.Tab.Spectrum}"
                     Name="Analyzer"
                     Spectrum="{Binding SpectrumSource}"
                     Mode="{Binding Mode}"
