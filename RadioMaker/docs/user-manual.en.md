@@ -101,6 +101,14 @@ Each library keeps its own assignments when files are rescanned. Categories leav
 
 ### Keyboard navigation and screen readers
 
+The [Brazilian Portuguese guide](guia-acessibilidade.pt-BR.md) also covers VoiceOver testing.
+
+- F10 opens the first menu.
+- Ctrl+Shift+P (Cmd+Shift+P on Mac) focuses a playlist. Repeat to cycle through open playlists without starting audio.
+- Ctrl+Shift+Enter (Cmd+Shift+Enter on Mac) plays the playlist chosen with that shortcut. Ctrl+Shift+X (Cmd+Shift+X on Mac) stops it.
+- Ctrl+Shift+C (Cmd+Shift+C on Mac) opens RMCast.
+- On a focused tab, Left/Right move between tabs and Home/End select the first/last.
+
 Focus the global volume and use arrows for small adjustments, Page Up/Down for larger steps and Home/End for the limits. Status messages request polite screen reader announcements. Actual announcements depend on the reader and operating system.
 
 Use the playlist toolbar's **Add files** button to add multiple files without dragging. In RMWave, Tab can focus clips and select the focused clip. On a focused knob, arrow keys adjust the value, Page Up and Page Down make larger changes, and Home and End select the limits.

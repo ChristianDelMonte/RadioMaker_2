@@ -1559,4 +1559,12 @@ cover</value></data>
   <data name="Loc.Accessibility.Year" xml:space="preserve"><value>Year</value></data>
   <data name="Loc.Accessibility.Track" xml:space="preserve"><value>Track number</value></data>
   <data name="Loc.Accessibility.Disc" xml:space="preserve"><value>Disc number</value></data>
+  <data name="Loc.Accessibility.MainMenu" xml:space="preserve"><value>Main menu</value></data>
+  <data name="Loc.Accessibility.Fade" xml:space="preserve"><value>Fade In/Out</value></data>
+  <data name="Loc.Accessibility.Crossfade" xml:space="preserve"><value>Crossfade</value></data>
+  <data name="Loc.Accessibility.AutoTrim" xml:space="preserve"><value>Automatic trim</value></data>
+  <data name="Loc.Accessibility.Normalization" xml:space="preserve"><value>Normalization</value></data>
+  <data name="Loc.Accessibility.OpenCast" xml:space="preserve"><value>Open RMCast</value></data>
+  <data name="Loc.Accessibility.NoPlaylist" xml:space="preserve"><value>No playlist is open.</value></data>
+  <data name="Loc.Accessibility.SettingsSections" xml:space="preserve"><value>Settings sections</value></data>
 </root>

@@ -56,6 +56,7 @@
                     BorderBrush="{DynamicResource BorderPrimary}"
                     BorderThickness="0,0,1,0">
                 <ListBox x:Name="NavList"
+                         AutomationProperties.Name="{DynamicResource Loc.Accessibility.SettingsSections}"
                          ItemsSource="{Binding Sections}"
                          SelectedItem="{Binding SelectedSection}"
                          Background="Transparent"
@@ -63,6 +64,7 @@
                          Padding="6,8">
                     <ListBox.Styles>
                         <Style Selector="ListBoxItem">
+                            <Setter Property="AutomationProperties.Name" Value="{ReflectionBinding Title}" />
                             <Setter Property="Padding" Value="10,7" />
                             <Setter Property="Margin" Value="0,1" />
                             <Setter Property="CornerRadius" Value="6" />

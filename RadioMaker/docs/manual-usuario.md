@@ -101,6 +101,14 @@ Cada biblioteca conserva su propia clasificación al actualizar los archivos. La
 
 ### Navegación por teclado y lectores de pantalla
 
+Para las pruebas con VoiceOver, consulte también la [guía en portugués brasileño](guia-acessibilidade.pt-BR.md).
+
+- F10 abre el primer menú.
+- Ctrl+Mayús+P (Cmd+Mayús+P en Mac) enfoca una playlist; repita para recorrer las abiertas. No inicia audio.
+- Ctrl+Mayús+Enter (Cmd+Mayús+Enter en Mac) reproduce la playlist elegida con ese atajo. Ctrl+Mayús+X (Cmd+Mayús+X en Mac) la detiene.
+- Ctrl+Mayús+C (Cmd+Mayús+C en Mac) abre RMCast.
+- En una pestaña enfocada, las flechas izquierda/derecha cambian de pestaña e Inicio/Fin van a la primera/última.
+
 Enfocá el volumen global y usá las flechas para ajustar un paso, Page Up/Down para pasos mayores e Inicio/Fin para los límites. Los mensajes de estado solicitan anuncios de prioridad moderada al lector de pantalla. La disponibilidad del anuncio depende del lector y del sistema.
 
 Para agregar varios archivos a una playlist sin arrastrarlos, use el botón **Agregar archivos** de la barra. En RMWave, Tab permite enfocar clips y seleccionar el clip enfocado. En las perillas enfocadas, las flechas ajustan el valor, Page Up y Page Down aplican pasos mayores, e Inicio y Fin eligen los extremos.

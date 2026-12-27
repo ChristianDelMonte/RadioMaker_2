@@ -51,7 +51,7 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:TabItemViewModel">
-                                    <controls:AccessibleActionBorder Classes="tab" Invoked="OnAccessibleTabInvoked"
+                                    <controls:AccessibleTabBorder Classes="tab" Invoked="OnAccessibleTabInvoked"
                                             Focusable="True"
                                             AutomationProperties.Name="{Binding DisplayTitle}"
                                             KeyDown="OnTabKeyDown"
@@ -148,7 +148,7 @@
                                                                             Opacity="0.75" />
                                             </Button>
                                         </Grid>
-                                    </controls:AccessibleActionBorder>
+                                    </controls:AccessibleTabBorder>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>

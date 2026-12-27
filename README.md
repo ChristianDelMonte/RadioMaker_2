@@ -571,6 +571,8 @@ Windows x64. Las pruebas de ejecución en macOS y Linux siguen pendientes.
 
 ## Accesibilidad y navegación por teclado
 
+Consulte los nuevos accesos de teclado en el [manual de usuario](RadioMaker/docs/manual-usuario.md) y la [guía VoiceOver en portugués](RadioMaker/docs/guia-acessibilidade.pt-BR.md).
+
 El volumen global admite flechas, Page Up/Down e Inicio/Fin. Los controles de acción y el dial exponen sus roles a Avalonia. Los mensajes de estado solicitan anuncios de prioridad moderada. Para ejecutar la comprobación básica, use `dotnet run --project tests/RadioMaker.AccessibilityChecks`.
 
 Las playlists permiten agregar varios archivos desde la barra. RMWave permite enfocar clips y ajustar perillas con el teclado.

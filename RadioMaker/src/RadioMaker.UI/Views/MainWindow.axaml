@@ -212,7 +212,8 @@
                 <Grid ColumnDefinitions="Auto,*,Auto">
 
                     <!-- Menu a la izquierda -->
-                    <Menu Grid.Column="0"
+                    <Menu x:Name="MainMenu" Grid.Column="0"
+                          AutomationProperties.Name="{DynamicResource Loc.Accessibility.MainMenu}"
                           Background="Transparent"
                           Padding="4,2">
 
@@ -317,19 +318,19 @@
                         <ToggleButton Classes="processing-indicator"
                                       IsChecked="{Binding Fade.IsEnabled, Mode=TwoWay}"
                                       Content="Fade In/Out"
-                                      AutomationProperties.Name="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
+                                      AutomationProperties.Name="{DynamicResource Loc.Accessibility.Fade}" ToolTip.Tip="{DynamicResource Loc.Accessibility.Fade}" />
                         <ToggleButton Classes="processing-indicator"
                                       IsChecked="{Binding Fade.CartCrossfadeEnabled, Mode=TwoWay}"
                                       Content="Crossfade"
-                                      AutomationProperties.Name="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
+                                      AutomationProperties.Name="{DynamicResource Loc.Accessibility.Crossfade}" ToolTip.Tip="{DynamicResource Loc.Accessibility.Crossfade}" />
                         <ToggleButton Classes="processing-indicator"
                                       IsChecked="{Binding Silence.AutoTrimEnabled, Mode=TwoWay}"
                                       Content="Auto-Trim"
-                                      AutomationProperties.Name="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
+                                      AutomationProperties.Name="{DynamicResource Loc.Accessibility.AutoTrim}" ToolTip.Tip="{DynamicResource Loc.Accessibility.AutoTrim}" />
                         <ToggleButton Classes="processing-indicator"
                                       IsChecked="{Binding Normalization.IsEnabled, Mode=TwoWay}"
                                       Content="Normalization"
-                                      AutomationProperties.Name="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" ToolTip.Tip="{DynamicResource Loc.Toolbar.Processing.ToggleTooltip}" />
+                                      AutomationProperties.Name="{DynamicResource Loc.Accessibility.Normalization}" ToolTip.Tip="{DynamicResource Loc.Accessibility.Normalization}" />
 
                         <Button x:Name="Vst3LiveMenuButton" Content="VST3" Padding="8,3"
                                 FontSize="10" FontWeight="Bold" VerticalAlignment="Center"
@@ -374,7 +375,9 @@
                             </StackPanel>
                         </Border>
 
-                        <Border x:Name="CastIndicator" BorderBrush="{DynamicResource BorderPrimary}"
+                        <Button x:Name="CastIndicator" BorderBrush="{DynamicResource BorderPrimary}"
+                                Background="Transparent" Click="OnMenuLaunchRMCast"
+                                AutomationProperties.Name="RMCast"
                                 BorderThickness="1" CornerRadius="4" Padding="8,3"
                                 VerticalAlignment="Center" Margin="0,0,6,0">
                             <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
@@ -382,7 +385,7 @@
                                 <TextBlock x:Name="CastIndicatorText" Text="RMCast" FontSize="10" FontWeight="Bold"
                                            Foreground="{DynamicResource FgPrimary}" VerticalAlignment="Center" />
                             </StackPanel>
-                        </Border>
+                        </Button>
 
                         <!-- Toggle de tema claro/oscuro -->
                         <Button Command="{Binding ToggleThemeCommand}"

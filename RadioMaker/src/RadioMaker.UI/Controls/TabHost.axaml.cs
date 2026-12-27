@@ -5,6 +5,8 @@ using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Avalonia.Automation.Peers;
+using Avalonia.Automation.Provider;
 using RadioMaker.UI.Localization;
 using RadioMaker.UI.ViewModels;
 using System.IO;
@@ -21,6 +23,19 @@ namespace RadioMaker.UI.Controls;
 /// -------------
 public partial class TabHost : UserControl
 {
+    protected override AutomationPeer OnCreateAutomationPeer() => new TabHostPeer(this);
+
+    private sealed class TabHostPeer(TabHost owner) : ControlAutomationPeer(owner), ISelectionProvider
+    {
+        protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Tab;
+        public bool CanSelectMultiple => false;
+        public bool IsSelectionRequired => true;
+        public IReadOnlyList<AutomationPeer> GetSelection() => owner.GetVisualDescendants()
+            .OfType<AccessibleTabBorder>()
+            .Where(tab => tab.DataContext is TabItemViewModel { IsSelected: true })
+            .Select(ControlAutomationPeer.CreatePeerForElement)
+            .ToArray();
+    }
     /// -------------Cantidad de pixeles que se desplaza por cada click en los botones.</summary>
     private const double ScrollStepPx = 240.0;
 
@@ -203,6 +218,25 @@ public partial class TabHost : UserControl
         {
             tab.BeginEdit();
             FocusEditingTextBox(tab);
+            e.Handled = true;
+        }
+        else if (e.Key is Key.Left or Key.Right or Key.Home or Key.End)
+        {
+            int index = host.Tabs.IndexOf(tab);
+            if (index < 0 || host.Tabs.Count == 0) return;
+            int next = e.Key switch
+            {
+                Key.Home => 0,
+                Key.End => host.Tabs.Count - 1,
+                Key.Left => Math.Max(0, index - 1),
+                _ => Math.Min(host.Tabs.Count - 1, index + 1)
+            };
+            var target = host.Tabs[next];
+            host.SelectedTab = target;
+            var items = this.FindControl<ItemsControl>("TabsItemsControl");
+            var targetControl = items?.GetVisualDescendants().OfType<Control>()
+                .FirstOrDefault(c => c is AccessibleActionBorder && ReferenceEquals(c.DataContext, target));
+            targetControl?.Focus();
             e.Handled = true;
         }
     }

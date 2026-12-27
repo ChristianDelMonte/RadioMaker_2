@@ -1559,4 +1559,12 @@ caratula</value></data>
   <data name="Loc.Accessibility.Year" xml:space="preserve"><value>Año</value></data>
   <data name="Loc.Accessibility.Track" xml:space="preserve"><value>Número de pista</value></data>
   <data name="Loc.Accessibility.Disc" xml:space="preserve"><value>Número de disco</value></data>
+  <data name="Loc.Accessibility.MainMenu" xml:space="preserve"><value>Menú principal</value></data>
+  <data name="Loc.Accessibility.Fade" xml:space="preserve"><value>Fade In/Out</value></data>
+  <data name="Loc.Accessibility.Crossfade" xml:space="preserve"><value>Crossfade</value></data>
+  <data name="Loc.Accessibility.AutoTrim" xml:space="preserve"><value>Recorte automático</value></data>
+  <data name="Loc.Accessibility.Normalization" xml:space="preserve"><value>Normalización</value></data>
+  <data name="Loc.Accessibility.OpenCast" xml:space="preserve"><value>Abrir RMCast</value></data>
+  <data name="Loc.Accessibility.NoPlaylist" xml:space="preserve"><value>No hay ninguna playlist abierta.</value></data>
+  <data name="Loc.Accessibility.SettingsSections" xml:space="preserve"><value>Secciones de configuración</value></data>
 </root>

@@ -5,6 +5,7 @@ using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Threading;
 using RadioMaker.UI.Controls;
+using RadioMaker.UI.ViewModels;
 
 AppBuilder.Configure<Application>().UseHeadless(new AvaloniaHeadlessPlatformOptions()).SetupWithoutStarting();
 void Check(bool ok, string message) { if (!ok) throw new Exception(message); }
@@ -26,4 +27,14 @@ Check(actionPeer.GetAutomationControlType() == AutomationControlType.Button, "ac
 ((IInvokeProvider)actionPeer).Invoke();
 Dispatcher.UIThread.RunJobs();
 Check(calls == 1, "invoke");
+var tabModel = new TabItemViewModel("Playlist", TabKind.Playlist, true);
+var tab = new AccessibleTabBorder { DataContext = tabModel };
+var tabPeer = ControlAutomationPeer.CreatePeerForElement(tab);
+Check(tabPeer.GetAutomationControlType() == AutomationControlType.TabItem, "tab role");
+var selection = (ISelectionItemProvider)tabPeer;
+Check(!selection.IsSelected, "tab initially unselected");
+tab.Invoked += (_, _) => tabModel.IsSelected = true;
+selection.Select();
+Dispatcher.UIThread.RunJobs();
+Check(selection.IsSelected, "tab selection");
 Console.WriteLine("Accessibility peer and keyboard checks passed.");

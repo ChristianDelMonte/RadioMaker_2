@@ -10,6 +10,9 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Input;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using RadioMaker.UI.Controls;
 using Avalonia.Platform.Storage;
 using RadioMaker.Core.Abstractions;
 using RadioMaker.Core.Scheduling;
@@ -44,6 +47,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        AddHandler(KeyDownEvent, OnAccessibilityKeyDown, RoutingStrategies.Tunnel);
         RefreshCastIndicator();
         LocalizationService.LanguageChanged += OnCastLanguageChanged;
         Closed += (_, _) =>
@@ -692,7 +696,79 @@ public partial class MainWindow : Window
                 $"{seconds / 3600:00}:{seconds / 60 % 60:00}:{seconds % 60:00}");
         }
         ToolTip.SetTip(CastIndicator, description);
-        Avalonia.Automation.AutomationProperties.SetName(CastIndicator, description);
+        Avalonia.Automation.AutomationProperties.SetName(CastIndicator,
+            LocalizationService.GetString("Loc.Accessibility.OpenCast"));
+        Avalonia.Automation.AutomationProperties.SetHelpText(CastIndicator, description);
+    }
+
+    private TabItemViewModel? _keyboardPlaylistTab;
+    private TabHostViewModel? _keyboardPlaylistHost;
+
+    private void OnAccessibilityKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Handled || DataContext is not MainWindowViewModel vm) return;
+        if (e.Key == Key.F10 && e.KeyModifiers == KeyModifiers.None)
+        {
+            var first = MainMenu.Items.OfType<MenuItem>().FirstOrDefault();
+            if (first is null) return;
+            first.Focus();
+            first.IsSubMenuOpen = true;
+            e.Handled = true;
+            return;
+        }
+
+        var modifiers = e.KeyModifiers;
+        bool primary = OperatingSystem.IsMacOS()
+            ? modifiers == (KeyModifiers.Meta | KeyModifiers.Shift)
+            : modifiers == (KeyModifiers.Control | KeyModifiers.Shift);
+        if (!primary) return;
+
+        if (e.Key == Key.C)
+        {
+            OnMenuLaunchRMCast(this, new RoutedEventArgs());
+            e.Handled = true;
+        }
+        else if (e.Key == Key.P)
+        {
+            var playlists = new[] { vm.TabHost, vm.TabHostCenter, vm.TabHostRight }
+                .SelectMany(host => host.Tabs
+                    .Where(tab => tab.Content is PlaylistEditorViewModel)
+                    .Select(tab => (Host: host, Tab: tab))).ToList();
+            if (playlists.Count == 0)
+            {
+                vm.SetLocalizedStatus("Loc.Accessibility.NoPlaylist");
+                e.Handled = true;
+                return;
+            }
+            int current = playlists.FindIndex(p => ReferenceEquals(p.Tab, _keyboardPlaylistTab));
+            var target = playlists[(current + 1) % playlists.Count];
+            _keyboardPlaylistHost = target.Host;
+            _keyboardPlaylistTab = target.Tab;
+            target.Host.SelectedTab = target.Tab;
+            Dispatcher.UIThread.Post(() =>
+            {
+                this.GetVisualDescendants().OfType<AccessibleActionBorder>()
+                    .FirstOrDefault(c => ReferenceEquals(c.DataContext, target.Tab))?.Focus();
+            }, DispatcherPriority.Background);
+            e.Handled = true;
+        }
+        else if (e.Key is Key.Enter or Key.X)
+        {
+            if (_keyboardPlaylistHost is { } host && _keyboardPlaylistTab is { } tab &&
+                host.SelectedTab == tab &&
+                tab.Content is PlaylistEditorViewModel playlist && host.Tabs.Contains(tab))
+            {
+                if (e.Key == Key.X && playlist.StopPlaybackCommand.CanExecute(null))
+                    playlist.StopPlaybackCommand.Execute(null);
+                else if (e.Key == Key.Enter && playlist.StartPlaybackCommand.CanExecute(null))
+                    playlist.StartPlaybackCommand.Execute(null);
+            }
+            else
+            {
+                vm.SetLocalizedStatus("Loc.Accessibility.NoPlaylist");
+            }
+            e.Handled = true;
+        }
     }
 
     private void OnMenuLaunchRMWave(object? sender, RoutedEventArgs e)

@@ -519,6 +519,8 @@ Windows x64. Runtime testing on macOS and Linux is pending.
 
 ## Accessibility and keyboard navigation
 
+See the [user manual](RadioMaker/docs/user-manual.en.md) for keyboard shortcuts and the [Portuguese VoiceOver guide](RadioMaker/docs/guia-acessibilidade.pt-BR.md).
+
 The global volume supports arrow keys, Page Up/Down and Home/End. Action controls and the dial expose roles to Avalonia. Status messages request polite announcements. Run the basic checks with `dotnet run --project tests/RadioMaker.AccessibilityChecks`.
 
 Playlists offer a toolbar action to add multiple files. RMWave supports focusing clips and adjusting knobs with the keyboard.

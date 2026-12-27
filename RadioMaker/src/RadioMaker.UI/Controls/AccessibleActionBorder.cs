@@ -6,10 +6,11 @@ using Avalonia.Threading;
 namespace RadioMaker.UI.Controls;
 
 // Keeps the visual border used by the cart wall and tab strip while exposing an action.
-public sealed class AccessibleActionBorder : Border
+public class AccessibleActionBorder : Border
 {
     protected override Type StyleKeyOverride => typeof(Border);
     public event EventHandler? Invoked;
+    internal void InvokeAction() => Invoked?.Invoke(this, EventArgs.Empty);
 
     protected override AutomationPeer OnCreateAutomationPeer() => new ActionPeer(this);
 
